@@ -23,7 +23,7 @@ function startSession(bridge: ReturnType<typeof createTestBridge>) {
     config: defaultGameplayConfig,
     seed: instrumentation.nextSeed() ?? 0,
     clock,
-    systems: [],
+    ruleset: { setUp: () => undefined, createSystems: () => [] },
     readIntents: () => IDLE_INTENTS,
   });
   const stopObserving = instrumentation.observe(session);
@@ -66,7 +66,17 @@ describe('test bridge', () => {
     expect(probe?.seed).toBe(42);
     expect(probe?.stepCount).toBe(60);
     expect(probe?.entities).toEqual([
-      { id: 1, faction: 'player', x: 10, y: 20, heading: 0, health: 100, maxHealth: 100 },
+      {
+        id: 1,
+        kind: 'other',
+        faction: 'player',
+        x: 10,
+        y: 20,
+        heading: 0,
+        speed: null,
+        health: 100,
+        maxHealth: 100,
+      },
     ]);
     expect(Object.isFrozen(probe?.entities[0])).toBe(true);
 

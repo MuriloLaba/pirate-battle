@@ -4,10 +4,10 @@ import type { MatchConfig } from '../../domain/config/match-config';
 import type { PlayerIntents } from '../../domain/control/player-intents';
 import type { DomainEvent } from '../../domain/world/domain-event';
 import { createPipeline } from '../../domain/world/pipeline';
-import type { System } from '../../domain/world/system';
 import { createWorld, type World } from '../../domain/world/world';
 import { createMulberry32 } from '../../shared/random/random-source';
 import type { FrameClock } from '../ports/frame-clock';
+import type { MatchRuleset } from './match-ruleset';
 import { createSimulationRunner } from './simulation-runner';
 
 export interface MatchSessionOptions {
@@ -15,8 +15,8 @@ export interface MatchSessionOptions {
   /** Seed of the match's only random source: the same seed and inputs replay the same match. */
   readonly seed: number;
   readonly clock: FrameClock;
-  /** Systems of this match, in any order; the pipeline sorts them (domain/world/pipeline). */
-  readonly systems: readonly System[];
+  /** Initial world and systems; the pipeline sorts the systems (domain/world/pipeline). */
+  readonly ruleset: MatchRuleset;
   readonly readIntents: () => PlayerIntents;
   readonly onEvents?: (events: readonly DomainEvent[]) => void;
 }
@@ -36,11 +36,12 @@ export interface MatchSession {
 }
 
 export function createMatchSession(options: MatchSessionOptions): MatchSession {
-  const { config, seed, clock, systems, readIntents, onEvents } = options;
+  const { config, seed, clock, ruleset, readIntents, onEvents } = options;
   const world = createWorld();
+  ruleset.setUp(world, config);
   const runner = createSimulationRunner({
     world,
-    pipeline: createPipeline(systems),
+    pipeline: createPipeline(ruleset.createSystems()),
     config,
     random: createMulberry32(seed),
     clock,

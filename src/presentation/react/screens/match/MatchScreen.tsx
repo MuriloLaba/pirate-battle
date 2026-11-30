@@ -2,17 +2,14 @@
 // the menu's bundle and is only mounted here (ARCHITECTURE §3).
 import { useRef } from 'react';
 
+import { standardRuleset } from '../../../../application/match/match-ruleset';
 import type { MatchConfig } from '../../../../domain/config/match-config';
-import type { System } from '../../../../domain/world/system';
 import { stageConfig } from '../../../../content/stage/stage-config';
 import { MatchLoadingOverlay } from './MatchLoadingOverlay';
 import { useGameHost } from './use-game-host';
 import { useMatchSession } from './use-match-session';
 import { useSpriteLoading } from './use-sprite-loading';
 import './match-screen.css';
-
-/** Systems of the match; the pipeline sorts them. Gameplay systems join from P2 on. */
-const matchSystems: readonly System[] = [];
 
 export interface MatchScreenProps {
   readonly config: MatchConfig;
@@ -33,7 +30,7 @@ export default function MatchScreen({ config, onExit }: MatchScreenProps) {
     host: hostState.status === 'ready' ? hostState.host : undefined,
     assetsReady: loading.state.status === 'ready',
     config,
-    systems: matchSystems,
+    ruleset: standardRuleset,
   });
 
   return (
@@ -42,6 +39,7 @@ export default function MatchScreen({ config, onExit }: MatchScreenProps) {
       <MatchLoadingOverlay
         loading={loading.state}
         hostFailed={hostState.status === 'failed'}
+        preparing={!session}
         onRetry={loading.retry}
       />
       <button type="button" className="match-screen__exit" onClick={onExit}>

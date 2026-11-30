@@ -1,12 +1,13 @@
-// Creates and runs the match session once the stage and its textures are ready. The session's
-// teardown is registered with the host, so it detaches from the ticker before Pixi destroys it,
-// whichever React cleanup runs first.
+// Creates and runs the match session once the stage and its textures are ready, with the keyboard
+// attached only while it runs (UI-08). The session's teardown is registered with the host, so it
+// detaches from the ticker before Pixi destroys it, whichever React cleanup runs first.
 import { useEffect, useState } from 'react';
 
+import { createActionState } from '../../../../application/input/action-state';
 import { createMatchSession, type MatchSession } from '../../../../application/match/match-session';
+import type { MatchRuleset } from '../../../../application/match/match-ruleset';
 import type { MatchConfig } from '../../../../domain/config/match-config';
-import { IDLE_INTENTS } from '../../../../domain/control/player-intents';
-import type { System } from '../../../../domain/world/system';
+import { createDisposer } from '../../../../shared/lifecycle/disposer';
 import type { GameHost } from '../../../pixi/stage/game-host';
 import { createTickerFrameClock } from '../../../pixi/stage/ticker-frame-clock';
 import { useGameServices } from '../../services/use-game-services';
@@ -17,34 +18,42 @@ export interface UseMatchSessionOptions {
   /** False until every texture is loaded, so combat never starts with a missing one (AR-05). */
   readonly assetsReady: boolean;
   readonly config: MatchConfig;
-  readonly systems: readonly System[];
+  readonly ruleset: MatchRuleset;
 }
 
 export function useMatchSession({
   host,
   assetsReady,
   config,
-  systems,
+  ruleset,
 }: UseMatchSessionOptions): MatchSession | undefined {
-  const { matchInstrumentation, createSeed } = useGameServices();
+  const { matchInstrumentation, createSeed, attachKeyboard } = useGameServices();
   const [session, setSession] = useState<MatchSession>();
 
   useEffect(() => {
     if (!host || !assetsReady) return;
+    const actions = createActionState();
     const created = createMatchSession({
       config,
       seed: matchInstrumentation.nextSeed() ?? createSeed(),
       clock:
         matchInstrumentation.createClock(config.simulation.stepSeconds) ??
         createTickerFrameClock(host.app.ticker),
-      systems,
-      // Player input joins with the first system that reads it (P2.2).
-      readIntents: () => IDLE_INTENTS,
+      ruleset,
+      readIntents: () => actions.readIntents(),
     });
-    const stopObserving = matchInstrumentation.observe(created);
-    const teardown = () => {
-      stopObserving();
+    // Released newest first: input stops before the session does.
+    const disposer = createDisposer();
+    disposer.add(() => {
       created.dispose();
+    });
+    disposer.add(matchInstrumentation.observe(created));
+    disposer.add(
+      // The pause command joins with the pause controller (P2.10).
+      attachKeyboard({ sink: actions, onCommand: () => undefined }),
+    );
+    const teardown = () => {
+      disposer.dispose();
     };
     host.onDestroy(teardown);
     host.startRendering();
@@ -56,7 +65,7 @@ export function useMatchSession({
       teardown();
       setSession(undefined);
     };
-  }, [host, assetsReady, config, systems, matchInstrumentation, createSeed]);
+  }, [host, assetsReady, config, ruleset, matchInstrumentation, createSeed, attachKeyboard]);
 
   return session;
 }

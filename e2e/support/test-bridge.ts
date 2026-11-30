@@ -1,7 +1,7 @@
 // Typed access to the app's test bridge (src/testing/test-bridge.ts) from Playwright.
 import type { Page } from '@playwright/test';
 
-import type { MatchProbe } from '../../src/testing/match-probe';
+import type { EntityProbe, MatchProbe } from '../../src/testing/match-probe';
 import type { TestBridgeApi } from '../../src/testing/test-bridge';
 
 type BridgeWindow = Window & { __pirateBattle: TestBridgeApi };
@@ -27,4 +27,34 @@ export async function advance(page: Page, milliseconds: number): Promise<void> {
 
 export function probe(page: Page): Promise<MatchProbe | null> {
   return page.evaluate(() => (window as unknown as BridgeWindow).__pirateBattle.probe());
+}
+
+export async function startDeterministicMatch(page: Page, seed: number): Promise<void> {
+  await openWithTestBridge(page);
+  await prepareDeterministicMatch(page, seed);
+  await page.getByRole('button', { name: 'Play' }).click();
+  await page.locator('main[data-match-state="running"]').waitFor({ timeout: 20_000 });
+}
+
+/** Holds the keys (KeyboardEvent.code values) while the simulation advances, then releases them. */
+export async function holdKeys(
+  page: Page,
+  codes: readonly string[],
+  milliseconds: number,
+): Promise<void> {
+  for (const code of codes) await page.keyboard.down(code);
+  await advance(page, milliseconds);
+  for (const code of codes) await page.keyboard.up(code);
+}
+
+export async function playerShip(page: Page): Promise<EntityProbe> {
+  const ship = (await probe(page))?.entities.find(
+    (entity) => entity.kind === 'ship' && entity.faction === 'player',
+  );
+  if (!ship) throw new Error('No player ship in the match probe.');
+  return ship;
+}
+
+export async function projectiles(page: Page): Promise<readonly EntityProbe[]> {
+  return ((await probe(page))?.entities ?? []).filter((entity) => entity.kind === 'projectile');
 }

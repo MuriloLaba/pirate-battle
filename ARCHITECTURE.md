@@ -34,6 +34,9 @@ src/
   domain/
     config/               GameplayConfig type, option limits, validation, snapshot
     world/                Entity, components, World store, System contract, pipeline order
+    arena/                arena geometry (tiles ↔ px), island grid
+    ship/                 ship component (role, stats), ship spawning
+    control/              control actions, intents, player control system
     movement/             ship kinematics, arena bounds
     collision/            shapes, spatial hash, tile collider, swept projectile test
     combat/               weapons, cooldowns, firing, damage application
@@ -74,21 +77,21 @@ Import rules per layer: [CODE_STANDARDS.md §2](docs/process/CODE_STANDARDS.md).
 - React renders the match screen once. HUD widgets subscribe to `HudStore` with `useSyncExternalStore`; the store emits only when a display value changes (integer health, score, whole seconds, phase), so React renders at most a few times per second (AR-04).
 - Menus, dialogs, Options, Result and Captain's Log are React only; Pixi is not mounted outside the match screen.
 
-## 4. Simulation loop _(planned)_
+## 4. Simulation loop _(implemented, pause pending)_
 
 - **Fixed timestep** of 1/60 s with an accumulator. Each tick adds real elapsed time (clamped to 250 ms per real frame to avoid a spiral after a stall) and runs as many fixed steps as fit. All speeds are per second and multiplied by the step, so results do not depend on frame rate (AR-03).
-- **System pipeline** (order is data in `domain/world/pipeline.ts`): input intents → enemy behaviours → movement → collision with islands and bounds → weapons and firing → projectiles → hits and damage → destruction → spawning → match rules. A new mechanic adds a system at a named position.
+- **System pipeline** (order is data in `domain/world/pipeline.ts`): input intents → enemy behaviours → movement → collision with islands and bounds → weapons and firing → projectiles → hits and damage → destruction → spawning → match rules. A new mechanic adds a system at a named position. `application/match/match-ruleset.ts` lists the systems of a standard match and the world set-up (player ship at its spawn tile); systems are created per match (D33).
 - **Clock port:** exactly one clock drives the simulation per match, chosen when the match is created (D28). Production uses the Pixi ticker (whose own `minFPS` cap is set to match the 250 ms clamp); tests use a manual clock that feeds the loop in slices of one step, so `advance(60_000)` runs exactly 3600 steps and is never clamped. The Pixi ticker always renders; it only steps the simulation when it is the chosen clock.
 - **Pause** stops stepping, freezes timer and cooldowns (they are simulation time, not wall time), clears one-shot intents and **resets the accumulator on resume**, so nothing from the paused period is replayed (GP-27, GP-28).
 - **End of match** switches the phase to `ended`; every system checks the phase through the pipeline guard, so movement, attacks, damage, spawns and scoring stop in the same step (GP-22).
 
-## 5. Collisions _(planned)_
+## 5. Collisions _(implemented; damage joins in P2.6)_
 
-- Ships and projectiles are circles; islands come from the arena tile map as a grid of blocking cells.
-- Broad phase: uniform spatial hash rebuilt per step. Narrow phase: circle vs circle, circle vs cell rectangle.
+- Ships and projectiles are circles; islands are rectangles of whole tiles in the arena config, turned once into a grid of blocking cells (`domain/arena/island-grid.ts`, D32).
+- Broad phase: uniform spatial hash of ships rebuilt per step (`domain/collision/spatial-hash.ts`). Narrow phase: swept circle vs ship circle, circle vs cell rectangle.
 - Projectiles use a swept segment test from the previous to the current position, so fast shots cannot tunnel through ships or thin islands.
-- Ships against islands and arena bounds are pushed out along the contact normal (slide, not stop).
-- A projectile that hits is flagged consumed in the same step and removed before the next system runs, so damage applies once (GP-16). Factions decide who can hit whom (GP-15).
+- Ships against islands are pushed out along the contact normal, deepest overlap first, so a ship slides along a straight shore without being nudged at the seams between cells (`circle-vs-islands.ts`); the arena edge clamps each axis apart (`movement/arena-bounds.ts`).
+- The projectile system (`domain/projectile/projectile-system.ts`) flags the first ship of the other faction its path touches; an island, the arena edge or the end of its range removes it with a `projectile-expired` event. The hits system then reports `projectile-hit` and removes the ball in the same step, so it counts once (GP-15, GP-16).
 
 ## 6. Resource management _(planned)_
 
