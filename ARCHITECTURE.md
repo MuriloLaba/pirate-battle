@@ -1,0 +1,122 @@
+# Architecture
+
+Pirate Battle is a top-down 2D naval shooter built with React, strict TypeScript and PixiJS. This file is the overview and index. The reasoning behind each choice is in [docs/architecture/DECISIONS.md](docs/architecture/DECISIONS.md); the rules for writing code are in [docs/process/CODE_STANDARDS.md](docs/process/CODE_STANDARDS.md).
+
+> Status: design baseline written before implementation (phase P0). Sections marked *(planned)* describe the agreed design and become *(implemented)* as each roadmap item lands. The challenge asks this file to cover the React/PixiJS integration, simulation loop, collisions, resource management, local persistence, ranking and history integration, limitations and balancing decisions; each has a section below.
+
+## 1. Big picture
+
+```text
+                    ┌──────────────── React (presentation/react) ────────────────┐
+ keyboard / touch   │ screens · UI kit · HUD (reads HudStore) · TanStack Query    │
+        │           └───────▲───────────────────────────────▲─────────────────────┘
+        ▼                   │ throttled snapshots           │ queries / mutation
+ infrastructure/input       │ (useSyncExternalStore)        │
+        │ intents           │                               │
+        ▼                   │                     infrastructure/api (Axios)
+ application/match ──► domain systems (pure) ──► domain events ──► MSW (mocks) in every build
+  fixed-step loop         world + components          │
+        ▲                                             ▼
+ Pixi ticker / manual clock          presentation/pixi (views, effects) · audio · record outbox
+```
+
+- The **simulation owns all continuous combat state** (positions, health, cooldowns, timer, score). React never holds per-frame state.
+- **Domain systems are pure step functions** over a `World` of entities. They receive the elapsed fixed step, the player's intents and an injected random source, and they emit **domain events** (fired, hit, destroyed, spawned, match ended).
+- **Presentation reacts to state and events**: Pixi views read entity state after each step; effects and sounds subscribe to events; the HUD store publishes only values that changed at display precision.
+
+## 2. Source layout
+
+```text
+src/
+  app/                    composition root: bootstrap order (MSW → storage → React), providers, routes
+  shared/                 math/, random/, ids/, events/, time/   (no rules, no Pixi/DOM/React)
+  contracts/              API contracts + runtime schemas shared by client and mocks
+  domain/
+    config/               GameplayConfig type, option limits, validation, snapshot
+    world/                Entity, components, World store, System contract, pipeline order
+    movement/             ship kinematics, arena bounds
+    collision/            shapes, spatial hash, tile collider, swept projectile test
+    combat/               weapons, cooldowns, firing, damage application
+    projectile/           lifetime, range, removal rules
+    health/               health, destruction, damage stages
+    enemy/                EnemyBehaviour contract, registry, chaser, shooter, steering
+    spawn/                spawn scheduler, spawn point picker, weighted table
+    match/                match phase, timer, score, end reasons
+  content/                typed data: gameplay defaults, ship classes, weapons, enemies, spawn table,
+                          arena map, key bindings, touch layout, asset manifest, sound cues
+  application/
+    match/                MatchSession (create, restart, abandon), FixedStepLoop, HudStore, event fan-out
+    pause/                PauseController (manual, blur, visibility)
+    options/              OptionsService (load, validate, save)
+    records/              RecordOutbox (pending records, idempotent submit, retry)
+    ports/                StoragePort, ClockPort, MatchRecordsPort, ...
+  infrastructure/
+    api/                  Axios instance, leaderboard / history / matches API modules
+    storage/              versioned localStorage adapters
+    input/                keyboard device, touch device, focus and visibility watcher
+    clock/                ticker clock, manual clock (tests)
+    audio/                sound player
+  presentation/
+    pixi/                 stage/, assets/, arena/, ship/, projectile/, effect/, overlay/, sync/
+    react/                screens/<screen>/, components/, hooks/, queries/, a11y/
+  mocks/                  MSW: browser worker, handlers/, fixtures/, db/, scenarios/
+  testing/                instrumentation bridge (seed, manual clock, probes), inert unless enabled
+e2e/                      Playwright specs, fixtures, page objects, visual baselines
+assets/                   upstream challenge assets, read-only (see docs/challenge/SOURCE.md)
+```
+
+Import direction and layer rules: [CODE_STANDARDS.md §2](docs/process/CODE_STANDARDS.md). ESLint enforces them.
+
+## 3. React and PixiJS integration *(planned)*
+
+- `presentation/pixi/stage/GameHost` is a plain class that owns the Pixi `Application`, the ticker subscription and every view. React mounts it through one hook, `useGameHost(containerRef, session)`.
+- **Strict Mode safety:** Pixi v8 init is async. The hook creates the host with an abort token; if React unmounts before init resolves, the host destroys itself as soon as init finishes. Mount → unmount → mount therefore leaves exactly one canvas and one ticker (AR-08).
+- React renders the match screen once. HUD widgets subscribe to `HudStore` with `useSyncExternalStore`; the store emits only when a display value changes (integer health, score, whole seconds, phase), so React renders at most a few times per second (AR-04).
+- Menus, dialogs, Options, Result and Captain's Log are React only; Pixi is not mounted outside the match screen.
+
+## 4. Simulation loop *(planned)*
+
+- **Fixed timestep** of 1/60 s with an accumulator. Each tick adds real elapsed time (clamped to 250 ms to avoid a spiral after a stall) and runs as many fixed steps as fit. All speeds are per second and multiplied by the step, so results do not depend on frame rate (AR-03).
+- **System pipeline** (order is data in `domain/world/pipeline.ts`): input intents → enemy behaviours → movement → collision with islands and bounds → weapons and firing → projectiles → hits and damage → destruction → spawning → match rules. A new mechanic adds a system at a named position.
+- **Clock port:** production uses the Pixi ticker; tests use a manual clock that advances exactly N ms. Both drive the same loop and the same systems.
+- **Pause** stops stepping, freezes timer and cooldowns (they are simulation time, not wall time), clears one-shot intents and **resets the accumulator on resume**, so nothing from the paused period is replayed (GP-27, GP-28).
+- **End of match** switches the phase to `ended`; every system checks the phase through the pipeline guard, so movement, attacks, damage, spawns and scoring stop in the same step (GP-22).
+
+## 5. Collisions *(planned)*
+
+- Ships and projectiles are circles; islands come from the arena tile map as a grid of blocking cells.
+- Broad phase: uniform spatial hash rebuilt per step. Narrow phase: circle vs circle, circle vs cell rectangle.
+- Projectiles use a swept segment test from the previous to the current position, so fast shots cannot tunnel through ships or thin islands.
+- Ships against islands and arena bounds are pushed out along the contact normal (slide, not stop).
+- A projectile that hits is flagged consumed in the same step and removed before the next system runs, so damage applies once (GP-16). Factions decide who can hit whom (GP-15).
+
+## 6. Resource management *(planned)*
+
+- `content/assets/asset-manifest.ts` lists bundles (arena, ships, effects, ui-overlay, audio). Pixi `Assets` loads the match bundle with a progress callback shown on screen; a failure shows an accessible error with Retry, and combat never starts with missing textures (AR-05, UI-04).
+- Textures are loaded once and reused across matches. Per-match objects (views, pools, listeners, timers, ticker callback) are destroyed on exit or restart through a single `Disposer` that every creator registers with (AR-07).
+- Projectile and effect views come from pools sized by config.
+- Stage resize: the world has a fixed logical size; the stage is scaled to fit the viewport (letterbox), with renderer resolution set from `devicePixelRatio` (capped). Pointer coordinates go through the inverse transform, so input and arena limits stay correct at any size (AR-06).
+
+## 7. Local persistence *(planned)*
+
+Versioned keys in localStorage, each read through a schema with defaults and a migration step: `pirate-battle/v1/options`, `.../last-result`, `.../player`, `.../pending-records`, and the mock database `.../mock-db` with `.../mock-scenario`. A corrupt value falls back to defaults and never crashes the app.
+
+## 8. Ranking and history integration *(planned)*
+
+- Contracts in `src/contracts/` (types plus runtime schemas) are used by the Axios API modules and by the MSW handlers.
+- Endpoints: `GET /api/leaderboard?sessionSeconds&spawnIntervalSeconds&page&pageSize`, `GET /api/players/:playerId/matches?page&pageSize`, `PUT /api/matches/:matchId` (idempotent upsert: creates once, returns the existing record afterwards).
+- Ranking compares only matches with the same configuration; order is score desc, then playedAt asc, then matchId asc (deterministic).
+- TanStack Query: query keys include every parameter; `placeholderData` keeps the previous page while the next loads; retries with backoff on network and 5xx only; refetch on window focus and when a tab is shown again. Because each key keeps its own latest response, a late answer for an old key never overwrites the current view (DA-07).
+- **Record outbox:** when a match ends, the record (with a client-generated `matchId`) is written to the pending list before any request. A mutation sends it; success removes it and invalidates both tabs. Failures keep it pending across refresh, a retry button and app start resend it, and the idempotent `PUT` makes resends safe (DA-08, DA-09). The outbox runs independently of the screens, so a new match can start while a record is pending (DA-10).
+
+## 9. MSW and network scenarios *(planned)*
+
+The service worker file ships in `public/` and starts before React in every build, including the published one (MS-11). Handlers read and write a mock database persisted in localStorage and seeded from fixtures. A scenario registry modifies handlers (latency, failure, empty, paging, out-of-order, timeout after write, outage then recovery) with a seeded random source; scenarios are selected through a dev panel or `?scenario=` and reset through the same panel.
+
+## 10. Test instrumentation *(planned)*
+
+With `?test=1` (or the E2E build flag) `src/testing/` exposes `window.__pirateBattle` with: set seed, switch to the manual clock and advance it, read a frozen state probe (entities, health, score, timer, phase). It never sets state directly; Playwright still presses the real controls, so rules, input, collisions and rendering run for real (TE-15, TE-16).
+
+## 11. Balancing decisions and limitations
+
+Default numbers and their reasoning are in [docs/planning/GDD.md](docs/planning/GDD.md). Known limitations are listed in [docs/planning/ROADMAP.md](docs/planning/ROADMAP.md) under "Known debt" and will be summarised here at delivery.

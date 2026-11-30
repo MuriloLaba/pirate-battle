@@ -1,0 +1,5 @@
+assets/
+dist/
+graphify-out/
+playwright-report/
+test-results/
