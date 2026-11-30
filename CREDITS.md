@@ -4,7 +4,7 @@
 
 All files under [`assets/`](assets/) (sprites, sprite sheets, tile sheets, UI atlas, vector sources, sounds and reference images) were provided by Jungle Gaming in the challenge repository <https://github.com/junglegaming/game-developer-challenge> (commit `3158914`). They are used here only to complete the challenge.
 
-The upstream repository ships no licence file. The licence and original authorship of the art will be confirmed before delivery (roadmap item P8.4) and recorded here.
+The upstream repository ships no licence file. On 2026-11-30 the project owner confirmed that these assets may be used and published with this solution, in this public repository and its deployed build. The licence name and original authorship of the art will be recorded here with roadmap item P8.4.
 
 ## Derived assets
 

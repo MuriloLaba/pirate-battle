@@ -141,8 +141,7 @@ Fill in when you start and delete the row when the item is merged. Two rows must
 
 ## 4. Open questions for the project owner
 
-- Repository visibility at delivery: it is private now; evaluators need it public or invited.
-- Asset licence: the upstream repository ships no licence file. Confirm the terms with Jungle Gaming or identify the original pack before P8.4.
+- Asset licence: use and publication confirmed by the owner on 2026-11-30 (CREDITS.md). The licence name and original authorship are still to be recorded for P8.4.
 
 ## 5. Known debt
 
