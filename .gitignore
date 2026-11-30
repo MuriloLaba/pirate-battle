@@ -25,3 +25,6 @@ playwright/.cache/
 
 # Deploy tooling
 .vercel/
+
+# graphify session cache (graph.json and report ARE versioned)
+graphify-out/cache/
