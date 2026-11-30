@@ -18,9 +18,9 @@
     "semantic_hash": ""
   },
   "ARCHITECTURE.md": {
-    "mtime": 1796065122.5411413,
-    "seen": 1796065213.9417799,
-    "ast_hash": "372a3cb13c00f13e1d68531256b9671c",
+    "mtime": 1796065630.493376,
+    "seen": 1796065640.0554776,
+    "ast_hash": "059eaa6c4692cf3bf787cfe4827b34d0",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -3378,9 +3378,9 @@
     "semantic_hash": ""
   },
   "e2e/specs/match-stage.spec.ts": {
-    "mtime": 1796065025.108891,
-    "seen": 1796065213.9415948,
-    "ast_hash": "b6ddf4749646d3c1d4719593acecc3ac",
+    "mtime": 1796065500.8333864,
+    "seen": 1796065640.055179,
+    "ast_hash": "827cd4ab9efce45df45d43b923c0051c",
     "semantic_hash": ""
   },
   "e2e/support/test-bridge.ts": {
@@ -3756,8 +3756,8 @@
     "semantic_hash": ""
   },
   "src/shared/lifecycle/async-resource.ts": {
-    "mtime": 1796063791.6919417,
-    "seen": 1796065213.9417403,
+    "mtime": 1796065549.2676628,
+    "seen": 1796065640.0554154,
     "ast_hash": "d930afe4fab555bb048552442880290a",
     "semantic_hash": ""
   },

@@ -1,7 +1,7 @@
 # Graph Report - Jungle Gaming  (2026-11-30)
 
 ## Corpus Check
-- 127 files · ~234,442 words
+- 127 files · ~234,653 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 10 file(s) not represented in the graph (top: (none) 4, .xml 2, .swf 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f7a2973f`
+- Built from commit: `50dd8245`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -54,13 +54,13 @@
 ## God Nodes (most connected - your core abstractions)
 1. `vitest` - 22 edges
 2. `compilerOptions` - 20 edges
-3. `scripts` - 15 edges
-4. `World` - 15 edges
+3. `World` - 15 edges
+4. `scripts` - 15 edges
 5. `MatchSession` - 13 edges
 6. `FrameClock` - 13 edges
 7. `System` - 13 edges
 8. `Game design document` - 13 edges
-9. `react` - 12 edges
+9. `Architecture` - 12 edges
 10. `MatchConfig` - 12 edges
 
 ## Surprising Connections (you probably didn't know these)
@@ -68,12 +68,12 @@
   ARCHITECTURE.md → src/domain/world/world.ts
 - `3. React and PixiJS integration _(partly implemented)_` --references--> `MatchSession`  [INFERRED]
   ARCHITECTURE.md → src/application/match/match-session.ts
+- `3. React and PixiJS integration _(partly implemented)_` --references--> `GameHost`  [INFERRED]
+  ARCHITECTURE.md → src/presentation/pixi/stage/game-host.ts
+- `6. Resource management _(planned)_` --references--> `Disposer`  [INFERRED]
+  ARCHITECTURE.md → src/shared/lifecycle/disposer.ts
 - `10. Test instrumentation` --references--> `MatchInstrumentation`  [INFERRED]
   ARCHITECTURE.md → src/application/ports/match-instrumentation.ts
-- `P1 Engine core (2 days)` --references--> `GameplayConfig`  [INFERRED]
-  docs/planning/ROADMAP.md → src/domain/config/gameplay-config.ts
-- `4. Extension points (follow the pattern)` --references--> `Entity`  [INFERRED]
-  docs/process/CODE_STANDARDS.md → src/domain/world/entity.ts
 
 ## Import Cycles
 - None detected.

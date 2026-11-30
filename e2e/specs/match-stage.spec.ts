@@ -35,17 +35,53 @@ test.describe('match stage', () => {
     expect(await probe(page)).toMatchObject({ seed: 42, phase: 'running', stepCount: 60 });
   });
 
-  test('leaving and starting again quickly never leaves a second canvas (AR-08)', async ({
+  test('leaving and starting again quickly leaves exactly one live renderer (AR-08)', async ({
     page,
+    context,
   }) => {
+    // A leaked host would append its canvas to the stage <div> of a screen that already left, so
+    // counting canvases in the document cannot see it. Record every canvas the page creates and
+    // count the game canvases still attached to any parent: a destroyed host removes its own.
+    await page.addInitScript(() => {
+      const created: HTMLCanvasElement[] = [];
+      Object.assign(window, { __createdCanvases: created });
+      const prototype = Document.prototype as unknown as {
+        createElement: (this: Document, ...args: unknown[]) => unknown;
+      };
+      const original = prototype.createElement;
+      prototype.createElement = function (this: Document, ...args: unknown[]) {
+        const element = original.apply(this, args);
+        if (element instanceof HTMLCanvasElement) created.push(element);
+        return element;
+      };
+    });
+    // Hold Pixi's renderer chunk so the first Leave happens while the host is still initialising.
+    let heldRendererChunks = 0;
+    await context.route(
+      /\/assets\/(WebGLRenderer|WebGPURenderer|browserAll)-[^/]*\.js$/,
+      async (route) => {
+        heldRendererChunks += 1;
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+        await route.continue();
+      },
+    );
     await page.goto('/');
     for (let round = 0; round < 3; round += 1) {
       await startMatch(page);
       await page.getByRole('button', { name: 'Leave match' }).click();
     }
     await startMatch(page);
-
     await expectMatchRunning(page);
+
+    const liveGameCanvases = await page.evaluate(() => {
+      const created = (window as unknown as { __createdCanvases: HTMLCanvasElement[] })
+        .__createdCanvases;
+      return created.filter(
+        (canvas) => canvas.classList.contains('game-canvas') && canvas.parentNode !== null,
+      ).length;
+    });
+    expect(heldRendererChunks, 'the renderer chunk must have been held').toBeGreaterThan(0);
+    expect(liveGameCanvases).toBe(1);
   });
 
   test('shows loading progress until every sprite is in (UI-04)', async ({ page, context }) => {
