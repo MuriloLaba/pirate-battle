@@ -117,6 +117,12 @@ export default tseslint.config(
     },
   },
   {
+    // Tests sit outside the production import graph and may use any layer to build realistic
+    // fixtures (for example the default gameplay config in a domain test).
+    files: ['src/**/*.test.{ts,tsx}'],
+    rules: { 'boundaries/dependencies': 'off' },
+  },
+  {
     files: ['src/{shared,contracts,domain,content}/**/*.ts'],
     ignores: ['**/*.test.ts'],
     rules: {

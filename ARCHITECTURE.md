@@ -21,7 +21,7 @@ Pirate Battle is a top-down 2D naval shooter built with React, strict TypeScript
 ```
 
 - The **simulation owns all continuous combat state** (positions, health, cooldowns, timer, score). React never holds per-frame state.
-- **Domain systems are pure step functions** over a `World` of entities. They receive the elapsed fixed step, the player's intents and an injected random source, and they emit **domain events** (fired, hit, destroyed, spawned, match ended).
+- **Domain systems are deterministic, I/O-free steps** that update the `World` they are given in place (D27); the rules inside them are pure value functions. They receive the elapsed fixed step, the player's intents and an injected random source, and they emit **domain events** (fired, hit, destroyed, spawned, match ended).
 - **Presentation reacts to state and events**: Pixi views read entity state after each step; effects and sounds subscribe to events; the HUD store publishes only values that changed at display precision.
 
 ## 2. Source layout
@@ -76,9 +76,9 @@ Import rules per layer: [CODE_STANDARDS.md §2](docs/process/CODE_STANDARDS.md).
 
 ## 4. Simulation loop _(planned)_
 
-- **Fixed timestep** of 1/60 s with an accumulator. Each tick adds real elapsed time (clamped to 250 ms to avoid a spiral after a stall) and runs as many fixed steps as fit. All speeds are per second and multiplied by the step, so results do not depend on frame rate (AR-03).
+- **Fixed timestep** of 1/60 s with an accumulator. Each tick adds real elapsed time (clamped to 250 ms per real frame to avoid a spiral after a stall) and runs as many fixed steps as fit. All speeds are per second and multiplied by the step, so results do not depend on frame rate (AR-03).
 - **System pipeline** (order is data in `domain/world/pipeline.ts`): input intents → enemy behaviours → movement → collision with islands and bounds → weapons and firing → projectiles → hits and damage → destruction → spawning → match rules. A new mechanic adds a system at a named position.
-- **Clock port:** production uses the Pixi ticker; tests use a manual clock that advances exactly N ms. Both drive the same loop and the same systems.
+- **Clock port:** exactly one clock drives the simulation per match, chosen when the match is created (D28). Production uses the Pixi ticker (whose own `minFPS` cap is set to match the 250 ms clamp); tests use a manual clock that feeds the loop in slices of one step, so `advance(60_000)` runs exactly 3600 steps and is never clamped. The Pixi ticker always renders; it only steps the simulation when it is the chosen clock.
 - **Pause** stops stepping, freezes timer and cooldowns (they are simulation time, not wall time), clears one-shot intents and **resets the accumulator on resume**, so nothing from the paused period is replayed (GP-27, GP-28).
 - **End of match** switches the phase to `ended`; every system checks the phase through the pipeline guard, so movement, attacks, damage, spawns and scoring stop in the same step (GP-22).
 
