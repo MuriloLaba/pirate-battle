@@ -1,17 +1,17 @@
 # Graph Report - Jungle Gaming  (2026-11-30)
 
 ## Corpus Check
-- 180 files · ~248,653 words
+- 180 files · ~248,819 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 10 file(s) not represented in the graph (top: (none) 4, .xml 2, .swf 2)
 
 ## Summary
-- 994 nodes · 2322 edges · 46 communities (42 shown, 4 thin omitted)
+- 994 nodes · 2323 edges · 46 communities (42 shown, 4 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 34 edges (avg confidence: 0.9)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e430b7ab`
+- Built from commit: `721467c6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -80,12 +80,12 @@
   ARCHITECTURE.md → src/domain/world/world.ts
 - `4. Extension points (follow the pattern)` --references--> `Entity`  [INFERRED]
   docs/process/CODE_STANDARDS.md → src/domain/world/entity.ts
-- `3. React and PixiJS integration _(partly implemented)_` --references--> `GameHost`  [INFERRED]
-  ARCHITECTURE.md → src/presentation/pixi/stage/game-host.ts
-- `P1 Engine core (2 days)` --references--> `GameHost`  [INFERRED]
-  docs/planning/ROADMAP.md → src/presentation/pixi/stage/game-host.ts
 - `3. React and PixiJS integration _(partly implemented)_` --references--> `MatchSession`  [INFERRED]
   ARCHITECTURE.md → src/application/match/match-session.ts
+- `10. Test instrumentation` --references--> `MatchInstrumentation`  [INFERRED]
+  ARCHITECTURE.md → src/application/ports/match-instrumentation.ts
+- `6. Resource management _(planned)_` --references--> `Disposer`  [INFERRED]
+  ARCHITECTURE.md → src/shared/lifecycle/disposer.ts
 
 ## Import Cycles
 - None detected.
