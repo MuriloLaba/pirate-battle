@@ -15,34 +15,34 @@ Mandatory rules for every line of code in Pirate Battle. The game will grow with
 
 Each system (movement, collision, combat, enemy, spawn, match...) appears with **the same folder name** in every layer that uses it. Looking for "spawn" finds `domain/spawn`, `content/enemies/spawn-table.ts`, and `presentation/pixi/...` only if spawn has a visual.
 
-| Layer | May contain | May not contain |
-| --- | --- | --- |
-| `src/shared/` | Math, seeded random, branded IDs, typed event bus, generic result types | Game rules, Pixi, DOM, React |
-| `src/content/<system>/` | Typed data only: default config, ship classes, weapons, enemy types, spawn table, arena map, key bindings, asset manifest, sound cues | Logic beyond `satisfies` checks |
-| `src/domain/<system>/` | Pure rules and types: entities, components, systems as pure step functions. Time and randomness are injected | Pixi, DOM, React, storage, network, `Date.now`, `Math.random` |
-| `src/application/<system>/` | Use cases and orchestration: match session, fixed-step loop, pause controller, HUD store, record outbox, options service; ports (interfaces) for the outside | Pixi, DOM, React, duplicated domain rules |
-| `src/infrastructure/<system>/` | Adapters behind ports: Axios client and API modules, localStorage, keyboard and touch devices, visibility watcher, audio player, clocks | Game rules |
-| `src/presentation/pixi/<system>/` | Pixi stage, asset loading, views for arena, ships, projectiles, effects, overhead bars, view sync | Game rules, owning game state |
-| `src/presentation/react/` | Screens, UI kit, TanStack Query hooks, a11y helpers | Game rules, per-frame state |
-| `src/contracts/` | API contracts (types and runtime schemas) shared by client and mocks | Transport details |
-| `src/mocks/` | MSW handlers, fixtures, mock database, network scenarios | App logic |
-| `src/testing/` | Test instrumentation bridge (seed, manual clock, state probe), inert unless enabled | Anything production depends on |
-| `src/app/` | Composition only: create services and wire them | Logic |
+| Layer                             | May contain                                                                                                                                                  | May not contain                                               |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------- |
+| `src/shared/`                     | Math, seeded random, branded IDs, typed event bus, generic result types                                                                                      | Game rules, Pixi, DOM, React                                  |
+| `src/content/<system>/`           | Typed data only: default config, ship classes, weapons, enemy types, spawn table, arena map, key bindings, asset manifest, sound cues                        | Logic beyond `satisfies` checks                               |
+| `src/domain/<system>/`            | Pure rules and types: entities, components, systems as pure step functions. Time and randomness are injected                                                 | Pixi, DOM, React, storage, network, `Date.now`, `Math.random` |
+| `src/application/<system>/`       | Use cases and orchestration: match session, fixed-step loop, pause controller, HUD store, record outbox, options service; ports (interfaces) for the outside | Pixi, DOM, React, duplicated domain rules                     |
+| `src/infrastructure/<system>/`    | Adapters behind ports: Axios client and API modules, localStorage, keyboard and touch devices, visibility watcher, audio player, clocks                      | Game rules                                                    |
+| `src/presentation/pixi/<system>/` | Pixi stage, asset loading, views for arena, ships, projectiles, effects, overhead bars, view sync                                                            | Game rules, owning game state                                 |
+| `src/presentation/react/`         | Screens, UI kit, TanStack Query hooks, a11y helpers                                                                                                          | Game rules, per-frame state                                   |
+| `src/contracts/`                  | API contracts (types and runtime schemas) shared by client and mocks                                                                                         | Transport details                                             |
+| `src/mocks/`                      | MSW handlers, fixtures, mock database, network scenarios                                                                                                     | App logic                                                     |
+| `src/testing/`                    | Test instrumentation bridge (seed, manual clock, state probe), inert unless enabled                                                                          | Anything production depends on                                |
+| `src/app/`                        | Composition only: create services and wire them                                                                                                              | Logic                                                         |
 
 Allowed imports (ESLint enforces this table; a lint error on a boundary is a design problem, not something to silence):
 
-| Layer | May import |
-| --- | --- |
-| `shared` | nothing inside `src/` |
-| `contracts` | `shared` |
-| `domain` | `shared` |
-| `content` | `domain`, `shared` |
-| `application` | `domain`, `content`, `contracts`, `shared` |
-| `infrastructure` | `application` (to implement its ports), `domain`, `contracts`, `shared` |
-| `presentation` | `application`, `domain`, `content`, `contracts`, `shared` (never `infrastructure`) |
-| `mocks` | `contracts`, `shared` |
-| `testing` | `application`, `domain`, `shared` |
-| `app` | everything (composition only) |
+| Layer            | May import                                                                         |
+| ---------------- | ---------------------------------------------------------------------------------- |
+| `shared`         | nothing inside `src/`                                                              |
+| `contracts`      | `shared`                                                                           |
+| `domain`         | `shared`                                                                           |
+| `content`        | `domain`, `shared`                                                                 |
+| `application`    | `domain`, `content`, `contracts`, `shared`                                         |
+| `infrastructure` | `application` (to implement its ports), `domain`, `contracts`, `shared`            |
+| `presentation`   | `application`, `domain`, `content`, `contracts`, `shared` (never `infrastructure`) |
+| `mocks`          | `contracts`, `shared`                                                              |
+| `testing`        | `application`, `domain`, `shared`                                                  |
+| `app`            | everything (composition only)                                                      |
 
 Presentation reaches the outside world only through ports: React query hooks call `application` ports (for example `LeaderboardPort`), whose Axios implementations in `infrastructure/api/` are created in `app/` and injected through a React context. The domain never sees API transport types, and the mocks stay a standalone fake server.
 
@@ -63,20 +63,20 @@ Inside a system folder:
 
 ## 4. Extension points (follow the pattern)
 
-| To add... | Do this | Code touched |
-| --- | --- | --- |
-| Enemy type (stats, look, behaviour id) | Entry in `content/enemies/enemy-types.ts` and weight in `spawn-table.ts` | Data only |
-| Enemy behaviour (new AI) | New module implementing `EnemyBehaviour`, registered in `domain/enemy/behaviour-registry.ts` | One new file, one registry line |
-| Weapon or fire pattern | Entry in `content/weapons/weapons.ts` (projectile count, lateral spacing, angle, cooldown, damage, speed, range) | Data only |
-| Ship class or colour | Entry in `content/ships/ship-classes.ts` | Data only |
-| New mechanic with state (power-up, armour, status effect) | New optional component on `Entity` plus a system registered in the pipeline order | New folder in `domain/`, one pipeline line |
-| Feedback for an event (effect, sound, shake) | Subscribe to the domain event in `presentation/pixi/effect/` or `content/audio/sound-cues.ts` | No domain change |
-| Number, rate, limit | Field in `domain/config/gameplay-config.ts` with default in `content/gameplay/` and a unit comment | Config only |
-| Persisted value | Versioned key in `infrastructure/storage/` with a migration for older versions | One adapter entry |
-| API endpoint | Contract in `contracts/`, port in `application/ports/`, Axios module in `infrastructure/api/`, handler in `mocks/handlers/`, query hook in `presentation/react/queries/`, wiring in `app/` | One file per layer |
-| Network scenario | Entry in `mocks/scenarios/` registry | Data plus one handler modifier if new |
-| Screen | Folder in `presentation/react/screens/<screen>/` plus one route entry | One folder, one line |
-| Control binding | Entry in `content/input/key-bindings.ts` or `touch-layout.ts` | Data only |
+| To add...                                                 | Do this                                                                                                                                                                                    | Code touched                               |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
+| Enemy type (stats, look, behaviour id)                    | Entry in `content/enemies/enemy-types.ts` and weight in `spawn-table.ts`                                                                                                                   | Data only                                  |
+| Enemy behaviour (new AI)                                  | New module implementing `EnemyBehaviour`, registered in `domain/enemy/behaviour-registry.ts`                                                                                               | One new file, one registry line            |
+| Weapon or fire pattern                                    | Entry in `content/weapons/weapons.ts` (projectile count, lateral spacing, angle, cooldown, damage, speed, range)                                                                           | Data only                                  |
+| Ship class or colour                                      | Entry in `content/ships/ship-classes.ts`                                                                                                                                                   | Data only                                  |
+| New mechanic with state (power-up, armour, status effect) | New optional component on `Entity` plus a system registered in the pipeline order                                                                                                          | New folder in `domain/`, one pipeline line |
+| Feedback for an event (effect, sound, shake)              | Subscribe to the domain event in `presentation/pixi/effect/` or `content/audio/sound-cues.ts`                                                                                              | No domain change                           |
+| Number, rate, limit                                       | Field in `domain/config/gameplay-config.ts` with default in `content/gameplay/` and a unit comment                                                                                         | Config only                                |
+| Persisted value                                           | Versioned key in `infrastructure/storage/` with a migration for older versions                                                                                                             | One adapter entry                          |
+| API endpoint                                              | Contract in `contracts/`, port in `application/ports/`, Axios module in `infrastructure/api/`, handler in `mocks/handlers/`, query hook in `presentation/react/queries/`, wiring in `app/` | One file per layer                         |
+| Network scenario                                          | Entry in `mocks/scenarios/` registry                                                                                                                                                       | Data plus one handler modifier if new      |
+| Screen                                                    | Folder in `presentation/react/screens/<screen>/` plus one route entry                                                                                                                      | One folder, one line                       |
+| Control binding                                           | Entry in `content/input/key-bindings.ts` or `touch-layout.ts`                                                                                                                              | Data only                                  |
 
 If the extension point you need does not exist, **create the extension point** (small, documented, tested) instead of adding an exception inside core logic, and record the pattern in [ARCHITECTURE.md](../../ARCHITECTURE.md) and [DECISIONS.md](../architecture/DECISIONS.md).
 

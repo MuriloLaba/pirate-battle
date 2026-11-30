@@ -11,5 +11,5 @@ The upstream repository ships no licence file. The licence and original authorsh
 Any converted, optimised or generated asset (atlases, compressed audio, fonts) will be listed here with its source file, the tool and command that produced it, and its licence.
 
 | Derived file | Source | Tool | Licence |
-| --- | --- | --- | --- |
-| — | | | |
+| ------------ | ------ | ---- | ------- |
+| —            |        |      |         |
