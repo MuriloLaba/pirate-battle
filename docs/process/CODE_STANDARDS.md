@@ -29,7 +29,22 @@ Each system (movement, collision, combat, enemy, spawn, match...) appears with *
 | `src/testing/` | Test instrumentation bridge (seed, manual clock, state probe), inert unless enabled | Anything production depends on |
 | `src/app/` | Composition only: create services and wire them | Logic |
 
-Allowed imports flow one way: `shared` ← `contracts` ← `domain` ← `content` ← `application` ← `infrastructure` / `presentation` / `mocks` / `testing` ← `app`. ESLint enforces it; a lint error on a boundary is a design problem, not something to silence.
+Allowed imports (ESLint enforces this table; a lint error on a boundary is a design problem, not something to silence):
+
+| Layer | May import |
+| --- | --- |
+| `shared` | nothing inside `src/` |
+| `contracts` | `shared` |
+| `domain` | `shared` |
+| `content` | `domain`, `shared` |
+| `application` | `domain`, `content`, `contracts`, `shared` |
+| `infrastructure` | `application` (to implement its ports), `domain`, `contracts`, `shared` |
+| `presentation` | `application`, `domain`, `content`, `contracts`, `shared` (never `infrastructure`) |
+| `mocks` | `contracts`, `shared` |
+| `testing` | `application`, `domain`, `shared` |
+| `app` | everything (composition only) |
+
+Presentation reaches the outside world only through ports: React query hooks call `application` ports (for example `LeaderboardPort`), whose Axios implementations in `infrastructure/api/` are created in `app/` and injected through a React context. The domain never sees API transport types, and the mocks stay a standalone fake server.
 
 Inside a system folder:
 
@@ -58,7 +73,7 @@ Inside a system folder:
 | Feedback for an event (effect, sound, shake) | Subscribe to the domain event in `presentation/pixi/effect/` or `content/audio/sound-cues.ts` | No domain change |
 | Number, rate, limit | Field in `domain/config/gameplay-config.ts` with default in `content/gameplay/` and a unit comment | Config only |
 | Persisted value | Versioned key in `infrastructure/storage/` with a migration for older versions | One adapter entry |
-| API endpoint | Contract in `contracts/`, API module in `infrastructure/api/`, handler in `mocks/handlers/`, query hook in `presentation/react/queries/` | One file per layer |
+| API endpoint | Contract in `contracts/`, port in `application/ports/`, Axios module in `infrastructure/api/`, handler in `mocks/handlers/`, query hook in `presentation/react/queries/`, wiring in `app/` | One file per layer |
 | Network scenario | Entry in `mocks/scenarios/` registry | Data plus one handler modifier if new |
 | Screen | Folder in `presentation/react/screens/<screen>/` plus one route entry | One folder, one line |
 | Control binding | Entry in `content/input/key-bindings.ts` or `touch-layout.ts` | Data only |

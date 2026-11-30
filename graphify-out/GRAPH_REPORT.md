@@ -1,7 +1,7 @@
 # Graph Report - Jungle Gaming  (2026-11-30)
 
 ## Corpus Check
-- 17 files · ~212,899 words
+- 17 files · ~213,140 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 4, .xml 2, .swf 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `738266f3`
+- Built from commit: `4dbba596`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -36,12 +36,12 @@
 2. `Architecture` - 12 edges
 3. `Desafio React & Pixi JS — Pirate Battle` - 12 edges
 4. `Requirements traceability matrix` - 11 edges
-5. `Pirate Battle` - 10 edges
-6. `3. Backlog` - 10 edges
+5. `3. Backlog` - 10 edges
+6. `Pirate Battle` - 10 edges
 7. `Working guide for agents and contributors` - 9 edges
 8. `Code standards: reuse, permanence and scale` - 8 edges
-9. `Asset catalog` - 6 edges
-10. `2. Gameplay` - 6 edges
+9. `2. Gameplay` - 6 edges
+10. `Roadmap and project state` - 6 edges
 
 ## Surprising Connections (you probably didn't know these)
 - None detected - all connections are within the same source files.

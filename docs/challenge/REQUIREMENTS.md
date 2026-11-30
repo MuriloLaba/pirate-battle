@@ -168,7 +168,7 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 
 | ID | Requirement | Acceptance check | Backlog | Status |
 | --- | --- | --- | --- | --- |
-| DL-01 | Time estimate given before starting | [ROADMAP.md](../planning/ROADMAP.md) "Estimate" | P0 | done |
+| DL-01 | Time estimate given before starting | Estimate written in [ROADMAP.md](../planning/ROADMAP.md) "Estimate"; the owner sends it to Jungle Gaming before P0 starts | P0 | wip |
 | DL-02 | Repo has source, lockfile, assets, mocks, fixtures, tests | Clean checkout check | P8.5 | todo |
 | DL-03 | Public, working deploy that matches the code and runs the mocks; works on open and reload | Deployed URL check | P0.6, P8.5 | todo |
 | DL-04 | README: setup, env vars, controls, gameplay config, network scenarios select and reset, commands, how to reproduce failures | File complete | P8.3 | todo |

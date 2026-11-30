@@ -65,7 +65,7 @@ e2e/                      Playwright specs, fixtures, page objects, visual basel
 assets/                   upstream challenge assets, read-only (see docs/challenge/SOURCE.md)
 ```
 
-Import direction and layer rules: [CODE_STANDARDS.md §2](docs/process/CODE_STANDARDS.md). ESLint enforces them.
+Import rules per layer: [CODE_STANDARDS.md §2](docs/process/CODE_STANDARDS.md). ESLint enforces them. Presentation never imports infrastructure: React query hooks call ports from `application/ports/` (leaderboard, history, match records, storage), and `app/` injects the Axios and localStorage implementations through a services context (decision D22). Mocks depend only on `contracts` and `shared`, so they behave like an independent fake server.
 
 ## 3. React and PixiJS integration *(planned)*
 
