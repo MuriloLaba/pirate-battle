@@ -76,7 +76,9 @@ test.describe('movement on the display clock', () => {
 
     await page.keyboard.down('KeyW');
     await page.keyboard.down('KeyD');
-    await page.waitForTimeout(400);
+    await page.waitForTimeout(200);
+    const turning = await playerShip(page);
+    await page.waitForTimeout(200);
     await page.keyboard.up('KeyD');
     await page.keyboard.up('KeyW');
     const released = await playerShip(page);
@@ -85,7 +87,9 @@ test.describe('movement on the display clock', () => {
 
     const moved = Math.hypot((released.x ?? 992) - 992, (released.y ?? 800) - 800);
     expect(moved).toBeGreaterThan(10);
-    expect(Math.abs(released.heading ?? 0)).toBeGreaterThan(toRadians(5));
+    // A long hold can bring the bow round to north again, so one of two readings must show the turn.
+    const turned = [turning, released].some((ship) => Math.abs(ship.heading ?? 0) > toRadians(5));
+    expect(turned).toBe(true);
     expect(later.heading).toBe(released.heading);
     expect(later.speed ?? 0).toBeLessThanOrEqual(released.speed ?? 0);
   });
