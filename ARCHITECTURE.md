@@ -54,10 +54,9 @@ src/
     api/                  Axios instance, leaderboard / history / matches API modules
     storage/              versioned localStorage adapters
     input/                keyboard device, touch device, focus and visibility watcher
-    clock/                ticker clock, manual clock (tests)
     audio/                sound player
   presentation/
-    pixi/                 stage/, assets/, arena/, ship/, projectile/, effect/, overlay/, sync/
+    pixi/                 stage/ (GameHost, viewport fit, ticker clock), assets/, arena/, ship/, projectile/, effect/, overlay/, sync/
     react/                screens/<screen>/, components/, hooks/, queries/, a11y/
   mocks/                  MSW: browser worker, handlers/, fixtures/, db/, scenarios/
   testing/                instrumentation bridge (seed, manual clock, probes), inert unless enabled
@@ -67,10 +66,11 @@ assets/                   upstream challenge assets, read-only (see docs/challen
 
 Import rules per layer: [CODE_STANDARDS.md §2](docs/process/CODE_STANDARDS.md). ESLint enforces them. Presentation never imports infrastructure: React query hooks call ports from `application/ports/` (leaderboard, history, match records, storage), and `app/` injects the Axios and localStorage implementations through a services context (decision D22). Mocks depend only on `contracts` and `shared`, so they behave like an independent fake server.
 
-## 3. React and PixiJS integration _(planned)_
+## 3. React and PixiJS integration _(partly implemented)_
 
-- `presentation/pixi/stage/GameHost` is a plain class that owns the Pixi `Application`, the ticker subscription and every view. React mounts it through one hook, `useGameHost(containerRef, session)`.
-- **Strict Mode safety:** Pixi v8 init is async. The hook creates the host with an abort token; if React unmounts before init resolves, the host destroys itself as soon as init finishes. Mount → unmount → mount therefore leaves exactly one canvas and one ticker (AR-08).
+- _(implemented)_ `presentation/pixi/stage/game-host.ts` creates the `GameHost`: it owns the Pixi `Application`, the world container and its draw layers (`stage-layers.ts`), the letterbox fit and pointer mapping (`viewport-fit.ts`, pure and unit-tested) and a `Disposer`. Whatever attaches to the ticker or stage registers with `host.onDestroy`, so it is detached before Pixi destroys them, whichever React cleanup runs first. The match screen mounts it through `useGameHost(containerRef, options)`.
+- _(implemented)_ **Strict Mode safety:** Pixi v8 init is async. `shared/lifecycle/async-resource.ts` creates the host; if React releases it before init resolves, the host is destroyed as soon as init finishes. Mount → unmount → mount therefore leaves exactly one canvas and one ticker (AR-08: unit test, plus an E2E that leaves and restarts quickly).
+- _(implemented)_ The ticker does not run while sprites load; it starts with the match (D30). `presentation/react/screens/match/use-match-session.ts` creates the `MatchSession` once the host and every texture are ready.
 - React renders the match screen once. HUD widgets subscribe to `HudStore` with `useSyncExternalStore`; the store emits only when a display value changes (integer health, score, whole seconds, phase), so React renders at most a few times per second (AR-04).
 - Menus, dialogs, Options, Result and Captain's Log are React only; Pixi is not mounted outside the match screen.
 
@@ -94,10 +94,10 @@ Import rules per layer: [CODE_STANDARDS.md §2](docs/process/CODE_STANDARDS.md).
 
 - _(implemented)_ `scripts/sync-assets.mjs` copies the runtime subset of `assets/` into the git-ignored `public/game-assets/` before `dev` and `build`; `src/content/assets/served-assets.json` is the single definition of what is copied and where it is served (D24).
 - _(implemented)_ `content/assets/sprite-bundles.ts` lists the sprite bundles (arena, ships, ship-parts, effects, ship-overlay) as numbered series or named lists; `presentation/pixi/assets/resolve-sprite-bundle.ts` expands them to aliases and URLs at 1× and 2×. A unit test checks that every sprite exists upstream and is served.
-- Pixi `Assets` loads the match bundles with a progress callback shown on screen; a failure shows an accessible error with Retry, and combat never starts with missing textures (AR-05, UI-04).
-- Textures are loaded once and reused across matches. Per-match objects (views, pools, listeners, timers, ticker callback) are destroyed on exit or restart through a single `Disposer` that every creator registers with (AR-07).
+- _(implemented)_ `presentation/pixi/assets/sprite-loader.ts` loads the match bundles through Pixi `Assets` (strategy `throw`) with a progress callback shown on screen; a failure shows an accessible error with Retry, and combat never starts with missing textures (AR-05, UI-04). Pixi drops a failed file from its cache, so Retry fetches only what is missing.
+- _(implemented)_ Textures are loaded once and reused across matches (the host is destroyed with `texture: false`; an E2E checks that a second match makes no sprite request). Per-match objects (views, pools, listeners, timers, ticker callback) are destroyed on exit or restart through a single `Disposer` that every creator registers with (AR-07).
 - Projectile and effect views come from pools sized by config.
-- Stage resize: the world has a fixed logical size; the stage is scaled to fit the viewport (letterbox), with renderer resolution set from `devicePixelRatio` (capped). Pointer coordinates go through the inverse transform, so input and arena limits stay correct at any size (AR-06).
+- _(implemented)_ Stage resize: the world has a fixed logical size; the stage is scaled to fit the viewport (letterbox), with renderer resolution set from `devicePixelRatio` (capped). Pointer coordinates go through the inverse transform, so input and arena limits stay correct at any size (AR-06).
 
 ## 7. Local persistence _(planned)_
 
@@ -115,9 +115,9 @@ Versioned keys in localStorage, each read through a schema with defaults and a m
 
 The service worker file ships in `public/` and starts before React in every build, including the published one (MS-11). Handlers read and write a mock database persisted in localStorage and seeded from fixtures. A scenario registry modifies handlers (latency, failure, empty, paging, out-of-order, timeout after write, outage then recovery) with a seeded random source; scenarios are selected through a dev panel or `?scenario=` and reset through the same panel.
 
-## 10. Test instrumentation _(planned)_
+## 10. Test instrumentation
 
-With `?test=1` (or the E2E build flag) `src/testing/` exposes `window.__pirateBattle` with: set seed, switch to the manual clock and advance it, read a frozen state probe (entities, health, score, timer, phase). It never sets state directly; Playwright still presses the real controls, so rules, input, collisions and rendering run for real (TE-15, TE-16).
+With `?test=1` `src/testing/test-bridge.ts` exposes `window.__pirateBattle` with: set seed, switch to the manual clock and advance it, read a frozen state probe (`match-probe.ts`: seed, phase, time, steps, and entities with faction, position and health; score and timer join with their systems). `app/create-game-services.ts` installs it and hands its `MatchInstrumentation` (an application port) to the screens; production gets an inert one. It never sets state directly; Playwright still presses the real controls, so rules, input, collisions and rendering run for real (TE-15, TE-16).
 
 ## 11. Balancing decisions and limitations
 

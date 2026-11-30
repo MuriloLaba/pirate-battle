@@ -7,6 +7,7 @@ import { createQueryClient } from '../presentation/react/queries/create-query-cl
 import '../presentation/react/styles/global.css';
 import { App } from './App';
 import { AppProviders } from './AppProviders';
+import { createGameServices } from './create-game-services';
 import { MissingRootElementError } from './missing-root-element-error';
 
 const ROOT_ELEMENT_ID = 'root';
@@ -24,7 +25,7 @@ async function bootstrap(): Promise<void> {
 
   createRoot(rootElement).render(
     <StrictMode>
-      <AppProviders queryClient={createQueryClient()}>
+      <AppProviders queryClient={createQueryClient()} services={createGameServices()}>
         <App />
       </AppProviders>
     </StrictMode>,

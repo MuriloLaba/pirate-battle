@@ -1,12 +1,19 @@
 import type { ServedAssetsConfig } from '../../../content/assets/served-assets';
 import type { SpriteBundle, SpriteGroup } from '../../../content/assets/sprite-bundles';
 
-/** One sprite with its URL at each pixel density, relative to the app base URL. */
+/** One file of a sprite at one pixel density. */
+export interface SpriteSource {
+  /** URL relative to the app base URL. */
+  readonly url: string;
+  /** 1 for the regular file, 2 for a true 2× file. */
+  readonly resolution: 1 | 2;
+}
+
+/** One sprite and the densities it is available in, lowest first. */
 export interface ResolvedSprite {
   /** Stable texture alias, `<folder>/<file name without extension>`, e.g. `ships/ship_1`. */
   readonly alias: string;
-  readonly defaultUrl: string;
-  readonly retinaUrl: string;
+  readonly sources: readonly SpriteSource[];
 }
 
 const SPRITE_EXTENSION = '.png';
@@ -20,7 +27,7 @@ function fileNamesOf(group: SpriteGroup): readonly string[] {
   }
 }
 
-/** Expands a bundle's sprite groups into one entry per file. */
+/** Expands a bundle's sprite groups into one entry per sprite. */
 export function resolveSpriteBundle(
   bundle: SpriteBundle,
   served: Pick<ServedAssetsConfig, 'publicPath' | 'densities'>,
@@ -28,11 +35,28 @@ export function resolveSpriteBundle(
   return bundle.groups.flatMap((group) =>
     fileNamesOf(group).map((name) => {
       const relativePath = `${group.folder}/${name}${SPRITE_EXTENSION}`;
+      const regular: SpriteSource = {
+        url: `${served.publicPath}/${served.densities.default}/${relativePath}`,
+        resolution: 1,
+      };
+      const retina: SpriteSource = {
+        url: `${served.publicPath}/${served.densities.retina}/${relativePath}`,
+        resolution: 2,
+      };
       return {
         alias: `${group.folder}/${name}`,
-        defaultUrl: `${served.publicPath}/${served.densities.default}/${relativePath}`,
-        retinaUrl: `${served.publicPath}/${served.densities.retina}/${relativePath}`,
+        sources: group.hasRetina ? [regular, retina] : [regular],
       };
     }),
   );
+}
+
+/** The best source for a display: the 2× file on high-density screens when one exists. */
+export function pickSpriteSource(sprite: ResolvedSprite, devicePixelRatio: number): SpriteSource {
+  const wanted = devicePixelRatio > 1.25 ? 2 : 1;
+  const exact = sprite.sources.find((source) => source.resolution === wanted);
+  const fallback = sprite.sources[0];
+  if (exact) return exact;
+  if (fallback) return fallback;
+  throw new Error(`Sprite "${sprite.alias}" has no source.`);
 }

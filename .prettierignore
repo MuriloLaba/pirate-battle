@@ -1,4 +1,4 @@
-assets/
+/assets/
 dist/
 graphify-out/
 playwright-report/

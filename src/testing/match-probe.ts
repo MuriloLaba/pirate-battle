@@ -1,0 +1,45 @@
+// A frozen, serialisable copy of what a test may observe about a match (TE-15). Tests read it through
+// the bridge; they never get the live world, so they cannot change it.
+import type { MatchSession } from '../application/match/match-session';
+import type { Faction } from '../domain/world/components';
+import type { MatchPhase } from '../domain/match/match-phase';
+import { deepFreeze } from '../shared/object/deep-freeze';
+
+export interface EntityProbe {
+  readonly id: number;
+  readonly faction: Faction | null;
+  readonly x: number | null;
+  readonly y: number | null;
+  readonly heading: number | null;
+  readonly health: number | null;
+  readonly maxHealth: number | null;
+}
+
+export interface MatchProbe {
+  readonly seed: number;
+  readonly phase: MatchPhase;
+  readonly paused: boolean;
+  readonly elapsedSeconds: number;
+  readonly stepCount: number;
+  readonly entities: readonly EntityProbe[];
+}
+
+export function probeMatch(session: MatchSession): MatchProbe {
+  const { world } = session;
+  return deepFreeze({
+    seed: session.seed,
+    phase: world.phase,
+    paused: session.paused,
+    elapsedSeconds: world.elapsedSeconds,
+    stepCount: world.stepCount,
+    entities: [...world.entities.values()].map((entity) => ({
+      id: entity.id,
+      faction: entity.faction ?? null,
+      x: entity.transform?.position.x ?? null,
+      y: entity.transform?.position.y ?? null,
+      heading: entity.transform?.heading ?? null,
+      health: entity.health?.current ?? null,
+      maxHealth: entity.health?.max ?? null,
+    })),
+  });
+}
