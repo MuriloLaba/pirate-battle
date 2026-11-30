@@ -2,7 +2,7 @@
 
 A top-down 2D naval shooter built with React, strict TypeScript and PixiJS, with ranking and match history served by REST APIs mocked with MSW. This is a solution to the [Jungle Gaming game developer challenge](docs/challenge/CHALLENGE.md).
 
-> **Status:** foundation (P0) and engine core (P1) in place: config, world and fixed-step loop, input devices, Pixi stage with letterbox and a Strict Mode safe lifecycle, sprite loading with progress and Retry, and the E2E test bridge. Gameplay rules start with phase P2. Sections marked _(pending)_ are filled in as the matching roadmap item lands.
+> **Status:** vertical slice playable: the arena with its islands, the player ship sailing, turning and colliding with islands and the arena edge, the three weapons firing cannonballs that islands stop, and the ship and health bar drawn from the asset pack. Keyboard only for now (see Controls); touch buttons, pause, enemies, damage, the HUD and the match flow arrive with the rest of P2 to P4. Sections marked _(pending)_ are filled in as the matching roadmap item lands.
 
 - **Live demo:** <https://pirate-battle-chi.vercel.app> (Vercel; `pirate-battle.vercel.app` belongs to another project)
 - **Estimate:** 16 working days, see [ROADMAP.md](docs/planning/ROADMAP.md#1-estimate)
@@ -50,7 +50,7 @@ None. The app runs entirely in the browser; ranking and history are served by MS
 | Turn left / right           | `A` / `←`, `D` / `→` | Turn buttons      |
 | Fire front                  | `Space`              | Front fire button |
 | Fire left / right broadside | `Q` / `E`            | Side fire buttons |
-| Pause                       | `Esc` / `P`          | Pause button      |
+| Pause _(pending, P2.10)_    | `Esc` / `P`          | Pause button      |
 
 ## Gameplay configuration
 
