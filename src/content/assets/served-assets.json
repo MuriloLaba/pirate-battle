@@ -1,0 +1,18 @@
+{
+  "sourceDir": "assets",
+  "targetDir": "public/game-assets",
+  "publicPath": "game-assets",
+  "densities": {
+    "default": "png/default",
+    "retina": "png/retina"
+  },
+  "include": [
+    "png/default",
+    "png/retina",
+    "spritesheet",
+    "tilesheet",
+    "sounds",
+    "logo_jungle_gaming.svg",
+    "ui_scene_background.png"
+  ]
+}
