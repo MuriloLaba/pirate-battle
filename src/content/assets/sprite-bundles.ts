@@ -29,16 +29,56 @@ export interface SpriteBundle {
   readonly groups: readonly SpriteGroup[];
 }
 
+/** The 16 × 6 tile sheet, row by row: tile_N is column (N - 1) mod 16, row floor((N - 1) / 16). */
+export const tileSprites: SpriteSeries = {
+  kind: 'series',
+  folder: 'tiles',
+  hasRetina: true,
+  prefix: 'tile',
+  count: 96,
+};
+
+/** ship_N: colour = (N - 1) mod 6, damage stage = floor((N - 1) / 6), see D13. */
+export const shipSprites: SpriteSeries = {
+  kind: 'series',
+  folder: 'ships',
+  hasRetina: false,
+  prefix: 'ship',
+  count: 24,
+};
+
+export const shipPartSprites: SpriteList = {
+  kind: 'list',
+  folder: 'ship_parts',
+  hasRetina: false,
+  names: ['cannon_ball', 'cannon', 'cannon_loose', 'cannon_mobile'],
+};
+
+/** Health bars drawn over ships in the arena (GP-24). */
+export const shipOverlaySprites: SpriteList = {
+  kind: 'list',
+  folder: 'ui/hud',
+  hasRetina: true,
+  names: [
+    'health_frame',
+    'health_fill_green',
+    'health_fill_amber',
+    'health_fill_red',
+    'enemy_health_frame',
+    'enemy_health_fill_green',
+    'enemy_health_fill_red',
+  ],
+};
+
 export const spriteBundles: readonly SpriteBundle[] = [
   {
     id: 'arena',
-    groups: [{ kind: 'series', folder: 'tiles', hasRetina: true, prefix: 'tile', count: 96 }],
+    groups: [tileSprites],
   },
   {
     id: 'ships',
     groups: [
-      // ship_N: colour = (N - 1) mod 6, damage stage = floor((N - 1) / 6), see D13.
-      { kind: 'series', folder: 'ships', hasRetina: false, prefix: 'ship', count: 24 },
+      shipSprites,
       { kind: 'series', folder: 'ships', hasRetina: false, prefix: 'dinghy_large', count: 3 },
       { kind: 'series', folder: 'ships', hasRetina: false, prefix: 'dinghy_small', count: 3 },
     ],
@@ -46,12 +86,7 @@ export const spriteBundles: readonly SpriteBundle[] = [
   {
     id: 'ship-parts',
     groups: [
-      {
-        kind: 'list',
-        folder: 'ship_parts',
-        hasRetina: false,
-        names: ['cannon_ball', 'cannon', 'cannon_loose', 'cannon_mobile'],
-      },
+      shipPartSprites,
       { kind: 'series', folder: 'ship_parts', hasRetina: false, prefix: 'wood', count: 4 },
     ],
   },
@@ -64,21 +99,6 @@ export const spriteBundles: readonly SpriteBundle[] = [
   },
   {
     id: 'ship-overlay',
-    groups: [
-      {
-        kind: 'list',
-        folder: 'ui/hud',
-        hasRetina: true,
-        names: [
-          'health_frame',
-          'health_fill_green',
-          'health_fill_amber',
-          'health_fill_red',
-          'enemy_health_frame',
-          'enemy_health_fill_green',
-          'enemy_health_fill_red',
-        ],
-      },
-    ],
+    groups: [shipOverlaySprites],
   },
 ];

@@ -2,7 +2,7 @@
 
 The working board: what the challenge asks, what exists, what is missing and in what order to build it. Read this before picking a task and update it when you start and finish one. Requirements and their IDs are in [REQUIREMENTS.md](../challenge/REQUIREMENTS.md); game design and default numbers in [GDD.md](GDD.md); how to work in [AGENTS.md](../process/AGENTS.md).
 
-Last update: 2026-11-30 (P2.1 to P2.4 on `feat/gameplay-core`, stacked on `feat/engine-core`. Vertical slice in progress. Vercel: `main` deploys to https://pirate-battle-chi.vercel.app, PRs get previews.)
+Last update: 2026-11-30 (vertical slice done: P2.1 to P2.4 on `feat/gameplay-core`, P3.1 and P3.2 on `feat/arena-view`, each a PR stacked on the one before. Vercel: `main` deploys to https://pirate-battle-chi.vercel.app, PRs get previews.)
 
 Legend: ✅ done · 🟡 partial · ⬜ not started · 🔒 waits on another item. Size: S (half a day or less), M (about a day), L (more than a day, needs a short spec).
 
@@ -29,10 +29,11 @@ Order rule: a playable vertical slice (P0 → P1 → P2.1 to P2.4 → P3.1 to P3
 
 Fill in when you start and delete the row when the item is merged. Two rows must not touch the same files (conflict zones in [AGENTS.md](../process/AGENTS.md)).
 
-| Item                       | Who    | Branch               | State                                                                                                                                          |
-| -------------------------- | ------ | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| P1                         | Claude | `feat/engine-core`   | PR open, base `feat/foundation` (retarget to `package` after PR #1 merges)                                                                     |
-| P2.1 to P2.4, part of P2.5 | Claude | `feat/gameplay-core` | PR open, base `feat/engine-core`. P2.5 so far: flight, range, faction filter, removal on island, edge, range and hit; damage applies with P2.6 |
+| Item                              | Who    | Branch               | State                                                                                                                                                               |
+| --------------------------------- | ------ | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P1                                | Claude | `feat/engine-core`   | PR open, base `feat/foundation` (retarget to `package` after PR #1 merges)                                                                                          |
+| P2.1 to P2.4, part of P2.5        | Claude | `feat/gameplay-core` | PR open, base `feat/engine-core`. P2.5 so far: flight, range, faction filter, removal on island, edge, range and hit; damage applies with P2.6                      |
+| P3.1, P3.2, part of P3.3 and P3.6 | Claude | `feat/arena-view`    | PR open, base `feat/gameplay-core`. P3.3 so far: plain cannonball sprite (no pool, no trail). P3.6 so far: view sync and cleanup on exit; restart arrives with P2.9 |
 
 ## 3. Backlog
 
@@ -80,12 +81,12 @@ Fill in when you start and delete the row when the item is merged. Two rows must
 
 | Code | Item                                                                           | Size | Req          | State |
 | ---- | ------------------------------------------------------------------------------ | ---- | ------------ | ----- |
-| P3.1 | Arena renderer from map data (tile sheet, decorations)                         | S    | ST-03        | ⬜    |
-| P3.2 | Ship view (colour × damage stage), overhead health bars for player and enemies | S    | GP-24, GP-29 | ⬜    |
-| P3.3 | Projectile views with pooling, trails                                          | S    | GP-30        | ⬜    |
+| P3.1 | Arena renderer from map data (tile sheet, decorations)                         | S    | ST-03        | ✅    |
+| P3.2 | Ship view (colour × damage stage), overhead health bars for player and enemies | S    | GP-24, GP-29 | ✅    |
+| P3.3 | Projectile views with pooling, trails                                          | S    | GP-30        | 🟡    |
 | P3.4 | Effects: muzzle flash, impact, explosion, fire on damaged ships, sinking       | M    | GP-29, GP-30 | ⬜    |
 | P3.5 | Audio: event → sound cues, ambience loops, mute, autoplay unlock               | S    | GP-30        | ⬜    |
-| P3.6 | View sync and cleanup on exit and restart                                      | S    | AR-07, GP-23 | ⬜    |
+| P3.6 | View sync and cleanup on exit and restart                                      | S    | AR-07, GP-23 | 🟡    |
 
 ### P4 Screens and UI (2 days)
 

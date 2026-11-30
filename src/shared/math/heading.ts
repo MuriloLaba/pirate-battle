@@ -1,4 +1,4 @@
-// Headings in radians. 0 points up the screen (the ship sprites face up) and angles grow clockwise,
+// Headings in radians. 0 points up the screen (north) and angles grow clockwise,
 // so +π/2 points right. Every rotation in the game uses this one convention.
 import type { Vec2 } from './vec2';
 
