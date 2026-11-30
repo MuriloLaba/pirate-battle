@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796061388.746162,
-    "seen": 1796061430.6084714,
-    "ast_hash": "8ef6c088f1a5482c22c155aa5afff2e4",
+    "mtime": 1796061644.561792,
+    "seen": 1796061650.060121,
+    "ast_hash": "e0db41c76cb1ff412b138a63ce754542",
     "semantic_hash": ""
   },
   "assets/tilesheet/tilesheets.txt": {
@@ -54,9 +54,9 @@
     "semantic_hash": ""
   },
   "docs/architecture/DECISIONS.md": {
-    "mtime": 1796061368.9920905,
-    "seen": 1796061430.608476,
-    "ast_hash": "be2b1050b8ec19b74fdbe0d559cc4a70",
+    "mtime": 1796061646.2376454,
+    "seen": 1796061650.0601249,
+    "ast_hash": "44e14a866b7d4d8fb3dfb9ec32e737ac",
     "semantic_hash": ""
   },
   "docs/assets/ASSET_CATALOG.md": {
@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "docs/challenge/REQUIREMENTS.md": {
-    "mtime": 1796061360.592088,
-    "seen": 1796061430.60848,
-    "ast_hash": "7a4cb4f4b01f0c66d59bc7eccd505642",
+    "mtime": 1796061644.6020505,
+    "seen": 1796061650.060128,
+    "ast_hash": "36361b768c540c54c45c2bbc7097f4f6",
     "semantic_hash": ""
   },
   "docs/challenge/SOURCE.md": {
@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "docs/planning/ROADMAP.md": {
-    "mtime": 1796061388.5600643,
-    "seen": 1796061430.6084836,
-    "ast_hash": "7e674c5532fbe5da6448846a94e9654f",
+    "mtime": 1796061644.6444979,
+    "seen": 1796061650.0601313,
+    "ast_hash": "7ae82343f89af6f1034552bb8e0871db",
     "semantic_hash": ""
   },
   "docs/process/AGENTS.md": {

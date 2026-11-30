@@ -4,7 +4,7 @@ A top-down 2D naval shooter built with React, strict TypeScript and PixiJS, with
 
 > **Status:** foundation (roadmap phase P0) in place: build, lint, unit and E2E tooling, MSW in every build, asset sync. Gameplay starts with phase P1. Sections marked _(pending)_ are filled in as the matching roadmap item lands.
 
-- **Live demo:** _(pending, P0.6)_
+- **Live demo:** <https://pirate-battle-chi.vercel.app> (Vercel; `pirate-battle.vercel.app` belongs to another project)
 - **Estimate:** 16 working days, see [ROADMAP.md](docs/planning/ROADMAP.md#1-estimate)
 - **Architecture:** [ARCHITECTURE.md](ARCHITECTURE.md)
 - **All documents:** [docs/README.md](docs/README.md)

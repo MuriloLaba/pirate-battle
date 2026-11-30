@@ -2,7 +2,7 @@
 
 The working board: what the challenge asks, what exists, what is missing and in what order to build it. Read this before picking a task and update it when you start and finish one. Requirements and their IDs are in [REQUIREMENTS.md](../challenge/REQUIREMENTS.md); game design and default numbers in [GDD.md](GDD.md); how to work in [AGENTS.md](../process/AGENTS.md).
 
-Last update: 2026-11-30 (P0 foundation on `feat/foundation`: scaffold, lint boundaries, MSW boot, Axios, Query, Playwright, CI, asset sync. Vercel project still to be created.)
+Last update: 2026-11-30 (P0 foundation in PR #1 to `package`. Vercel project linked and deployed by CLI at https://pirate-battle-chi.vercel.app; Git integration waits on GitHub access for the Vercel app.)
 
 Legend: ✅ done · 🟡 partial · ⬜ not started · 🔒 waits on another item. Size: S (half a day or less), M (about a day), L (more than a day, needs a short spec).
 
