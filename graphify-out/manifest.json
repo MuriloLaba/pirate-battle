@@ -3852,9 +3852,9 @@
     "semantic_hash": ""
   },
   "e2e/specs/movement.spec.ts": {
-    "mtime": 1796078180.7325513,
-    "seen": 1796078337.0455003,
-    "ast_hash": "ba8dad86ff5b265bdc727269e848faa6",
+    "mtime": 1796078431.3538656,
+    "seen": 1796078494.0974932,
+    "ast_hash": "017e4fdf7f884aaac803994cbb77c871",
     "semantic_hash": ""
   },
   "e2e/specs/weapons.spec.ts": {
