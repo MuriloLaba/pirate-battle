@@ -2,7 +2,7 @@
 
 The working board: what the challenge asks, what exists, what is missing and in what order to build it. Read this before picking a task and update it when you start and finish one. Requirements and their IDs are in [REQUIREMENTS.md](../challenge/REQUIREMENTS.md); game design and default numbers in [GDD.md](GDD.md); how to work in [AGENTS.md](../process/AGENTS.md).
 
-Last update: 2026-11-30 (P0 foundation in PR #1 to `package`. Vercel project linked and deployed by CLI at https://pirate-battle-chi.vercel.app; Git integration waits on GitHub access for the Vercel app.)
+Last update: 2026-11-30 (P0 foundation in PR #1 to `package`. Vercel project connected to GitHub: `main` deploys to https://pirate-battle-chi.vercel.app, PRs get previews.)
 
 Legend: ✅ done · 🟡 partial · ⬜ not started · 🔒 waits on another item. Size: S (half a day or less), M (about a day), L (more than a day, needs a short spec).
 
@@ -44,7 +44,7 @@ Fill in when you start and delete the row when the item is merged. Two rows must
 | P0.3 | Folder skeleton from ARCHITECTURE §2, composition root, Strict Mode on                                                      | S    | AR-02, AR-08               | ✅    |
 | P0.4 | MSW worker in `public/` started before React in every build; Axios instance; QueryClient provider                           | S    | ST-05, ST-06, MS-11        | ✅    |
 | P0.5 | Playwright config: Chromium desktop and mobile projects, HTML report, traces on failure, console-error guard                | S    | ST-07, TE-13, TE-18, DL-09 | ✅    |
-| P0.6 | Vercel project with SPA rewrite; GitHub Actions: typecheck, lint, unit, build, E2E                                          | S    | DL-03, DL-08               | 🟡    |
+| P0.6 | Vercel project with SPA rewrite; GitHub Actions: typecheck, lint, unit, build, E2E                                          | S    | DL-03, DL-08               | ✅    |
 | P0.7 | Asset pipeline: script that copies the runtime subset of `assets/` to the served folder; typed asset manifest; `CREDITS.md` | S    | UI-01                      | ✅    |
 
 ### P1 Engine core (2 days)
