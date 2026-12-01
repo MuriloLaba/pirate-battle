@@ -2,14 +2,16 @@
    compact column when the screen is short (phones held sideways, UI-04). */
 .menu-screen,
 .options-screen,
-.captains-log-screen {
+.captains-log-screen,
+.result-screen {
   height: 100%;
   overflow: auto;
 }
 
 .menu-screen:focus,
 .options-screen:focus,
-.captains-log-screen:focus {
+.captains-log-screen:focus,
+.result-screen:focus {
   outline: none;
 }
 

@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796129996.6842759,
-    "seen": 1796130033.0655835,
-    "ast_hash": "54f5bc27ca0649ee989ebb8a5e78cc6c",
+    "mtime": 1796130485.406527,
+    "seen": 1796130514.5910912,
+    "ast_hash": "1ef345ed88da76596f47b16d40b32507",
     "semantic_hash": ""
   },
   "assets/tilesheet/tilesheets.txt": {
@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   "docs/README.md": {
-    "mtime": 1796061328.8944893,
-    "seen": 1796061430.6084747,
-    "ast_hash": "ed1fd1091753ba3466a848bd3c78670a",
+    "mtime": 1796130483.8417003,
+    "seen": 1796130514.5910933,
+    "ast_hash": "7d3e09714434c6f62b09f38f3ab07a1a",
     "semantic_hash": ""
   },
   "docs/architecture/DECISIONS.md": {
@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "docs/challenge/REQUIREMENTS.md": {
-    "mtime": 1796129960.513561,
-    "seen": 1796130033.065603,
-    "ast_hash": "8b9a6c59e72fde266b3e22b6aaab960d",
+    "mtime": 1796130483.8519466,
+    "seen": 1796130514.591097,
+    "ast_hash": "b922621371c377ff124efdd41bcfa598",
     "semantic_hash": ""
   },
   "docs/challenge/SOURCE.md": {
@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "docs/planning/ROADMAP.md": {
-    "mtime": 1796129996.9746964,
-    "seen": 1796130033.0656123,
-    "ast_hash": "e92373fe8294f2f612899f6efad2e383",
+    "mtime": 1796130485.5861435,
+    "seen": 1796130514.5910997,
+    "ast_hash": "25fba6422fd9da8aead75deee374c099",
     "semantic_hash": ""
   },
   "docs/process/AGENTS.md": {
@@ -5271,6 +5271,30 @@
     "mtime": 1796083626.6493812,
     "seen": 1796130033.0653667,
     "ast_hash": "25bfb69617978d8d1afcd545b8081cfe",
+    "semantic_hash": ""
+  },
+  ".github/workflows/visual-baselines.yml": {
+    "mtime": 1796130244.6971018,
+    "seen": 1796130514.5907302,
+    "ast_hash": "5ca979ceb0ae66102bffcd0c06f3d887",
+    "semantic_hash": ""
+  },
+  "e2e/specs/scoring.spec.ts": {
+    "mtime": 1796130198.1888282,
+    "seen": 1796130514.5907574,
+    "ast_hash": "32630aba1d742918d60e797cb7d2da0c",
+    "semantic_hash": ""
+  },
+  "e2e/specs/visual.spec.ts": {
+    "mtime": 1796130346.8455787,
+    "seen": 1796130514.5907583,
+    "ast_hash": "1b17952f7e5b4a58086daec00cd0487e",
+    "semantic_hash": ""
+  },
+  "docs/specs/SPEC_E2E.md": {
+    "mtime": 1796130483.840699,
+    "seen": 1796130514.5911021,
+    "ast_hash": "c30afd5f7c3116cd2aa3a6a994ec933d",
     "semantic_hash": ""
   },
   "package-lock.json": {
