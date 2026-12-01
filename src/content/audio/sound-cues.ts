@@ -56,3 +56,6 @@ export interface AudioThresholds {
 }
 
 export const audioThresholds: AudioThresholds = { timeWarningSeconds: 10, lowHealthFraction: 0.33 };
+
+/** The menus' cues, loaded when the app starts so the first click is heard. */
+export const menuCues = ['uiClick', 'uiBack'] as const satisfies readonly SoundCueId[];

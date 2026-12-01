@@ -1,5 +1,6 @@
 // Picks the implementation of every service screens use (D22). The only place that knows whether
 // the test bridge is on (D19).
+import { soundsOfCues } from '../application/audio/cue-player';
 import { createStoredSoundSettings } from '../application/audio/stored-sound-settings';
 import { createOptionsStore } from '../application/options/options-store';
 import type { AttachKeyboard } from '../application/ports/keyboard-input';
@@ -7,6 +8,7 @@ import { noMatchInstrumentation } from '../application/ports/match-instrumentati
 import type { AttachPageFocus } from '../application/ports/page-focus';
 import type { SoundPlayer } from '../application/ports/sound-player';
 import { servedAssetsConfig } from '../content/assets/served-assets';
+import { menuCues } from '../content/audio/sound-cues';
 import { soundExtension, soundFolder } from '../content/audio/sound-files';
 import { defaultGameplayConfig } from '../content/gameplay/default-gameplay-config';
 import { playerOptionLimits } from '../content/gameplay/option-limits';
@@ -51,6 +53,7 @@ export function createGameServices(): GameServices {
     ? installTestBridge(window as unknown as Record<string, unknown>)
     : undefined;
   const soundPlayer = bridge?.soundPlayer ?? createSoundPlayer();
+  soundPlayer.preload(soundsOfCues(menuCues));
   const storage = createBrowserKeyValueStorage(browserStorage());
   return {
     matchInstrumentation: bridge?.instrumentation ?? noMatchInstrumentation,
