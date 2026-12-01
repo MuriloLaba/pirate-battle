@@ -3,11 +3,10 @@
 // after the simulation steps and before Pixi draws.
 import type { EntityId } from '../../../domain/world/entity';
 import type { World } from '../../../domain/world/world';
-import type { StageLayers } from '../stage/game-host';
-import type { EntityView, EntityViewFactory } from './entity-view';
+import type { EntityView, EntityViewFactory, ViewContext, ViewFrame } from './entity-view';
 
 export interface ViewSync {
-  sync(): void;
+  sync(frame: ViewFrame): void;
   /** Destroys every view. */
   destroy(): void;
   /** Number of live views, for tests and leak checks. */
@@ -16,7 +15,7 @@ export interface ViewSync {
 
 export function createViewSync(
   world: Readonly<World>,
-  layers: StageLayers,
+  context: ViewContext,
   factories: readonly EntityViewFactory[],
 ): ViewSync {
   const views = new Map<EntityId, EntityView>();
@@ -24,7 +23,7 @@ export function createViewSync(
   const viewless = new Set<EntityId>();
 
   return {
-    sync() {
+    sync(frame) {
       for (const [id, view] of views) {
         if (world.entities.has(id)) continue;
         view.destroy();
@@ -36,13 +35,13 @@ export function createViewSync(
         let view = views.get(entity.id);
         if (!view && !viewless.has(entity.id)) {
           for (const factory of factories) {
-            view = factory.create(entity, layers);
+            view = factory.create(entity, context);
             if (view) break;
           }
           if (view) views.set(entity.id, view);
           else viewless.add(entity.id);
         }
-        view?.update(entity);
+        view?.update(entity, frame);
       }
     },
     destroy() {

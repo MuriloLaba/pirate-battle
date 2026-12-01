@@ -8,6 +8,7 @@ import { createWorld, type World } from '../../domain/world/world';
 import { createMulberry32 } from '../../shared/random/random-source';
 import type { PauseReason } from '../pause/pause-reason';
 import type { FrameClock } from '../ports/frame-clock';
+import { createMatchEventHub, type MatchEvents } from './match-events';
 import type { MatchRuleset } from './match-ruleset';
 import { createMatchStatusStore, readMatchStatus, type MatchStatusStore } from './match-status';
 import { createSimulationRunner } from './simulation-runner';
@@ -30,6 +31,8 @@ export interface MatchSession {
   readonly world: Readonly<World>;
   /** What screens show; refreshed after every frame and on pause and resume. */
   readonly status: MatchStatusStore;
+  /** Domain events of every step, by type (effects, audio). Cleared when the match is disposed. */
+  readonly events: MatchEvents;
   start(): void;
   /** Freezes the simulation; the reason is kept for the screens. Policy lives in the PauseController. */
   pause(reason: PauseReason): void;
@@ -46,6 +49,7 @@ export function createMatchSession(options: MatchSessionOptions): MatchSession {
   const world = createWorld();
   ruleset.setUp(world, config);
   let pauseReason: PauseReason | null = null;
+  const events = createMatchEventHub();
   const status = createMatchStatusStore(() => readMatchStatus(world, config, pauseReason));
   const runner = createSimulationRunner({
     world,
@@ -54,7 +58,10 @@ export function createMatchSession(options: MatchSessionOptions): MatchSession {
     random: createMulberry32(seed),
     clock,
     readIntents,
-    onEvents: onEvents ?? (() => undefined),
+    onEvents: (stepEvents) => {
+      events.publish(stepEvents);
+      onEvents?.(stepEvents);
+    },
     onFrame: () => {
       status.refresh();
     },
@@ -66,6 +73,7 @@ export function createMatchSession(options: MatchSessionOptions): MatchSession {
     seed,
     world,
     status,
+    events,
     start() {
       if (!disposed) runner.start();
     },
@@ -89,6 +97,7 @@ export function createMatchSession(options: MatchSessionOptions): MatchSession {
       if (disposed) return;
       disposed = true;
       runner.stop();
+      events.clear();
     },
     get disposed() {
       return disposed;

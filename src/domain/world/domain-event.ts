@@ -67,3 +67,8 @@ export type DomainEventType = keyof DomainEventMap;
 export type DomainEvent = {
   [Type in DomainEventType]: { readonly type: Type } & DomainEventMap[Type];
 }[DomainEventType];
+
+/** Every event keyed by its type, so a listener can subscribe to one kind (D08). */
+export type DomainEventsByType = {
+  [Type in DomainEventType]: Extract<DomainEvent, { readonly type: Type }>;
+};
