@@ -4,11 +4,11 @@ How to work on this project, alone or with several agents at once, without stepp
 
 ## 0. Branches and delivery (read first)
 
-| Branch | Role |
-| --- | --- |
-| `main` | **Delivered and deployed.** The public evaluation URL builds from it. Never receives direct commits; only promotions from `package` |
-| `package` | **Integration and testing.** Base of every work branch and target of every PR. Must stay green |
-| `feat/<topic>`, `fix/<topic>`, `docs/<topic>`, `refactor/<topic>`, `test/<topic>` | **One branch per item**, cut from `package`, deleted after merge |
+| Branch                                                                            | Role                                                                                                                                |
+| --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `main`                                                                            | **Delivered and deployed.** The public evaluation URL builds from it. Never receives direct commits; only promotions from `package` |
+| `package`                                                                         | **Integration and testing.** Base of every work branch and target of every PR. Must stay green                                      |
+| `feat/<topic>`, `fix/<topic>`, `docs/<topic>`, `refactor/<topic>`, `test/<topic>` | **One branch per item**, cut from `package`, deleted after merge                                                                    |
 
 Flow:
 
@@ -53,14 +53,14 @@ All must pass. State plainly what was not verified (for example the look on a re
 
 Files many tasks touch. Keep changes there small and local; integrate one task at a time.
 
-| File or folder | Why it collides | How to handle |
-| --- | --- | --- |
-| `src/app/` | Composition root wires every service | Add small blocks; keep both sides on conflict |
-| `src/domain/world/pipeline.ts` | System order | One line per system; never reorder others without a decision row |
-| `src/domain/config/gameplay-config.ts`, `src/content/gameplay/` | Every new number | One block per task, no reordering |
-| `src/mocks/scenarios/` | Every network scenario | One entry per scenario |
-| `docs/planning/ROADMAP.md`, `docs/challenge/REQUIREMENTS.md` | Every task updates status | Edit only your rows |
-| `graphify-out/` | Generated | Never merge by hand: rerun `graphify update .` |
+| File or folder                                                  | Why it collides                      | How to handle                                                    |
+| --------------------------------------------------------------- | ------------------------------------ | ---------------------------------------------------------------- |
+| `src/app/`                                                      | Composition root wires every service | Add small blocks; keep both sides on conflict                    |
+| `src/domain/world/pipeline.ts`                                  | System order                         | One line per system; never reorder others without a decision row |
+| `src/domain/config/gameplay-config.ts`, `src/content/gameplay/` | Every new number                     | One block per task, no reordering                                |
+| `src/mocks/scenarios/`                                          | Every network scenario               | One entry per scenario                                           |
+| `docs/planning/ROADMAP.md`, `docs/challenge/REQUIREMENTS.md`    | Every task updates status            | Edit only your rows                                              |
+| `graphify-out/`                                                 | Generated                            | Never merge by hand: rerun `graphify update .`                   |
 
 ## 5. Parallel work
 

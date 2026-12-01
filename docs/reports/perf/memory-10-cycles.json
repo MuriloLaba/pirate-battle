@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-01T13:31:00.727Z",
+  "machine": {
+    "cpu": "Intel(R) Core(TM) Ultra X7 358H (16 logical cores)",
+    "memoryGb": 31,
+    "os": "win32 10.0.26300",
+    "browser": "Chromium 159.0.8154.6 (headless)",
+    "gpu": "ANGLE (Intel, Intel(R) Arc(TM) B390 GPU (0x0000B080) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "viewport": "1280 × 720, device pixel ratio 1"
+  },
+  "playMsPerCycle": 30000,
+  "cycles": [
+    {
+      "cycle": 0,
+      "label": "menu, before any match",
+      "heapMb": 4.24,
+      "domNodes": 137,
+      "listeners": 178,
+      "canvases": 0
+    },
+    {
+      "cycle": 1,
+      "label": "menu, after leaving",
+      "heapMb": 8.72,
+      "domNodes": 215,
+      "listeners": 198,
+      "canvases": 0
+    },
+    {
+      "cycle": 2,
+      "label": "menu, after leaving",
+      "heapMb": 9.17,
+      "domNodes": 215,
+      "listeners": 199,
+      "canvases": 0
+    },
+    {
+      "cycle": 3,
+      "label": "menu, after leaving",
+      "heapMb": 9.42,
+      "domNodes": 198,
+      "listeners": 199,
+      "canvases": 0
+    },
+    {
+      "cycle": 4,
+      "label": "menu, after leaving",
+      "heapMb": 9.47,
+      "domNodes": 215,
+      "listeners": 199,
+      "canvases": 0
+    },
+    {
+      "cycle": 5,
+      "label": "menu, after leaving",
+      "heapMb": 9.48,
+      "domNodes": 149,
+      "listeners": 199,
+      "canvases": 0
+    },
+    {
+      "cycle": 6,
+      "label": "menu, after leaving",
+      "heapMb": 9.65,
+      "domNodes": 149,
+      "listeners": 200,
+      "canvases": 0
+    },
+    {
+      "cycle": 7,
+      "label": "menu, after leaving",
+      "heapMb": 9.95,
+      "domNodes": 198,
+      "listeners": 198,
+      "canvases": 0
+    },
+    {
+      "cycle": 8,
+      "label": "menu, after leaving",
+      "heapMb": 9.94,
+      "domNodes": 215,
+      "listeners": 203,
+      "canvases": 0
+    },
+    {
+      "cycle": 9,
+      "label": "menu, after leaving",
+      "heapMb": 10.41,
+      "domNodes": 215,
+      "listeners": 202,
+      "canvases": 0
+    },
+    {
+      "cycle": 10,
+      "label": "menu, after leaving",
+      "heapMb": 10.47,
+      "domNodes": 215,
+      "listeners": 198,
+      "canvases": 0
+    }
+  ],
+  "growthAfterFirstCycle": {
+    "heapMb": 1.75,
+    "domNodes": 0,
+    "listeners": 0
+  }
+}

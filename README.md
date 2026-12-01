@@ -2,9 +2,16 @@
 
 A top-down 2D naval shooter built with React, strict TypeScript and PixiJS, with ranking and match history served by REST APIs mocked with MSW. This is a solution to the [Jungle Gaming game developer challenge](docs/challenge/CHALLENGE.md).
 
-> **Status:** planning baseline. The repository holds the challenge, the assets and the full plan; application code starts with roadmap phase P0. Sections marked *(pending)* are filled in as the matching roadmap item lands.
+> **Status:** feature complete. The match has every rule of the challenge: the player ship sails and collides, its three weapons have their own cooldowns, Chasers ram and Shooters close in and fire, and the match ends on time or when the ship sinks. Pauses never count against the clock. Every event has its effects and sounds. Around the match:
+>
+> - the menus and Options use the atlas art;
+> - the HUD and touch controls work on phones held sideways;
+> - finished matches are recorded through a persisted outbox;
+> - the Captain's Log shows the Ranking and your Match History.
+>
+> The API behind them is mocked with MSW, with 14 selectable network scenarios. Open items for the owner are listed in [ROADMAP.md](docs/planning/ROADMAP.md#4-open-questions-for-the-project-owner).
 
-- **Live demo:** *(pending, P0.6)*
+- **Live demo:** <https://pirate-battle-chi.vercel.app> (Vercel; `pirate-battle.vercel.app` belongs to another project)
 - **Estimate:** 16 working days, see [ROADMAP.md](docs/planning/ROADMAP.md#1-estimate)
 - **Architecture:** [ARCHITECTURE.md](ARCHITECTURE.md)
 - **All documents:** [docs/README.md](docs/README.md)
@@ -13,59 +20,95 @@ A top-down 2D naval shooter built with React, strict TypeScript and PixiJS, with
 
 React · TypeScript (strict) · PixiJS · TanStack Query · Axios · MSW · Playwright · Vite · Vitest
 
-## Setup *(pending, P0.1)*
+## Setup
 
 Requirements: Node.js 22 or newer, npm.
 
 ```powershell
 npm ci
 npx playwright install chromium
-npm run dev
+npm run dev          # http://localhost:5173
 ```
 
-## Environment variables *(pending, P0.4)*
+## Environment variables
 
-None are required. Optional variables will be listed in `.env.example`.
+None. The app runs entirely in the browser; ranking and history are served by MSW in every build.
 
-## Commands *(pending, P0.1)*
+## Commands
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Development server with MSW |
-| `npm run build` | Optimised production build |
-| `npm run preview` | Serve the production build locally |
-| `npm run lint` | ESLint with zero warnings, including layer boundaries |
-| `npm run typecheck` | TypeScript in strict mode |
-| `npm run test` | Unit tests (Vitest) |
-| `npm run e2e` | Playwright suite (Chromium desktop and mobile) |
-| `npm run e2e:report` | Open the last HTML report |
+| Command               | What it does                                                                    |
+| --------------------- | ------------------------------------------------------------------------------- |
+| `npm run dev`         | Sync assets, then development server with MSW                                   |
+| `npm run build`       | Sync assets, typecheck, optimised production build                              |
+| `npm run preview`     | Serve the production build locally                                              |
+| `npm run lint`        | ESLint with zero warnings, including layer boundaries                           |
+| `npm run typecheck`   | TypeScript in strict mode                                                       |
+| `npm run test`        | Unit tests (Vitest)                                                             |
+| `npm run e2e`         | Build, preview and run Playwright (desktop + mobile)                            |
+| `npm run e2e:report`  | Open the last HTML report                                                       |
+| `npm run format`      | Prettier on the whole repository                                                |
+| `npm run assets:sync` | Copy runtime assets from `assets/` to `public/game-assets/`                     |
+| `npm run perf:match`  | Record FPS, p95 frame time and entities over a 3-minute match (needs `preview`) |
+| `npm run perf:memory` | Five start, play and leave cycles with heap readings (needs `preview`)          |
 
 ## Controls
 
-| Action | Keyboard | Touch |
-| --- | --- | --- |
-| Sail forward | `W` / `↑` | Forward button |
-| Turn left / right | `A` / `←`, `D` / `→` | Turn buttons |
-| Fire front | `Space` | Front fire button |
-| Fire left / right broadside | `Q` / `E` | Side fire buttons |
-| Pause | `Esc` / `P` | Pause button |
+| Action                      | Keyboard             | Touch                       |
+| --------------------------- | -------------------- | --------------------------- |
+| Sail forward                | `W` / `↑`            | Forward button              |
+| Turn left / right           | `A` / `←`, `D` / `→` | Turn buttons                |
+| Fire front                  | `Space`              | Front fire button           |
+| Fire left / right broadside | `Q` / `E`            | Side fire buttons           |
+| Pause / resume              | `Esc` / `P`          | Pause button                |
+| Sound on / off              | `M`                  | Sound button (pause dialog) |
+
+Touch buttons appear on touch screens only; several can be held at once, so the ship can sail and fire together. Phones play in landscape: turning one upright pauses the match until it is turned back and resumed.
 
 ## Gameplay configuration
 
 All gameplay numbers live in one typed config (`src/content/gameplay/`); defaults and their reasoning are in [GDD.md](docs/planning/GDD.md). The Options screen exposes:
 
-| Option | Default | Limits |
-| --- | --- | --- |
-| Game session time | 120 s | 60 to 180 s, step 10 s |
-| Enemy spawn time | 3 s | 1 to 10 s, step 0.5 s |
+| Option            | Default | Limits                 |
+| ----------------- | ------- | ---------------------- |
+| Game session time | 120 s   | 60 to 180 s, step 10 s |
+| Enemy spawn time  | 3 s     | 1 to 10 s, step 0.5 s  |
 
-## Network scenarios *(pending, P6.3)*
+A value outside the limits or off the step is refused with the rule it breaks, and Save stays disabled until both values are valid. Saved options are kept in localStorage (`pirate-battle/v1/options`) and apply to every match started afterwards; a match already running keeps the values it started with.
 
-How to select a scenario, reset the mock database and reproduce each failure will be documented here.
+## Network scenarios
 
-## Tests and reports *(pending, P7, P8)*
+The ranking and history API is mocked with MSW in every build, including the published one. Pick a network scenario in **Options → Mock network** (the page reloads), or open the app with `?scenario=<id>`; the choice is kept until you change it. **Reset Data** forgets every recorded match, pending record and the last result, and goes back to `success`. `?mockSeed=<n>` changes the seed that draws latencies.
 
-Playwright HTML report, failure traces and the performance report will be in `docs/reports/`.
+| Id                 | What happens                                                                |
+| ------------------ | --------------------------------------------------------------------------- |
+| `success`          | Every request answers within 200 ms (default)                               |
+| `empty`            | No other captains: empty ranking until you record a match                   |
+| `many-pages`       | Ten times the usual captains, for paging                                    |
+| `slow`             | Every answer takes 2.5 s                                                    |
+| `variable-latency` | Answers take 0.1 s to 2 s                                                   |
+| `out-of-order`     | Page 1 answers after 1.5 s, other pages at once, so answers cross           |
+| `timeout`          | No request answers; the client gives up after 3 s                           |
+| `offline`          | Every request loses its connection                                          |
+| `client-error`     | Every request answers HTTP 400                                              |
+| `server-error`     | Every request answers HTTP 500                                              |
+| `ranking-down`     | The ranking answers 503; history and recording work                         |
+| `history-down`     | The history answers 503; ranking and recording work                         |
+| `write-timeout`    | A new match is stored but its first answer never comes; the resend finds it |
+| `outage`           | Everything answers 503 until you switch back; pending records are sent then |
+
+To reproduce a recovery: choose `outage`, finish a match (the result says it is not recorded yet and offers Retry), then switch back to `success`: the page reloads and the record is sent.
+
+## Tests and reports
+
+| Command              | What it does                                                                |
+| -------------------- | --------------------------------------------------------------------------- |
+| `npm run test`       | Unit tests (Vitest)                                                         |
+| `npm run e2e`        | Builds, serves the build and runs Playwright on Chromium desktop and mobile |
+| `npm run e2e:report` | Opens the last Playwright HTML report (`playwright-report/`)                |
+
+Every challenge test area and the spec that covers it are listed in [docs/specs/SPEC_E2E.md](docs/specs/SPEC_E2E.md). Opening the app with `?test=1` exposes `window.__pirateBattle` (`setSeed`, `useManualClock`, `advance`, `probe`, `sounds`): tests fix the seed and drive the simulation clock, but play through the real controls (ARCHITECTURE §10). Failure traces are kept in `test-results/`; CI uploads them with the report.
+
+Visual baselines (`e2e/__screenshots__/`) are rendered on Linux, so `visual.spec.ts` is skipped on other systems. To render them again, run the **Visual baselines** workflow from the Actions tab (or push a commit whose message contains `[update-baselines]`), download its artifact into `e2e/__screenshots__/` and commit it.
 
 ## Assets and credits
 

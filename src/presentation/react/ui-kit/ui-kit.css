@@ -1,0 +1,249 @@
+/* The UI kit (P4.1, SC-13): atlas art through the custom properties UiTheme sets. Sizes follow the
+   atlas layout in logical pixels; text stays real text, so it scales and reads aloud (UI-06). */
+
+.ui-theme {
+  height: 100%;
+}
+
+/* Wooden panel: 9-slice, the atlas borders kept whole at any size. */
+.ui-panel {
+  border-style: solid;
+  border-color: transparent;
+  border-width: 40px 32px;
+  border-image-source: var(--ui-panel);
+  border-image-slice: var(--ui-panel-slice) fill;
+  border-image-repeat: stretch;
+  padding: 0.5rem 1rem;
+  color: #f6e7c8;
+}
+
+/* Menu buttons: gold primary and dark secondary, stretched by their slice. */
+.game-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 15rem;
+  min-height: 4.5rem;
+  margin: 0;
+  padding: 0 0.5rem;
+  border-style: solid;
+  border-color: transparent;
+  border-width: 22px 34px;
+  border-image-source: var(--ui-primary);
+  border-image-slice: var(--ui-button-slice) fill;
+  background: none;
+  color: #3b2410;
+  font:
+    800 1.6rem/1 system-ui,
+    'Segoe UI',
+    sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.game-button:hover:not(:disabled) {
+  border-image-source: var(--ui-primary-hover);
+}
+
+.game-button:active:not(:disabled) {
+  border-image-source: var(--ui-primary-pressed);
+}
+
+.game-button:disabled {
+  border-image-source: var(--ui-primary-disabled);
+  color: #5f5547;
+  cursor: not-allowed;
+}
+
+.game-button--secondary {
+  min-width: 11rem;
+  min-height: 3rem;
+  border-width: 14px 22px;
+  border-image-source: var(--ui-secondary);
+  color: #f6e7c8;
+  font-size: 0.95rem;
+}
+
+.game-button--secondary:hover:not(:disabled) {
+  border-image-source: var(--ui-secondary);
+  filter: brightness(1.2);
+}
+
+.game-button--secondary:active:not(:disabled) {
+  border-image-source: var(--ui-secondary-pressed);
+}
+
+.game-button--secondary:disabled {
+  border-image-source: var(--ui-secondary);
+  color: #9aa3ad;
+  filter: grayscale(0.6);
+}
+
+/* Round brass button with an icon centred at the atlas icon size. */
+.round-button {
+  display: inline-grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--ui-round) center / contain no-repeat;
+  cursor: pointer;
+}
+
+.round-button:hover:not(:disabled) {
+  background-image: var(--ui-round-hover);
+}
+
+.round-button:active:not(:disabled) {
+  background-image: var(--ui-round-pressed);
+}
+
+.round-button:disabled {
+  cursor: not-allowed;
+  filter: grayscale(0.8) brightness(0.8);
+}
+
+.round-button__icon {
+  width: 2rem;
+  height: 2rem;
+  background: var(--icon) center / contain no-repeat;
+}
+
+.title-banner {
+  margin: 0;
+  line-height: 0;
+}
+
+.title-banner img {
+  width: min(24rem, 70vw);
+  height: auto;
+}
+
+/* The menus' backdrop: the battle scene, blurred and darkened so panels read clearly. */
+.scene-backdrop {
+  position: relative;
+  display: grid;
+  min-height: 100%;
+  place-items: center;
+  overflow: hidden;
+  padding: 1rem;
+}
+
+.scene-backdrop__art {
+  position: absolute;
+  inset: -2rem;
+  background: var(--ui-scene) center / cover no-repeat;
+  filter: blur(6px) brightness(0.75);
+}
+
+.scene-backdrop__content {
+  position: relative;
+  max-width: 100%;
+}
+
+.scene-backdrop__logo {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.75rem;
+  width: 6rem;
+  height: auto;
+}
+
+/* Small print and messages inside panels. */
+.ui-note {
+  margin: 0;
+  color: #d9c9a8;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.ui-error {
+  margin: 0;
+  color: #ffb4a2;
+  font-weight: 600;
+}
+
+/* Hidden from sight, read by screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The heading of every panel and dialog. */
+.screen-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.8rem;
+  text-align: center;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Modal dialogs (P4.1): the panel over a dimmed backdrop; focus sits on the panel when it opens. */
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: 1rem;
+  background: rgb(14 28 40 / 55%);
+}
+
+.modal-dialog:focus {
+  outline: none;
+}
+
+/* Tabs (P4.1): atlas buttons, the selected one gold. */
+.ui-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.ui-tabs__tab {
+  min-width: 10rem;
+  min-height: 3rem;
+  border-width: 14px 22px;
+  font-size: 0.95rem;
+}
+
+.ui-tabs__panel {
+  margin-top: 0.75rem;
+}
+
+/* Pagination (P4.1): round arrows around the page number. */
+.ui-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.ui-pagination__button {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.ui-pagination__button .round-button__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.ui-pagination__text {
+  margin: 0;
+  min-width: 7rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}

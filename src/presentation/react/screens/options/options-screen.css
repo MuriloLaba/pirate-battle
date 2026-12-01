@@ -1,0 +1,102 @@
+/* Options (P4.4): one row per option, −/+ around the value, the allowed values and any error below. */
+.options-panel {
+  width: min(34rem, 100%);
+}
+
+.options-form {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.option-field {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+}
+
+.option-field__label {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.option-field__control {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.option-field__value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  font-weight: 700;
+}
+
+.option-field__input {
+  width: 6rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.5rem;
+  border: 2px solid #6b4423;
+  border-radius: 0.4rem;
+  background: #f6e7c8;
+  color: #2b1a0c;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.option-field__input[aria-invalid='true'] {
+  border-color: #c0392b;
+  box-shadow: 0 0 0 2px #ffb4a2;
+}
+
+.options-form__status {
+  min-height: 1.2em;
+}
+
+.options-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.options-panel {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.captain-form__input {
+  width: min(16rem, 100%);
+}
+
+.network-panel {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 2px dashed rgb(107 68 35 / 60%);
+}
+
+.network-panel__title {
+  margin: 0;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.network-panel__select {
+  min-height: 2.75rem;
+  padding: 0.25rem 0.5rem;
+  border: 2px solid #6b4423;
+  border-radius: 0.4rem;
+  background: #f6e7c8;
+  color: #2b1a0c;
+  font: inherit;
+  font-weight: 700;
+}
+
+.options-panel__back {
+  justify-self: center;
+}
