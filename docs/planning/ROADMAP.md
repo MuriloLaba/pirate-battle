@@ -2,7 +2,7 @@
 
 The working board: what the challenge asks, what exists, what is missing and in what order to build it. Read this before picking a task and update it when you start and finish one. Requirements and their IDs are in [REQUIREMENTS.md](../challenge/REQUIREMENTS.md); game design and default numbers in [GDD.md](GDD.md); how to work in [AGENTS.md](../process/AGENTS.md).
 
-Last update: 2026-12-01. **Delivered.** Every backlog item is built and merged; `package` was promoted to `main`, which deploys to <https://pirate-battle-chi.vercel.app>, and the published build was checked with its mocks. The only open item is the asset licence wording in `CREDITS.md` (P8.4, section 4).
+Last update: 2026-12-01. **Delivered.** Every backlog item is built and merged; `package` was promoted to `main`, which deploys to <https://pirate-battle-chi.vercel.app>, and the published build was checked with its mocks. Nothing is open.
 
 Legend: ✅ done · 🟡 partial · ⬜ not started · 🔒 waits on another item. Size: S (half a day or less), M (about a day), L (more than a day, needs a short spec).
 
@@ -138,12 +138,12 @@ Every slice went through its own pull request (#1 to #12, stacked, each based on
 | P8.1 | Frame recorder (FPS, p95 frame time, entity counts) and 3-minute run report | S    | PF-01, PF-02, PF-04 | ✅    |
 | P8.2 | Memory over 5 start/play/exit cycles with heap snapshots; fix growth        | S    | PF-03               | ✅    |
 | P8.3 | README and ARCHITECTURE complete, balancing and limitations                 | S    | DL-04, DL-06, AR-11 | ✅    |
-| P8.4 | Asset credits and licences                                                  | S    | UI-01               | 🟡    |
+| P8.4 | Asset credits and licences                                                  | S    | UI-01               | ✅    |
 | P8.5 | Final deploy check from a clean checkout; reports in `docs/reports/`        | S    | DL-02, DL-03, DL-07 | ✅    |
 
 ## 4. Open questions for the project owner
 
-- **Open:** asset licence wording. Use and publication were confirmed by the owner on 2026-11-30; the upstream repository ships no licence file, and the licence name and original authorship are still to be filled in, in [CREDITS.md](../../CREDITS.md).
+- **Decided, 2026-12-01:** asset licence. Use and publication were confirmed by the owner on 2026-11-30; the upstream repository ships no licence file, so [CREDITS.md](../../CREDITS.md) names Jungle Gaming as the author and rights holder, with the assets provided for this challenge.
 - **Decided, 2026-12-01:** balancing stays as delivered. A pilot that only turns and holds the front cannon survives a 120 s match and sinks about 39 enemies (GDD §12); every number is data in `src/content/gameplay/`, so tuning needs no code change.
 - **Decided, 2026-12-01:** [SPEC_E2E.md](../specs/SPEC_E2E.md) (P7, an L item), implemented before approval at the owner's request, was merged by the owner with PR #11.
 - **Done, 2026-12-01:** deploy check (P8.5). The published build at <https://pirate-battle-chi.vercel.app> opens and reloads, serves the Ranking from the MSW mock and switches network scenarios.

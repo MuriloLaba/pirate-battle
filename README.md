@@ -9,7 +9,7 @@ A top-down 2D naval shooter built with React, strict TypeScript and PixiJS, with
 > - finished matches are recorded through a persisted outbox;
 > - the Captain's Log shows the Ranking and your Match History.
 >
-> The API behind them is mocked with MSW, with 14 selectable network scenarios. Every backlog item is done and deployed; the one open item, the asset licence wording, is in [ROADMAP.md](docs/planning/ROADMAP.md#4-open-questions-for-the-project-owner).
+> The API behind them is mocked with MSW, with 14 selectable network scenarios. Every backlog item is done and deployed; the owner decisions are recorded in [ROADMAP.md](docs/planning/ROADMAP.md#4-open-questions-for-the-project-owner).
 
 - **Live demo:** <https://pirate-battle-chi.vercel.app> (Vercel; `pirate-battle.vercel.app` belongs to another project)
 - **Estimate:** 16 working days, made before starting for work by hand ([ROADMAP.md](docs/planning/ROADMAP.md#1-estimate)). **Delivered in 2 days** (2026-11-30 to 2026-12-01), with an AI coding agent (see [AI assistance](#ai-assistance)).

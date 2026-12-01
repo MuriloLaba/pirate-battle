@@ -123,7 +123,7 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 
 | ID    | Requirement                                                                          | Acceptance check      | Backlog    | Status |
 | ----- | ------------------------------------------------------------------------------------ | --------------------- | ---------- | ------ |
-| UI-01 | Provided assets used as visual base; sources and licenses of derived assets included | `CREDITS.md`          | P0.7, P8.4 | todo   |
+| UI-01 | Provided assets used as visual base; sources and licenses of derived assets included | `CREDITS.md`          | P0.7, P8.4 | done   |
 | UI-02 | Works on desktop and mobile, usable touch controls, no clipping of arena or HUD      | E2E mobile project    | P4.8       | done   |
 | UI-03 | Supported mobile orientation defined; layout adapts to resize without changing rules | E2E 9                 | P4.8       | done   |
 | UI-04 | Visible loading progress for match assets                                            | E2E 2                 | P1.7, P4.5 | done   |
