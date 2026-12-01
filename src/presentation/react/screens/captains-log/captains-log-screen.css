@@ -10,11 +10,95 @@
   width: 100%;
 }
 
-.captains-log__empty {
+.log-setup {
+  margin: 0 0 0.5rem;
+  text-align: center;
+}
+
+.log-list {
   display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+}
+
+.log-state {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.75rem;
+  width: 100%;
   min-height: 8rem;
-  place-items: center;
   padding: 1rem;
   border-radius: 0.5rem;
   background: rgb(0 0 0 / 25%);
+  text-align: center;
+}
+
+.log-list__refresh {
+  min-height: 1.2em;
+  margin: 0;
+}
+
+.log-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 0.3rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.log-table thead th {
+  padding: 0 0.75rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.log-table td,
+.log-table tbody th {
+  padding: 0.45rem 0.75rem;
+  background: rgb(0 0 0 / 25%);
+  font-weight: 600;
+  text-align: left;
+}
+
+.log-table tbody tr > :first-child {
+  border-radius: 0.4rem 0 0 0.4rem;
+}
+
+.log-table tbody tr > :last-child {
+  border-radius: 0 0.4rem 0.4rem 0;
+}
+
+.log-table__mine td,
+.log-table__mine th {
+  background: rgb(255 211 107 / 22%);
+}
+
+.log-badge {
+  margin-left: 0.5rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 0.3rem;
+  background: #ffd36b;
+  color: #2b1a0c;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.log-pending {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+@media (max-height: 500px) {
+  .log-table td,
+  .log-table tbody th {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.85rem;
+  }
 }

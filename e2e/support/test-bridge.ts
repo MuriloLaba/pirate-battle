@@ -7,8 +7,9 @@ import type { TestBridgeApi } from '../../src/testing/test-bridge';
 
 type BridgeWindow = Window & { __pirateBattle: TestBridgeApi };
 
-export async function openWithTestBridge(page: Page, path = '/'): Promise<void> {
-  await page.goto(`${path}?test=1`);
+/** Opens the app with the test bridge; `query` adds parameters, e.g. `scenario=empty`. */
+export async function openWithTestBridge(page: Page, path = '/', query = ''): Promise<void> {
+  await page.goto(`${path}?test=1${query ? `&${query}` : ''}`);
   await page.waitForFunction(() => '__pirateBattle' in window);
 }
 
@@ -30,8 +31,8 @@ export function probe(page: Page): Promise<MatchProbe | null> {
   return page.evaluate(() => (window as unknown as BridgeWindow).__pirateBattle.probe());
 }
 
-export async function startDeterministicMatch(page: Page, seed: number): Promise<void> {
-  await openWithTestBridge(page);
+export async function startDeterministicMatch(page: Page, seed: number, query = ''): Promise<void> {
+  await openWithTestBridge(page, '/', query);
   await prepareDeterministicMatch(page, seed);
   await page.getByRole('button', { name: 'Play' }).click();
   await page.locator('main[data-match-state="running"]').waitFor({ timeout: 20_000 });

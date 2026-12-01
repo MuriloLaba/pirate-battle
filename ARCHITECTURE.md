@@ -54,7 +54,8 @@ src/
     pause/                PauseController (manual, blur, visibility)
     options/              options store (load, validate, save, notify)
     storage/              stored records: versioned key, schema, defaults, migration (D50)
-    records/              RecordOutbox (pending records, idempotent submit, retry)
+    player/               player profile (device id, captain name)
+    records/              match record builder, RecordOutbox (pending records, retry), last result
     ports/                StoragePort, ClockPort, MatchRecordsPort, ...
   infrastructure/
     api/                  Axios instance, leaderboard / history / matches API modules
@@ -63,8 +64,8 @@ src/
     audio/                sound player
   presentation/
     pixi/                 stage/ (GameHost, viewport fit, ticker clock), assets/, arena/, ship/, projectile/, effect/, overlay/, sync/
-    react/                routing/, ui-kit/, screens/<screen>/, components/, hooks/, queries/, a11y/
-  mocks/                  MSW: browser worker, handlers/, fixtures/, db/, scenarios/
+    react/                routing/, ui-kit/, screens/<screen>/, components/, hooks/, queries/, records/, text/
+  mocks/                  MSW: browser worker, handlers/, fixtures/, db/, network/, scenarios/
   testing/                instrumentation bridge (seed, manual clock, probes), inert unless enabled
 e2e/                      Playwright specs, fixtures, page objects, visual baselines
 assets/                   upstream challenge assets, read-only (see docs/challenge/SOURCE.md)
@@ -112,23 +113,29 @@ Import rules per layer: [CODE_STANDARDS.md §2](docs/process/CODE_STANDARDS.md).
 - _(implemented)_ Sounds are fetched and decoded once by the Web Audio player and reused; a sound that fails to load is skipped quietly (D47).
 - _(implemented)_ Stage resize: the world has a fixed logical size; the stage is scaled to fit the viewport (letterbox), with renderer resolution set from `devicePixelRatio` (capped). Pointer coordinates go through the inverse transform, so input and arena limits stay correct at any size (AR-06).
 
-## 7. Local persistence _(partly implemented)_
+## 7. Local persistence _(implemented)_
 
 Versioned keys in localStorage, each read through a schema with defaults and a migration step: `pirate-battle/v1/options`, `.../sound`, `.../last-result`, `.../player`, `.../pending-records`, and the mock database `.../mock-db` with `.../mock-scenario`. A corrupt value falls back to defaults and never crashes the app.
 
-_(implemented)_ `application/storage/stored-record.ts` reads and writes one key through the `KeyValueStorage` port (D50); `infrastructure/storage/browser-key-value-storage.ts` wraps localStorage and swallows its errors (private mode, full quota). Options (`application/options/options-store.ts`) and mute (`application/audio/stored-sound-settings.ts`) are stored; the keys live in `application/storage/storage-keys.ts`.
+_(implemented)_ `application/storage/stored-record.ts` reads and writes one key through the `KeyValueStorage` port (D50); `infrastructure/storage/browser-key-value-storage.ts` wraps localStorage and swallows its errors (private mode, full quota). Options (`application/options/options-store.ts`), mute (`application/audio/stored-sound-settings.ts`), the player (`application/player/player-profile.ts`), the last result (`application/records/last-result.ts`) and the outbox (`application/records/record-outbox.ts`) are stored; the keys live in `application/storage/storage-keys.ts`.
 
-## 8. Ranking and history integration _(planned)_
+## 8. Ranking and history integration _(implemented)_
 
-- Contracts in `src/contracts/` (types plus runtime schemas) are used by the Axios API modules and by the MSW handlers.
-- Endpoints: `GET /api/leaderboard?sessionSeconds&spawnIntervalSeconds&page&pageSize`, `GET /api/players/:playerId/matches?page&pageSize`, `PUT /api/matches/:matchId` (idempotent upsert: creates once, returns the existing record afterwards).
-- Ranking compares only matches with the same configuration; order is score desc, then playedAt asc, then matchId asc (deterministic).
-- TanStack Query: query keys include every parameter; `placeholderData` keeps the previous page while the next loads; retries with backoff on network and 5xx only; refetch on window focus and when a tab is shown again. Because each key keeps its own latest response, a late answer for an old key never overwrites the current view (DA-07).
-- **Record outbox:** when a match ends, the record (with a client-generated `matchId`) is written to the pending list before any request. A mutation sends it; success removes it and invalidates both tabs. Failures keep it pending across refresh, a retry button and app start resend it, and the idempotent `PUT` makes resends safe (DA-08, DA-09). The outbox runs independently of the screens, so a new match can start while a record is pending (DA-10).
+- **Contracts** in `src/contracts/` are zod schemas plus their types (`match-record.ts`, `page.ts`, `leaderboard.ts`, `history.ts`, `api-routes.ts`). The Axios client and the MSW handlers both use them, so the two sides cannot drift.
+- **Endpoints:** `GET /api/leaderboard?sessionSeconds&spawnIntervalSeconds&page&pageSize`, `GET /api/players/:playerId/matches?page&pageSize`, `PUT /api/matches/:matchId` (idempotent: the first call stores and answers 201 `{record, created: true}`, later calls answer 200 with the stored record).
+- **Ranking** compares only matches with the same session time and spawn interval; the order is score desc, then playedAt asc, then matchId asc (`rankingOrder`), so ties never move (DA-03).
+- **Client:** `infrastructure/api/match-records-api.ts` implements the `MatchRecordsApi` port on the single Axios instance (`create-http-client.ts`, 3 s timeout) and checks every answer against its schema; every failure becomes an `ApiFailure` with a kind (timeout, offline, server, client, invalid-response).
+- **TanStack Query** (`presentation/react/queries/`): one key per list, player, setup and page (`records-keys.ts`); `keepPreviousData` keeps the page on screen while the next loads; a tab shown again refetches (`refetchOnMount: 'always'`); retries happen only for timeouts, lost connections and 5xx, at most twice (`create-query-client.ts`, D57). A late answer lands only in its own key, so it never replaces the page on screen (DA-07).
+- **Recording** (`application/records/`): when a match ends, `recordMatchEnd` builds the record (client-made `matchId`, the player, active play time, the setup), saves it as the last result and puts it in the outbox before any request. `RecordOutboxRunner` at the app root sends it through one mutation: success removes it and invalidates both tabs; failure keeps it, and Retry, the `online` event or the next app start send it again (D55). The idempotent `PUT` makes every resend safe (DA-08). A match left before its end is never recorded (SC-10).
+- **Screens:** the result (`components/ResultSummary.tsx`) shows the record status with Retry; the main menu opens the last result (`screens/result/`); the Captain's Log (`screens/captains-log/`) shows the Ranking for the saved setup with a "You" badge, the Match History of this player, their loading, empty and error states, and a notice for records still waiting.
 
-## 9. MSW and network scenarios _(planned)_
+## 9. MSW and network scenarios _(implemented)_
 
-The service worker file ships in `public/` and starts before React in every build, including the published one (MS-11). Handlers read and write a mock database persisted in localStorage and seeded from fixtures. A scenario registry modifies handlers (latency, failure, empty, paging, out-of-order, timeout after write, outage then recovery) with a seeded random source; scenarios are selected through a dev panel or `?scenario=` and reset through the same panel.
+The service worker file ships in `public/` and starts before React in every build, including the published one (MS-11). `mocks/start-mock-server.ts` reads the scenario from `?scenario=` or the last visit, builds the handlers (`mocks/handlers/`) over a mock network (`mocks/network/`), and returns controls that `app/create-network-scenarios.ts` hands to the Options screen as the `NetworkScenarios` port.
+
+- **Data:** the mock database keeps recorded matches in localStorage (`pirate-battle/v1/mock-db`); the other captains are deterministic fixtures added at read time, once, ten times or not at all depending on the scenario (D54). Ranking and history read the same list, so a record shows in both at once (MS-02).
+- **Scenarios** (`mocks/scenarios/index.ts`, one entry each): a data set, a latency drawn from a seeded source, and an optional failure per request (lost connection, no answer, HTTP status), plus "hang after the first write" for the timeout-after-recording case. The list is in the README.
+- **Selection and reset:** Options → Mock network applies a scenario or resets the data (mock database, outbox and last result) and reloads the page (D56).
 
 ## 10. Test instrumentation
 

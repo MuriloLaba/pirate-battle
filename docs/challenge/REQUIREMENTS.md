@@ -59,14 +59,14 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 | SC-01 | Main menu: Play, Options, control instructions, Ranking and Match History tabs                         | E2E 1, visual baseline          | P4.3       | wip    |
 | SC-02 | Options: Game session time and Enemy spawn time with validation, save, persistence after refresh       | E2E 1                           | P4.4       | done   |
 | SC-03 | Match screen: Pixi arena, HUD, controls, pause                                                         | E2E 3                           | P4.5       | done   |
-| SC-04 | Result: total score, time played, end reason, record status, Play Again, Main Menu                     | E2E 8, visual baseline          | P4.6       | todo   |
-| SC-05 | Ranking: position, player identity, score, pagination                                                  | E2E 10                          | P5.6       | todo   |
-| SC-06 | Match History: date, score, duration, end reason, pagination                                           | E2E 10                          | P5.6       | todo   |
+| SC-04 | Result: total score, time played, end reason, record status, Play Again, Main Menu                     | E2E 8, visual baseline          | P4.6       | done   |
+| SC-05 | Ranking: position, player identity, score, pagination                                                  | E2E 10                          | P5.6       | done   |
+| SC-06 | Match History: date, score, duration, end reason, pagination                                           | E2E 10                          | P5.6       | done   |
 | SC-07 | Typed, central gameplay config covering every listed parameter; balancing needs no system logic change | Code review: one config module  | P1.2       | done   |
 | SC-08 | Spawn interval positive with documented limits                                                         | README + unit test on validator | P1.2, P4.4 | done   |
 | SC-09 | Each match uses a config snapshot taken at start                                                       | Unit test                       | P1.2, P2.9 | wip    |
-| SC-10 | Reload or leaving combat ends the match; abandoned match not recorded                                  | E2E 9                           | P2.9, P5.4 | wip    |
-| SC-11 | Persist options and last completed result locally                                                      | E2E 1, E2E 8                    | P4.4, P4.6 | wip    |
+| SC-10 | Reload or leaving combat ends the match; abandoned match not recorded                                  | E2E 9                           | P2.9, P5.4 | done   |
+| SC-11 | Persist options and last completed result locally                                                      | E2E 1, E2E 8                    | P4.4, P4.6 | done   |
 | SC-12 | UI, code identifiers and solution docs in English                                                      | Review                          | all        | todo   |
 | SC-13 | Menu visual identity coherent with game assets                                                         | Visual baseline                 | P4.1       | wip    |
 
@@ -90,32 +90,32 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 
 | ID    | Requirement                                                                                | Acceptance check                 | Backlog    | Status |
 | ----- | ------------------------------------------------------------------------------------------ | -------------------------------- | ---------- | ------ |
-| DA-01 | Typed contracts: paged ranking sorted by score; record a match; paged player history       | Types shared by client and mocks | P5.1       | todo   |
-| DA-02 | Record holds match id, player id, date, score, effective duration, end reason, config used | Contract test                    | P5.1       | todo   |
-| DA-03 | Ranking compares matches with the same config; deterministic tie-break                     | Unit test on sorter              | P5.1, P6.1 | todo   |
-| DA-04 | Other players are fixtures                                                                 | Fixture file                     | P6.1       | todo   |
-| DA-05 | Loading, empty, error, background refresh, cache, invalidation, retries                    | E2E 10                           | P5.3       | todo   |
-| DA-06 | Both tabs refresh after recording and when shown again                                     | E2E 11                           | P5.5       | todo   |
-| DA-07 | Late responses never overwrite newer data                                                  | E2E 12                           | P5.5       | todo   |
-| DA-08 | One history entry and one ranking entry per match; resubmits return existing record        | E2E 12                           | P5.4       | todo   |
-| DA-09 | Pending records survive failures and refresh; retry possible                               | E2E 11                           | P5.4       | todo   |
-| DA-10 | New match can start while a record is pending                                              | E2E 11                           | P5.4       | todo   |
-| DA-11 | API failures never block game, options or combat                                           | E2E 10, E2E 11                   | P5.4       | todo   |
+| DA-01 | Typed contracts: paged ranking sorted by score; record a match; paged player history       | Types shared by client and mocks | P5.1       | done   |
+| DA-02 | Record holds match id, player id, date, score, effective duration, end reason, config used | Contract test                    | P5.1       | done   |
+| DA-03 | Ranking compares matches with the same config; deterministic tie-break                     | Unit test on sorter              | P5.1, P6.1 | done   |
+| DA-04 | Other players are fixtures                                                                 | Fixture file                     | P6.1       | done   |
+| DA-05 | Loading, empty, error, background refresh, cache, invalidation, retries                    | E2E 10                           | P5.3       | done   |
+| DA-06 | Both tabs refresh after recording and when shown again                                     | E2E 11                           | P5.5       | done   |
+| DA-07 | Late responses never overwrite newer data                                                  | E2E 12                           | P5.5       | done   |
+| DA-08 | One history entry and one ranking entry per match; resubmits return existing record        | E2E 12                           | P5.4       | done   |
+| DA-09 | Pending records survive failures and refresh; retry possible                               | E2E 11                           | P5.4       | done   |
+| DA-10 | New match can start while a record is pending                                              | E2E 11                           | P5.4       | done   |
+| DA-11 | API failures never block game, options or combat                                           | E2E 10, E2E 11                   | P5.4       | done   |
 
 ## MS: MSW (§6)
 
 | ID    | Requirement                                                                      | Acceptance check                 | Backlog    | Status |
 | ----- | -------------------------------------------------------------------------------- | -------------------------------- | ---------- | ------ |
-| MS-01 | Mocks at network layer; contracts, fixtures, handlers shared by dev, tests, demo | One `mocks/` module used by all  | P6.1       | todo   |
-| MS-02 | Confirmed records appear in later reads, consistent across both tabs             | E2E 11                           | P6.1       | todo   |
-| MS-03 | Scenarios: success, empty lists, many pages                                      | E2E 10                           | P6.2       | todo   |
-| MS-04 | Scenarios: slow, variable latency, out-of-order responses                        | E2E 12                           | P6.2       | todo   |
-| MS-05 | Scenarios: timeout, connection failure, HTTP 4xx and 5xx                         | E2E 10                           | P6.2       | todo   |
-| MS-06 | Scenario: ranking or history read failure                                        | E2E 10                           | P6.2       | todo   |
-| MS-07 | Scenario: timeout after a write, recovery without duplicate                      | E2E 12                           | P6.2       | todo   |
-| MS-08 | Scenario: API down at match end, record after recovery                           | E2E 11                           | P6.2       | todo   |
-| MS-09 | Way to select scenarios and reset initial state                                  | E2E uses it; README documents it | P6.3       | todo   |
-| MS-10 | Randomness and latency controlled in tests                                       | Seeded scenarios                 | P6.3       | todo   |
+| MS-01 | Mocks at network layer; contracts, fixtures, handlers shared by dev, tests, demo | One `mocks/` module used by all  | P6.1       | done   |
+| MS-02 | Confirmed records appear in later reads, consistent across both tabs             | E2E 11                           | P6.1       | done   |
+| MS-03 | Scenarios: success, empty lists, many pages                                      | E2E 10                           | P6.2       | done   |
+| MS-04 | Scenarios: slow, variable latency, out-of-order responses                        | E2E 12                           | P6.2       | done   |
+| MS-05 | Scenarios: timeout, connection failure, HTTP 4xx and 5xx                         | E2E 10                           | P6.2       | done   |
+| MS-06 | Scenario: ranking or history read failure                                        | E2E 10                           | P6.2       | done   |
+| MS-07 | Scenario: timeout after a write, recovery without duplicate                      | E2E 12                           | P6.2       | done   |
+| MS-08 | Scenario: API down at match end, record after recovery                           | E2E 11                           | P6.2       | done   |
+| MS-09 | Way to select scenarios and reset initial state                                  | E2E uses it; README documents it | P6.3       | done   |
+| MS-10 | Randomness and latency controlled in tests                                       | Seeded scenarios                 | P6.3       | done   |
 | MS-11 | Mocks work in the published build                                                | Deployed URL check               | P0.4, P8.5 | wip    |
 | MS-12 | Confirmed records and pending sends persisted locally                            | E2E 11                           | P5.4, P6.1 | todo   |
 
@@ -143,11 +143,11 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 | TE-05 | E2E 5: Chaser and Shooter behaviour, spawn interval                                 | P7.6         | todo   |
 | TE-06 | E2E 6: end by time and death, simulation stops, clean restart                       | P7.7         | todo   |
 | TE-07 | E2E 7: pause, focus loss, resume without timer drift                                | P7.8         | todo   |
-| TE-08 | E2E 8: result display and persistence after refresh                                 | P7.9         | todo   |
-| TE-09 | E2E 9: abandon match, repeated navigation, touch controls                           | P7.10        | todo   |
-| TE-10 | E2E 10: Ranking and History reads, pagination, loading, empty, error                | P7.11        | todo   |
-| TE-11 | E2E 11: record, both tabs refresh, pending recovery after refresh                   | P7.12        | todo   |
-| TE-12 | E2E 12: resend after timeout without duplicate; late responses ignored              | P7.13        | todo   |
+| TE-08 | E2E 8: result display and persistence after refresh                                 | P7.9         | done   |
+| TE-09 | E2E 9: abandon match, repeated navigation, touch controls                           | P7.10        | done   |
+| TE-10 | E2E 10: Ranking and History reads, pagination, loading, empty, error                | P7.11        | done   |
+| TE-11 | E2E 11: record, both tabs refresh, pending recovery after refresh                   | P7.12        | done   |
+| TE-12 | E2E 12: resend after timeout without duplicate; late responses ignored              | P7.13        | done   |
 | TE-13 | Main flows on Chromium desktop and mobile                                           | P7.15        | todo   |
 | TE-14 | Visual regression of menu, stable arena, result; versioned baselines                | P7.14        | todo   |
 | TE-15 | Seeded scenarios and controlled sim clock; real rules, input, collisions, rendering | P1.8, P7.1   | wip    |
