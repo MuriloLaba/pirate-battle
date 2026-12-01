@@ -9,10 +9,10 @@ A top-down 2D naval shooter built with React, strict TypeScript and PixiJS, with
 > - finished matches are recorded through a persisted outbox;
 > - the Captain's Log shows the Ranking and your Match History.
 >
-> The API behind them is mocked with MSW, with 14 selectable network scenarios. Open items for the owner are listed in [ROADMAP.md](docs/planning/ROADMAP.md#4-open-questions-for-the-project-owner).
+> The API behind them is mocked with MSW, with 14 selectable network scenarios. Every backlog item is done and deployed; the one open item, the asset licence wording, is in [ROADMAP.md](docs/planning/ROADMAP.md#4-open-questions-for-the-project-owner).
 
 - **Live demo:** <https://pirate-battle-chi.vercel.app> (Vercel; `pirate-battle.vercel.app` belongs to another project)
-- **Estimate:** 16 working days, see [ROADMAP.md](docs/planning/ROADMAP.md#1-estimate)
+- **Estimate:** 16 working days, made before starting for work by hand ([ROADMAP.md](docs/planning/ROADMAP.md#1-estimate)). **Delivered in 2 days** (2026-11-30 to 2026-12-01), with an AI coding agent (see [AI assistance](#ai-assistance)).
 - **Architecture:** [ARCHITECTURE.md](ARCHITECTURE.md)
 - **All documents:** [docs/README.md](docs/README.md)
 
@@ -73,7 +73,7 @@ All gameplay numbers live in one typed config (`src/content/gameplay/`); default
 | Game session time | 120 s   | 60 to 180 s, step 10 s |
 | Enemy spawn time  | 3 s     | 1 to 10 s, step 0.5 s  |
 
-A value outside the limits or off the step is refused with the rule it breaks, and Save stays disabled until both values are valid. Saved options are kept in localStorage (`pirate-battle/v1/options`) and apply to every match started afterwards; a match already running keeps the values it started with.
+A value outside the limits or off the step is refused with a message under the field that names the allowed values ("Too high. Allowed: 60 s to 180 s."), and Save stays disabled, with a note saying why, until both values are valid. Saved options are kept in localStorage (`pirate-battle/v1/options`) and apply to every match started afterwards; a match already running keeps the values it started with.
 
 ## Network scenarios
 
@@ -98,6 +98,8 @@ The ranking and history API is mocked with MSW in every build, including the pub
 
 To reproduce a recovery: choose `outage`, finish a match (the result says it is not recorded yet and offers Retry), then switch back to `success`: the page reloads and the record is sent.
 
+While a scenario other than `success` is active, the main menu names it. The failures are deliberate, and the browser logs each failed request in the console (`Failed to load resource: net::ERR_FAILED` for `offline`, or the HTTP status for the others), up to three per read because of the retries. The app handles every one of them; choose `success` or **Reset Data** for a clean console.
+
 ## Tests and reports
 
 | Command              | What it does                                                                |
@@ -108,7 +110,15 @@ To reproduce a recovery: choose `outage`, finish a match (the result says it is 
 
 Every challenge test area and the spec that covers it are listed in [docs/specs/SPEC_E2E.md](docs/specs/SPEC_E2E.md). Opening the app with `?test=1` exposes `window.__pirateBattle` (`setSeed`, `useManualClock`, `advance`, `probe`, `sounds`): tests fix the seed and drive the simulation clock, but play through the real controls (ARCHITECTURE §10). Failure traces are kept in `test-results/`; CI uploads them with the report.
 
-Visual baselines (`e2e/__screenshots__/`) are rendered on Linux, so `visual.spec.ts` is skipped on other systems. To render them again, run the **Visual baselines** workflow from the Actions tab (or push a commit whose message contains `[update-baselines]`), download its artifact into `e2e/__screenshots__/` and commit it.
+Visual baselines (`e2e/__screenshots__/`) are rendered on Linux by CI, so `visual.spec.ts` is skipped on other systems. The menu and result screens use the system font stack, so a Linux machine with other fonts installed than the CI image (or a run with `VISUAL_ANY_OS=1`) can differ by a few pixels of text; CI is the reference. To render them again, run the **Visual baselines** workflow from the Actions tab (or push a commit whose message contains `[update-baselines]`), download its artifact into `e2e/__screenshots__/` and commit it.
+
+## AI assistance
+
+This project was built with an AI coding agent, and every commit it wrote says so (`Co-Authored-By: Claude`).
+
+- **Tools:** [Claude Code](https://claude.com/claude-code) (Anthropic) as the coding agent, and graphify, a knowledge graph of the code and docs (`graphify-out/`) that the agent queries before reading files. The rules the agent works by are in [CLAUDE.md](CLAUDE.md), [AGENTS.md](docs/process/AGENTS.md) and [CODE_STANDARDS.md](docs/process/CODE_STANDARDS.md).
+- **What the agent did:** wrote the code, the unit and Playwright tests and the documentation, one backlog slice per pull request, from the challenge text, the requirements list and the code standards; proposed the decisions recorded in [DECISIONS.md](docs/architecture/DECISIONS.md); ran the checks and the performance and memory measurements.
+- **What the owner did:** set the plan, the slice order, the code standards and the branch workflow; made the calls the agent could not (asset use and publication, balancing, the E2E spec); reviewed and merged every pull request into `package` and promoted it to `main`; and played the published build, reporting the fixes in the last pull request (clearer Options messages, the notice for failing network scenarios).
 
 ## Assets and credits
 

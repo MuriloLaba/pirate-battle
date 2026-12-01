@@ -135,7 +135,7 @@ The service worker file ships in `public/` and starts before React in every buil
 
 - **Data:** the mock database keeps recorded matches in localStorage (`pirate-battle/v1/mock-db`); the other captains are deterministic fixtures added at read time, once, ten times or not at all depending on the scenario (D54). Ranking and history read the same list, so a record shows in both at once (MS-02).
 - **Scenarios** (`mocks/scenarios/index.ts`, one entry each): a data set, a latency drawn from a seeded source, and an optional failure per request (lost connection, no answer, HTTP status), plus "hang after the first write" for the timeout-after-recording case. The list is in the README.
-- **Selection and reset:** Options → Mock network applies a scenario or resets the data (mock database, outbox and last result) and reloads the page. The old page's mock API closes first, so a request still in flight cannot store anything under the old scenario (D56).
+- **Selection and reset:** Options → Mock network applies a scenario or resets the data (mock database, outbox and last result) and reloads the page. The old page's mock API closes first, so a request still in flight cannot store anything under the old scenario (D56). While a scenario other than the default is active, the main menu names it (D61).
 
 ## 10. Test instrumentation
 
@@ -149,7 +149,7 @@ Every number lives in `src/content/gameplay/` (SC-07); defaults and their reason
 - **Two threats.** Chasers (30 health, fast) ram for 25 and sink themselves without giving a point (GP-20); Shooters (50 health, slower) keep 300 px away and fire. The first two spawns are one of each, so every match shows both (GP-10).
 - **Pressure grows by count, not by stats.** One enemy every spawn interval, at least 450 px from the player, up to 14 alive; past the cap, spawns wait.
 - **Time is active play.** Pauses never count (D42), and the result's duration is the same step count.
-- **Open:** a test pilot that only turns and holds the front cannon survives a 120 s match and sinks about 39 enemies (GDD §12). The game is winnable without moving; tuning (Shooter range or health, weaving Chasers, a slower front cannon) waits for the owner's call.
+- **Kept as delivered (owner, 2026-12-01):** a test pilot that only turns and holds the front cannon survives a 120 s match and sinks about 39 enemies (GDD §12), so the game is winnable without moving. Tuning it (Shooter range or health, weaving Chasers, a slower front cannon) is a data change in `src/content/gameplay/`.
 
 Known limitations:
 

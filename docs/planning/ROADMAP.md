@@ -2,13 +2,15 @@
 
 The working board: what the challenge asks, what exists, what is missing and in what order to build it. Read this before picking a task and update it when you start and finish one. Requirements and their IDs are in [REQUIREMENTS.md](../challenge/REQUIREMENTS.md); game design and default numbers in [GDD.md](GDD.md); how to work in [AGENTS.md](../process/AGENTS.md).
 
-Last update: 2026-12-01 (every backlog item is built, on stacked branches up to `feat/delivery`; what is left needs the owner: see section 4. The repository is public. Vercel: `main` deploys to https://pirate-battle-chi.vercel.app, PRs get previews behind a Vercel login.)
+Last update: 2026-12-01. **Delivered.** Every backlog item is built and merged; `package` was promoted to `main`, which deploys to <https://pirate-battle-chi.vercel.app>, and the published build was checked with its mocks. The only open item is the asset licence wording in `CREDITS.md` (P8.4, section 4).
 
-Legend: ✅ done · 🟡 partial · ✅ not started · 🔒 waits on another item. Size: S (half a day or less), M (about a day), L (more than a day, needs a short spec).
+Legend: ✅ done · 🟡 partial · ⬜ not started · 🔒 waits on another item. Size: S (half a day or less), M (about a day), L (more than a day, needs a short spec).
 
 ## 1. Estimate
 
 The challenge asks for an estimate before starting (DL-01). **Estimate: 16 working days of focused work (about 3½ calendar weeks), with a 20% margin to 19 days.** It includes the full Playwright suite, the performance report and the deploy.
+
+**Actual: delivered in 2 days** (2026-11-30 to 2026-12-01). The estimate was made for one developer working by hand; the work was done with an AI coding agent (see the README, "AI assistance"), slice by slice in the order below, so the phases kept their scope and order but took far less time.
 
 | Phase | Scope                                                                                    |   Days |
 | ----- | ---------------------------------------------------------------------------------------- | -----: |
@@ -29,19 +31,11 @@ Order rule: a playable vertical slice (P0 → P1 → P2.1 to P2.4 → P3.1 to P3
 
 Fill in when you start and delete the row when the item is merged. Two rows must not touch the same files (conflict zones in [AGENTS.md](../process/AGENTS.md)).
 
-| Item                              | Who    | Branch               | State                                                                                                                                                               |
-| --------------------------------- | ------ | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| P1                                | Claude | `feat/engine-core`   | PR open, base `feat/foundation` (retarget to `package` after PR #1 merges)                                                                                          |
-| P2.1 to P2.4, part of P2.5        | Claude | `feat/gameplay-core` | PR open, base `feat/engine-core`. P2.5 so far: flight, range, faction filter, removal on island, edge, range and hit; damage applies with P2.6                      |
-| P3.1, P3.2, part of P3.3 and P3.6 | Claude | `feat/arena-view`    | PR open, base `feat/gameplay-core`. P3.3 so far: plain cannonball sprite (no pool, no trail). P3.6 so far: view sync and cleanup on exit; restart arrives with P2.9 |
-| P2.5 to P2.8                      | Claude | `feat/enemies`       | PR open, base `feat/arena-view`                                                                                                                                     |
-| P2.9, P2.10                       | Claude | `feat/match-flow`    | PR open, base `feat/enemies`. HUD, pause dialog and end panel are plain stand-ins (Known debt)                                                                      |
-| P3.3 to P3.5                      | Claude | `feat/feedback`      | PR open, base `feat/match-flow`                                                                                                                                     |
-| P4.2 to P4.4, part of P4.1        | Claude | `feat/menus`         | PR open, base `feat/feedback`. P4.1 so far: panel, primary, secondary and round buttons, title banner, backdrop; tabs, pagination and dialog still to come          |
-| P4.1, P4.5, P4.7, P4.8            | Claude | `feat/match-ui`      | PR open, base `feat/menus`. The result is still the end panel without a record (P4.6 with P5)                                                                       |
-| P4.6, P5, P6                      | Claude | `feat/records`       | PR open, base `feat/match-ui`. Includes the E2E specs for areas 8 to 12 (part of P7.9 to P7.13)                                                                     |
-| P7                                | Claude | `feat/e2e-coverage`  | PR open, base `feat/records`. Spec `docs/specs/SPEC_E2E.md` written without prior approval; visual baselines rendered on Linux by CI                                |
-| P8                                | Claude | `feat/delivery`      | PR open, base `feat/e2e-coverage`. P8.4 waits on the licence name and authorship; P8.5 waits on the deploy check after `package` reaches `main`                     |
+| Item   | Who | Branch | State |
+| ------ | --- | ------ | ----- |
+| _none_ |     |        |       |
+
+Every slice went through its own pull request (#1 to #12, stacked, each based on the one before), then `package` reached `main` in #13.
 
 ## 3. Backlog
 
@@ -142,17 +136,17 @@ Fill in when you start and delete the row when the item is merged. Two rows must
 | Code | Item                                                                        | Size | Req                 | State |
 | ---- | --------------------------------------------------------------------------- | ---- | ------------------- | ----- |
 | P8.1 | Frame recorder (FPS, p95 frame time, entity counts) and 3-minute run report | S    | PF-01, PF-02, PF-04 | ✅    |
-| P8.2 | Memory over 5 start/play/exit cycles with heap snapshots; fix growth        | S    | PF-03               | ⬜    |
-| P8.3 | README and ARCHITECTURE complete, balancing and limitations                 | S    | DL-04, DL-06, AR-11 | ⬜    |
+| P8.2 | Memory over 5 start/play/exit cycles with heap snapshots; fix growth        | S    | PF-03               | ✅    |
+| P8.3 | README and ARCHITECTURE complete, balancing and limitations                 | S    | DL-04, DL-06, AR-11 | ✅    |
 | P8.4 | Asset credits and licences                                                  | S    | UI-01               | 🟡    |
-| P8.5 | Final deploy check from a clean checkout; reports in `docs/reports/`        | S    | DL-02, DL-03, DL-07 | 🟡    |
+| P8.5 | Final deploy check from a clean checkout; reports in `docs/reports/`        | S    | DL-02, DL-03, DL-07 | ✅    |
 
 ## 4. Open questions for the project owner
 
-- Asset licence: use and publication confirmed by the owner on 2026-11-30. The licence name and original authorship are still to be filled in, in [CREDITS.md](../../CREDITS.md).
-- Balancing: a pilot that only turns and holds the front cannon survives a 120 s match and sinks about 39 enemies (GDD §12). Should the game be made harder before delivery, and how (Shooter range or health, weaving Chasers, a slower front cannon)?
-- Spec [SPEC_E2E.md](../specs/SPEC_E2E.md) (P7, an L item) was implemented before approval, at the owner's request to finish the backlog.
-- Deploy check (P8.5): Vercel previews ask for a Vercel login, so the published build can be checked only after `package` is promoted to `main`.
+- **Open:** asset licence wording. Use and publication were confirmed by the owner on 2026-11-30; the upstream repository ships no licence file, and the licence name and original authorship are still to be filled in, in [CREDITS.md](../../CREDITS.md).
+- **Decided, 2026-12-01:** balancing stays as delivered. A pilot that only turns and holds the front cannon survives a 120 s match and sinks about 39 enemies (GDD §12); every number is data in `src/content/gameplay/`, so tuning needs no code change.
+- **Decided, 2026-12-01:** [SPEC_E2E.md](../specs/SPEC_E2E.md) (P7, an L item), implemented before approval at the owner's request, was merged by the owner with PR #11.
+- **Done, 2026-12-01:** deploy check (P8.5). The published build at <https://pirate-battle-chi.vercel.app> opens and reloads, serves the Ranking from the MSW mock and switches network scenarios.
 
 ## 5. Known debt
 
