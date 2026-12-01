@@ -4260,9 +4260,9 @@
     "semantic_hash": ""
   },
   "src/domain/health/destruction-system.ts": {
-    "mtime": 1796083421.0218506,
-    "seen": 1796084305.215787,
-    "ast_hash": "48d66817869f95cadcac3402f06edea2",
+    "mtime": 1796084456.1317034,
+    "seen": 1796084723.004713,
+    "ast_hash": "91f798d90190fdc7a3aa40a3390b7bc4",
     "semantic_hash": ""
   },
   "src/domain/health/health.test.ts": {
@@ -4398,9 +4398,9 @@
     "semantic_hash": ""
   },
   "src/domain/match/match.test.ts": {
-    "mtime": 1796083669.4346967,
-    "seen": 1796084305.215802,
-    "ast_hash": "6eab559af2e9ff24d23be0cc8c15375f",
+    "mtime": 1796084458.4815085,
+    "seen": 1796084723.004727,
+    "ast_hash": "e9c2095a8e0b6c09bbd636615d1243c6",
     "semantic_hash": ""
   },
   "src/infrastructure/input/page-focus-watcher.test.ts": {
@@ -4416,9 +4416,9 @@
     "semantic_hash": ""
   },
   "src/presentation/react/screens/match/MatchEndPanel.tsx": {
-    "mtime": 1796083626.645104,
-    "seen": 1796084305.2159073,
-    "ast_hash": "5b7eb6babc77306edbaca42bb13675be",
+    "mtime": 1796084479.7998745,
+    "seen": 1796084723.0048127,
+    "ast_hash": "619519e206e277db93fc1dd4709b75ea",
     "semantic_hash": ""
   },
   "src/presentation/react/screens/match/MatchHud.tsx": {
@@ -4428,9 +4428,9 @@
     "semantic_hash": ""
   },
   "src/presentation/react/screens/match/MatchPauseDialog.tsx": {
-    "mtime": 1796083626.645104,
-    "seen": 1796084305.2159119,
-    "ast_hash": "4776c15c276f43cb0fcbab0cbc1c1d6e",
+    "mtime": 1796084476.1855135,
+    "seen": 1796084723.0048172,
+    "ast_hash": "15423a271d384134fbf57ed7a5bc0ca0",
     "semantic_hash": ""
   },
   "src/presentation/react/screens/match/format-clock.test.ts": {
@@ -4461,6 +4461,12 @@
     "mtime": 1796083545.2745433,
     "seen": 1796084305.2159243,
     "ast_hash": "5beb75c5747021fff658cf8739f173c6",
+    "semantic_hash": ""
+  },
+  "src/presentation/react/screens/match/use-focus-on-open.ts": {
+    "mtime": 1796084475.8822584,
+    "seen": 1796084723.0048232,
+    "ast_hash": "0bbffaef4f983642e23a52719be99971",
     "semantic_hash": ""
   },
   "package-lock.json": {
