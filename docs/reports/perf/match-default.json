@@ -1,0 +1,1293 @@
+{
+  "date": "2026-12-01T13:17:44.217Z",
+  "machine": {
+    "cpu": "Intel(R) Core(TM) Ultra X7 358H (16 logical cores)",
+    "memoryGb": 31,
+    "os": "win32 10.0.26300",
+    "browser": "Chromium 159.0.8154.6 (headless)",
+    "gpu": "ANGLE (Intel, Intel(R) Arc(TM) B390 GPU (0x0000B080) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "viewport": "1280 × 720, device pixel ratio 1"
+  },
+  "profile": "default",
+  "match": {
+    "sessionSeconds": 180,
+    "spawnIntervalSeconds": 3,
+    "deaths": 0
+  },
+  "frames": {
+    "count": 10791,
+    "seconds": 179.8,
+    "averageFps": 60,
+    "p50FrameMs": 16.7,
+    "p95FrameMs": 16.7,
+    "p99FrameMs": 16.8,
+    "maxFrameMs": 16.8,
+    "framesOver20Ms": 0,
+    "longAnimationFrames": 0
+  },
+  "entities": {
+    "max": 6,
+    "maxEnemies": 3,
+    "maxProjectiles": 2,
+    "average": 4.4
+  },
+  "hud": {
+    "domMutations": 245,
+    "perSecond": 1.36
+  },
+  "samples": [
+    {
+      "second": 1,
+      "entities": 2,
+      "enemies": 0,
+      "projectiles": 1,
+      "score": 0
+    },
+    {
+      "second": 2,
+      "entities": 2,
+      "enemies": 0,
+      "projectiles": 1,
+      "score": 0
+    },
+    {
+      "second": 3,
+      "entities": 3,
+      "enemies": 1,
+      "projectiles": 1,
+      "score": 0
+    },
+    {
+      "second": 4,
+      "entities": 3,
+      "enemies": 1,
+      "projectiles": 1,
+      "score": 0
+    },
+    {
+      "second": 5,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 0
+    },
+    {
+      "second": 6,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 1
+    },
+    {
+      "second": 7,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 1
+    },
+    {
+      "second": 8,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 1
+    },
+    {
+      "second": 9,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 1
+    },
+    {
+      "second": 10,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 1
+    },
+    {
+      "second": 11,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 1
+    },
+    {
+      "second": 12,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 2
+    },
+    {
+      "second": 13,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 2
+    },
+    {
+      "second": 14,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 3
+    },
+    {
+      "second": 15,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 3
+    },
+    {
+      "second": 16,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 4
+    },
+    {
+      "second": 17,
+      "entities": 3,
+      "enemies": 1,
+      "projectiles": 1,
+      "score": 4
+    },
+    {
+      "second": 18,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 4
+    },
+    {
+      "second": 19,
+      "entities": 3,
+      "enemies": 1,
+      "projectiles": 1,
+      "score": 5
+    },
+    {
+      "second": 20,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 5
+    },
+    {
+      "second": 21,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 5
+    },
+    {
+      "second": 22,
+      "entities": 3,
+      "enemies": 1,
+      "projectiles": 1,
+      "score": 6
+    },
+    {
+      "second": 23,
+      "entities": 2,
+      "enemies": 0,
+      "projectiles": 1,
+      "score": 7
+    },
+    {
+      "second": 24,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 7
+    },
+    {
+      "second": 25,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 7
+    },
+    {
+      "second": 26,
+      "entities": 3,
+      "enemies": 1,
+      "projectiles": 1,
+      "score": 7
+    },
+    {
+      "second": 27,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 7
+    },
+    {
+      "second": 28,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 7
+    },
+    {
+      "second": 29,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 8
+    },
+    {
+      "second": 30,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 8
+    },
+    {
+      "second": 31,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 8
+    },
+    {
+      "second": 32,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 9
+    },
+    {
+      "second": 33,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 9
+    },
+    {
+      "second": 34,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 10
+    },
+    {
+      "second": 35,
+      "entities": 3,
+      "enemies": 1,
+      "projectiles": 1,
+      "score": 10
+    },
+    {
+      "second": 36,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 10
+    },
+    {
+      "second": 37,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 10
+    },
+    {
+      "second": 38,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 10
+    },
+    {
+      "second": 39,
+      "entities": 6,
+      "enemies": 3,
+      "projectiles": 2,
+      "score": 10
+    },
+    {
+      "second": 40,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 11
+    },
+    {
+      "second": 41,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 11
+    },
+    {
+      "second": 42,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 12
+    },
+    {
+      "second": 43,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 12
+    },
+    {
+      "second": 44,
+      "entities": 3,
+      "enemies": 1,
+      "projectiles": 1,
+      "score": 13
+    },
+    {
+      "second": 45,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 13
+    },
+    {
+      "second": 46,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 13
+    },
+    {
+      "second": 47,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 13
+    },
+    {
+      "second": 48,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 14
+    },
+    {
+      "second": 49,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 14
+    },
+    {
+      "second": 50,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 15
+    },
+    {
+      "second": 51,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 15
+    },
+    {
+      "second": 52,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 15
+    },
+    {
+      "second": 53,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 15
+    },
+    {
+      "second": 54,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 16
+    },
+    {
+      "second": 55,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 17
+    },
+    {
+      "second": 56,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 17
+    },
+    {
+      "second": 57,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 17
+    },
+    {
+      "second": 58,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 18
+    },
+    {
+      "second": 59,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 18
+    },
+    {
+      "second": 60,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 18
+    },
+    {
+      "second": 61,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 18
+    },
+    {
+      "second": 62,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 19
+    },
+    {
+      "second": 63,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 19
+    },
+    {
+      "second": 64,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 19
+    },
+    {
+      "second": 65,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 19
+    },
+    {
+      "second": 66,
+      "entities": 6,
+      "enemies": 3,
+      "projectiles": 2,
+      "score": 19
+    },
+    {
+      "second": 67,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 20
+    },
+    {
+      "second": 68,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 20
+    },
+    {
+      "second": 69,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 21
+    },
+    {
+      "second": 70,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 21
+    },
+    {
+      "second": 71,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 22
+    },
+    {
+      "second": 72,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 22
+    },
+    {
+      "second": 73,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 23
+    },
+    {
+      "second": 74,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 23
+    },
+    {
+      "second": 75,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 24
+    },
+    {
+      "second": 76,
+      "entities": 3,
+      "enemies": 1,
+      "projectiles": 1,
+      "score": 24
+    },
+    {
+      "second": 77,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 24
+    },
+    {
+      "second": 78,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 24
+    },
+    {
+      "second": 79,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 24
+    },
+    {
+      "second": 80,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 24
+    },
+    {
+      "second": 81,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 25
+    },
+    {
+      "second": 82,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 25
+    },
+    {
+      "second": 83,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 26
+    },
+    {
+      "second": 84,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 26
+    },
+    {
+      "second": 85,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 26
+    },
+    {
+      "second": 86,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 27
+    },
+    {
+      "second": 87,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 27
+    },
+    {
+      "second": 88,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 28
+    },
+    {
+      "second": 89,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 28
+    },
+    {
+      "second": 90,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 28
+    },
+    {
+      "second": 91,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 28
+    },
+    {
+      "second": 92,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 28
+    },
+    {
+      "second": 93,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 29
+    },
+    {
+      "second": 94,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 29
+    },
+    {
+      "second": 95,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 30
+    },
+    {
+      "second": 96,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 30
+    },
+    {
+      "second": 97,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 30
+    },
+    {
+      "second": 98,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 30
+    },
+    {
+      "second": 99,
+      "entities": 6,
+      "enemies": 3,
+      "projectiles": 2,
+      "score": 30
+    },
+    {
+      "second": 100,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 31
+    },
+    {
+      "second": 101,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 31
+    },
+    {
+      "second": 102,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 32
+    },
+    {
+      "second": 103,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 32
+    },
+    {
+      "second": 104,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 32
+    },
+    {
+      "second": 105,
+      "entities": 6,
+      "enemies": 3,
+      "projectiles": 2,
+      "score": 32
+    },
+    {
+      "second": 106,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 33
+    },
+    {
+      "second": 107,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 33
+    },
+    {
+      "second": 108,
+      "entities": 5,
+      "enemies": 3,
+      "projectiles": 1,
+      "score": 33
+    },
+    {
+      "second": 109,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 34
+    },
+    {
+      "second": 110,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 34
+    },
+    {
+      "second": 111,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 35
+    },
+    {
+      "second": 112,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 35
+    },
+    {
+      "second": 113,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 35
+    },
+    {
+      "second": 114,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 36
+    },
+    {
+      "second": 115,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 36
+    },
+    {
+      "second": 116,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 36
+    },
+    {
+      "second": 117,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 37
+    },
+    {
+      "second": 118,
+      "entities": 3,
+      "enemies": 1,
+      "projectiles": 1,
+      "score": 38
+    },
+    {
+      "second": 119,
+      "entities": 3,
+      "enemies": 1,
+      "projectiles": 1,
+      "score": 38
+    },
+    {
+      "second": 120,
+      "entities": 3,
+      "enemies": 1,
+      "projectiles": 1,
+      "score": 39
+    },
+    {
+      "second": 121,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 39
+    },
+    {
+      "second": 122,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 39
+    },
+    {
+      "second": 123,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 39
+    },
+    {
+      "second": 124,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 39
+    },
+    {
+      "second": 125,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 39
+    },
+    {
+      "second": 126,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 40
+    },
+    {
+      "second": 127,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 40
+    },
+    {
+      "second": 128,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 40
+    },
+    {
+      "second": 129,
+      "entities": 6,
+      "enemies": 3,
+      "projectiles": 2,
+      "score": 40
+    },
+    {
+      "second": 130,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 41
+    },
+    {
+      "second": 131,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 41
+    },
+    {
+      "second": 132,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 42
+    },
+    {
+      "second": 133,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 42
+    },
+    {
+      "second": 134,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 42
+    },
+    {
+      "second": 135,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 43
+    },
+    {
+      "second": 136,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 43
+    },
+    {
+      "second": 137,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 43
+    },
+    {
+      "second": 138,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 44
+    },
+    {
+      "second": 139,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 44
+    },
+    {
+      "second": 140,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 44
+    },
+    {
+      "second": 141,
+      "entities": 6,
+      "enemies": 3,
+      "projectiles": 2,
+      "score": 44
+    },
+    {
+      "second": 142,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 45
+    },
+    {
+      "second": 143,
+      "entities": 3,
+      "enemies": 1,
+      "projectiles": 1,
+      "score": 46
+    },
+    {
+      "second": 144,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 46
+    },
+    {
+      "second": 145,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 47
+    },
+    {
+      "second": 146,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 47
+    },
+    {
+      "second": 147,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 47
+    },
+    {
+      "second": 148,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 48
+    },
+    {
+      "second": 149,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 48
+    },
+    {
+      "second": 150,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 48
+    },
+    {
+      "second": 151,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 49
+    },
+    {
+      "second": 152,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 49
+    },
+    {
+      "second": 153,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 49
+    },
+    {
+      "second": 154,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 50
+    },
+    {
+      "second": 155,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 50
+    },
+    {
+      "second": 156,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 50
+    },
+    {
+      "second": 157,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 50
+    },
+    {
+      "second": 158,
+      "entities": 3,
+      "enemies": 2,
+      "projectiles": 0,
+      "score": 50
+    },
+    {
+      "second": 159,
+      "entities": 5,
+      "enemies": 3,
+      "projectiles": 1,
+      "score": 50
+    },
+    {
+      "second": 160,
+      "entities": 5,
+      "enemies": 3,
+      "projectiles": 1,
+      "score": 50
+    },
+    {
+      "second": 161,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 51
+    },
+    {
+      "second": 162,
+      "entities": 5,
+      "enemies": 3,
+      "projectiles": 1,
+      "score": 51
+    },
+    {
+      "second": 163,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 52
+    },
+    {
+      "second": 164,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 52
+    },
+    {
+      "second": 165,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 53
+    },
+    {
+      "second": 166,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 53
+    },
+    {
+      "second": 167,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 53
+    },
+    {
+      "second": 168,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 54
+    },
+    {
+      "second": 169,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 54
+    },
+    {
+      "second": 170,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 55
+    },
+    {
+      "second": 171,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 55
+    },
+    {
+      "second": 172,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 55
+    },
+    {
+      "second": 173,
+      "entities": 4,
+      "enemies": 1,
+      "projectiles": 2,
+      "score": 56
+    },
+    {
+      "second": 174,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 56
+    },
+    {
+      "second": 175,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 56
+    },
+    {
+      "second": 176,
+      "entities": 5,
+      "enemies": 2,
+      "projectiles": 2,
+      "score": 56
+    },
+    {
+      "second": 177,
+      "entities": 5,
+      "enemies": 3,
+      "projectiles": 1,
+      "score": 56
+    },
+    {
+      "second": 178,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 57
+    },
+    {
+      "second": 179,
+      "entities": 4,
+      "enemies": 2,
+      "projectiles": 1,
+      "score": 57
+    }
+  ]
+}

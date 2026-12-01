@@ -1,0 +1,39 @@
+total: 2017.0 KB
+┌─────────┬─────────────────────────────────────────────┬───────┬────────┐
+│ (index) │ name                                        │ count │ kb     │
+├─────────┼─────────────────────────────────────────────┼───────┼────────┤
+│ 0       │ '(code)'                                    │ 9384  │ 1484.9 │
+│ 1       │ '(string)'                                  │ 1904  │ 110.7  │
+│ 2       │ 'system / WeakArrayList'                    │ 335   │ 78.3   │
+│ 3       │ 'MessageEvent'                              │ 136   │ 37.2   │
+│ 4       │ '(array)'                                   │ 248   │ 20.4   │
+│ 5       │ 'Object'                                    │ 680   │ 17.7   │
+│ 6       │ '(object shape)'                            │ 389   │ 17.4   │
+│ 7       │ 'MessagePort'                               │ 82    │ 13.5   │
+│ 8       │ '(closure)'                                 │ 436   │ 11.9   │
+│ 9       │ 'blink::NetworkResourcesData::ResourceData' │ 41    │ 11.9   │
+│ 10      │ 'system / PropertyArray'                    │ 407   │ 11.2   │
+│ 11      │ 'blink::ImageResource'                      │ 3     │ 9.1    │
+│ 12      │ 'blink::UnpackedSerializedScriptValue'      │ 136   │ 8.5    │
+│ 13      │ 'Generator'                                 │ 136   │ 6.9    │
+│ 14      │ 'system / PromiseReaction'                  │ 272   │ 6.4    │
+└─────────┴─────────────────────────────────────────────┴───────┴────────┘
+┌─────────┬────────────────────────────────────────┬───────┬────────┐
+│ (index) │ name                                   │ count │ kb     │
+├─────────┼────────────────────────────────────────┼───────┼────────┤
+│ 0       │ '(code)'                               │ 9384  │ 1484.9 │
+│ 1       │ '(string)'                             │ 1904  │ 110.7  │
+│ 2       │ 'Object'                               │ 680   │ 17.7   │
+│ 3       │ '(closure)'                            │ 436   │ 11.9   │
+│ 4       │ 'system / PropertyArray'               │ 407   │ 11.2   │
+│ 5       │ '(object shape)'                       │ 389   │ 17.4   │
+│ 6       │ 'system / WeakArrayList'               │ 335   │ 78.3   │
+│ 7       │ 'system / PromiseReaction'             │ 272   │ 6.4    │
+│ 8       │ 'Promise'                              │ 272   │ 5.3    │
+│ 9       │ '(array)'                              │ 248   │ 20.4   │
+│ 10      │ 'system / ProtectedFixedArray'         │ 230   │ 3.3    │
+│ 11      │ 'system / SharedFunctionInfoWrapper'   │ 230   │ 1.8    │
+│ 12      │ 'Array'                                │ 173   │ 2.7    │
+│ 13      │ 'MessageEvent'                         │ 136   │ 37.2   │
+│ 14      │ 'blink::UnpackedSerializedScriptValue' │ 136   │ 8.5    │
+└─────────┴────────────────────────────────────────┴───────┴────────┘

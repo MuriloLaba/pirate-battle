@@ -21,7 +21,10 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test",
-    "e2e:report": "playwright show-report"
+    "e2e:report": "playwright show-report",
+    "perf:match": "node scripts/perf/measure-match.mjs",
+    "perf:memory": "node scripts/perf/measure-memory.mjs",
+    "perf:stress": "node scripts/perf/measure-match.mjs stress"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.4",

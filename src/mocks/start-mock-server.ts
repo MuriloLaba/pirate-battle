@@ -25,12 +25,17 @@ export interface MockScenarioInfo {
   readonly description: string;
 }
 
-/** What the Options screen may do to the running mock API (MS-09). */
+/**
+ * What the Options screen may do to the mock API (MS-09). Both changes apply from the next page
+ * load: they close this page's mock API first, so a request still in flight (an outbox retry, say)
+ * cannot store a record under the old scenario while the reload is under way.
+ */
 export interface MockServerControl {
   readonly scenarios: readonly MockScenarioInfo[];
   current(): NetworkScenarioId;
+  /** Picks the scenario for the next load. */
   select(id: string): void;
-  /** Forgets every recorded match and goes back to the default scenario. */
+  /** Forgets every recorded match and picks the default scenario for the next load. */
   reset(): void;
 }
 
@@ -78,12 +83,12 @@ export async function startMockServer({
     current: () => network.scenarioId(),
     select(id) {
       if (!isNetworkScenarioId(id)) return;
-      network.setScenario(id);
+      network.close();
       storage.write(keys.scenario, id);
     },
     reset() {
+      network.close();
       network.db.clear();
-      network.setScenario(defaultScenarioId);
       storage.write(keys.scenario, defaultScenarioId);
     },
   };
