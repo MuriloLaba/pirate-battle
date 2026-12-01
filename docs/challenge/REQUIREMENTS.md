@@ -56,7 +56,7 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 
 | ID    | Requirement                                                                                            | Acceptance check                | Backlog    | Status |
 | ----- | ------------------------------------------------------------------------------------------------------ | ------------------------------- | ---------- | ------ |
-| SC-01 | Main menu: Play, Options, control instructions, Ranking and Match History tabs                         | E2E 1, visual baseline          | P4.3       | wip    |
+| SC-01 | Main menu: Play, Options, control instructions, Ranking and Match History tabs                         | E2E 1, visual baseline          | P4.3       | done   |
 | SC-02 | Options: Game session time and Enemy spawn time with validation, save, persistence after refresh       | E2E 1                           | P4.4       | done   |
 | SC-03 | Match screen: Pixi arena, HUD, controls, pause                                                         | E2E 3                           | P4.5       | done   |
 | SC-04 | Result: total score, time played, end reason, record status, Play Again, Main Menu                     | E2E 8, visual baseline          | P4.6       | done   |
@@ -68,7 +68,7 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 | SC-10 | Reload or leaving combat ends the match; abandoned match not recorded                                  | E2E 9                           | P2.9, P5.4 | done   |
 | SC-11 | Persist options and last completed result locally                                                      | E2E 1, E2E 8                    | P4.4, P4.6 | done   |
 | SC-12 | UI, code identifiers and solution docs in English                                                      | Review                          | all        | todo   |
-| SC-13 | Menu visual identity coherent with game assets                                                         | Visual baseline                 | P4.1       | wip    |
+| SC-13 | Menu visual identity coherent with game assets                                                         | Visual baseline                 | P4.1       | done   |
 
 ## AR: PixiJS and architecture (§4)
 
