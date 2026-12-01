@@ -11,15 +11,23 @@ export function describeLimit({ min, max, step }: NumericLimit): string {
   return `${formatSeconds(min)} to ${formatSeconds(max)}, in steps of ${formatSeconds(step)}`;
 }
 
+/** The allowed range in a few words: "60 s to 180 s". */
+function rangeText({ min, max }: NumericLimit): string {
+  return `${formatSeconds(min)} to ${formatSeconds(max)}`;
+}
+
+/** Every message names the allowed values, so the player knows what to type without the hint. */
 export function optionErrorText({ code, limit }: OptionError): string {
   switch (code) {
     case 'not-a-number':
-      return 'Enter a number of seconds.';
+      return `Enter a number of seconds, ${rangeText(limit)}.`;
     case 'below-min':
-      return `Use at least ${formatSeconds(limit.min)}.`;
+      return `Too low. Allowed: ${rangeText(limit)}.`;
     case 'above-max':
-      return `Use at most ${formatSeconds(limit.max)}.`;
-    case 'off-step':
-      return `Use steps of ${formatSeconds(limit.step)} from ${formatSeconds(limit.min)}.`;
+      return `Too high. Allowed: ${rangeText(limit)}.`;
+    case 'off-step': {
+      const stepFromMin = (k: number) => formatSeconds(limit.min + k * limit.step);
+      return `Use steps of ${formatSeconds(limit.step)}, such as ${stepFromMin(0)}, ${stepFromMin(1)} or ${stepFromMin(2)}.`;
+    }
   }
 }

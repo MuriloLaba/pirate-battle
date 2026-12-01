@@ -1,7 +1,7 @@
 // Options (P4.4, SC-02, SC-08, SC-11): game session time and enemy spawn time, checked as they are
 // typed, saved on this device, and used by every match started afterwards (SC-09); the captain's
 // name; and the mock network scenario (MS-09).
-import { useRef } from 'react';
+import { useId, useRef } from 'react';
 
 import { useFocusOnOpen } from '../../hooks/use-focus-on-open';
 import { useGameServices } from '../../services/use-game-services';
@@ -18,6 +18,7 @@ export function OptionsScreen({ onBack }: { readonly onBack: () => void }) {
   const { options, networkScenarios } = useGameServices();
   const form = useOptionsForm(options);
   const mainRef = useRef<HTMLElement>(null);
+  const saveBlockedId = useId();
   useFocusOnOpen(mainRef);
 
   return (
@@ -63,10 +64,19 @@ export function OptionsScreen({ onBack }: { readonly onBack: () => void }) {
               {form.saveState === 'saved' ? 'Options saved. New matches use them.' : ''}
             </p>
             <div className="options-form__actions">
-              <GameButton submit disabled={!form.valid}>
+              <GameButton
+                submit
+                disabled={!form.valid}
+                aria-describedby={form.valid ? undefined : saveBlockedId}
+              >
                 Save
               </GameButton>
             </div>
+            {!form.valid && (
+              <p id={saveBlockedId} className="ui-note">
+                Save turns on once both values are allowed.
+              </p>
+            )}
           </form>
           <CaptainNameForm />
           {networkScenarios && <NetworkScenarioPanel scenarios={networkScenarios} />}

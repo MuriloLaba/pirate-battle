@@ -19,6 +19,22 @@ test.describe('menus', () => {
     await expectNoAxeViolations(page);
   });
 
+  test('the menu names a mock network scenario that fails on purpose (MS-09)', async ({
+    page,
+    isMobile,
+  }) => {
+    await page.goto('/');
+    await expect(page.getByRole('button', { name: 'Play' })).toBeVisible();
+    await expect(page.getByTestId('mock-network-notice')).toHaveCount(0);
+
+    await page.goto('/?scenario=offline');
+    const notice = page.getByTestId('mock-network-notice');
+    await expect(notice).toContainText('Mock network: Connection failure.');
+    // Short phone screens leave it out for room; Options still names the scenario there.
+    if (isMobile) await expect(notice).toBeHidden();
+    else await expect(notice).toBeVisible();
+  });
+
   test('the keyboard reaches every menu action in order', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('button', { name: 'Play' })).toBeVisible();
@@ -49,14 +65,18 @@ test.describe('menus', () => {
     await session.fill('65');
     await expect(session).toHaveAttribute('aria-invalid', 'true');
     await expect(session).toHaveAccessibleDescription(
-      'Use steps of 10 s from 60 s. 60 s to 180 s, in steps of 10 s',
+      'Use steps of 10 s, such as 60 s, 70 s or 80 s. 60 s to 180 s, in steps of 10 s',
     );
-    await expect(page.getByRole('button', { name: 'Save' })).toBeDisabled();
+    const save = page.getByRole('button', { name: 'Save' });
+    await expect(save).toBeDisabled();
+    await expect(save).toHaveAccessibleDescription('Save turns on once both values are allowed.');
+    await expect(page.getByText('Save turns on once both values are allowed.')).toBeVisible();
 
     await session.fill('500');
-    await expect(page.getByRole('alert')).toHaveText('Use at most 180 s.');
+    await expect(page.getByRole('alert')).toHaveText('Too high. Allowed: 60 s to 180 s.');
+    await expect(page.getByRole('alert')).toBeVisible();
     await session.fill('');
-    await expect(page.getByRole('alert')).toHaveText('Enter a number of seconds.');
+    await expect(page.getByRole('alert')).toHaveText('Enter a number of seconds, 60 s to 180 s.');
 
     // The steppers bring it back within the limits.
     await page.getByRole('button', { name: 'More game session time' }).click();

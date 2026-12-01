@@ -13,6 +13,7 @@ export function createNetworkScenarios(
   return {
     list: control.scenarios,
     current: control.current(),
+    defaultId: control.defaultId,
     select(id) {
       control.select(id);
       reload();
