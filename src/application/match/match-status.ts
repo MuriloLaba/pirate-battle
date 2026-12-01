@@ -5,6 +5,7 @@ import type { MatchConfig } from '../../domain/config/match-config';
 import { remainingSeconds } from '../../domain/match/match-clock';
 import type { MatchPhase } from '../../domain/match/match-phase';
 import type { EndReason } from '../../domain/match/match-state';
+import { findPlayerShip } from '../../domain/ship/find-player-ship';
 import type { World } from '../../domain/world/world';
 import type { PauseReason } from '../pause/pause-reason';
 
@@ -15,6 +16,9 @@ export interface MatchStatus {
   /** Whole seconds left, rounded up: 120 at the start, 0 only when the time is up. */
   readonly secondsLeft: number;
   readonly endReason: EndReason | null;
+  /** The player's health in whole points, rounded up, and its maximum (GP-24). */
+  readonly health: number;
+  readonly maxHealth: number;
 }
 
 export interface MatchStatusStore {
@@ -34,12 +38,15 @@ export function readMatchStatus(
   config: MatchConfig,
   pauseReason: PauseReason | null,
 ): MatchStatus {
+  const player = findPlayerShip(world);
   return {
     phase: world.phase,
     pauseReason,
     score: world.match.score,
     secondsLeft: Math.ceil(remainingSeconds(world, config) - SECONDS_EPSILON),
     endReason: world.match.endReason,
+    health: Math.ceil(player?.health?.current ?? 0),
+    maxHealth: player?.health?.max ?? 0,
   };
 }
 
@@ -49,7 +56,9 @@ function sameStatus(a: MatchStatus, b: MatchStatus): boolean {
     a.pauseReason === b.pauseReason &&
     a.score === b.score &&
     a.secondsLeft === b.secondsLeft &&
-    a.endReason === b.endReason
+    a.endReason === b.endReason &&
+    a.health === b.health &&
+    a.maxHealth === b.maxHealth
   );
 }
 

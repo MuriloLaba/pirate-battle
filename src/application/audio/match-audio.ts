@@ -1,8 +1,10 @@
 // Sound of one match (GP-30): event cues, the start, pause, resume and time-warning cues read from
 // the status store, and the sea ambience looped while the match is played. The returned cleanup
 // stops all of it; the match screen registers it with the match's disposer (AR-07).
-import { ambienceLoop, audioThresholds, soundCues } from '../../content/audio/sound-cues';
+import { ambienceLoop, soundCues } from '../../content/audio/sound-cues';
 import type { SoundCueId } from '../../content/audio/sound-cues';
+import { matchAlerts } from '../../content/match/match-alerts';
+import { findPlayerShip } from '../../domain/ship/find-player-ship';
 import type { DomainEventType } from '../../domain/world/domain-event';
 import type { Cleanup } from '../../shared/lifecycle/disposer';
 import type { MatchSession } from '../match/match-session';
@@ -20,7 +22,7 @@ export function cuesForStatus(previous: MatchStatus | null, next: MatchStatus): 
     if (next.pauseReason !== null && previous.pauseReason === null) cues.push('matchPause');
     if (next.pauseReason === null && previous.pauseReason !== null) cues.push('matchResume');
   }
-  const warning = audioThresholds.timeWarningSeconds;
+  const warning = matchAlerts.timeWarningSeconds;
   if (
     wasPlaying &&
     next.phase === 'running' &&
@@ -39,10 +41,7 @@ export function attachMatchAudio(session: MatchSession, player: SoundPlayer): Cl
   const { world } = session;
   const context: EventSoundContext = {
     get playerId() {
-      for (const entity of world.entities.values()) {
-        if (entity.ship?.role.kind === 'player') return entity.id;
-      }
-      return undefined;
+      return findPlayerShip(world)?.id;
     },
     maxHealthOf: (entityId) => world.entities.get(entityId)?.health?.max,
   };

@@ -26,7 +26,7 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 | GP-03 | Side shot fires three parallel projectiles, separate left and right commands                            | E2E 4                            | P2.4             | done   |
 | GP-04 | Limited health reduced by enemy projectiles and Chaser impact                                           | E2E 4, E2E 5                     | P2.6             | done   |
 | GP-05 | Movement limited to visible arena, cannot cross islands                                                 | E2E 3                            | P2.1, P2.3       | done   |
-| GP-06 | Keyboard and touch controls for move, rotate, attacks; simultaneous move and fire; controls shown in UI | E2E 9 (touch), menu instructions | P1.5, P4.3, P4.5 | wip    |
+| GP-06 | Keyboard and touch controls for move, rotate, attacks; simultaneous move and fire; controls shown in UI | E2E 9 (touch), menu instructions | P1.5, P4.3, P4.5 | done   |
 | GP-07 | Chaser pursues, damages on collision, explodes on impact                                                | E2E 5                            | P2.7             | done   |
 | GP-08 | Shooter approaches and fires within attack range                                                        | E2E 5                            | P2.7             | done   |
 | GP-09 | Enemies advance, rotate, take damage, respect island collisions                                         | E2E 5                            | P2.3, P2.7       | done   |
@@ -45,7 +45,7 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 | GP-22 | End stops movement, attacks, damage, spawns and scoring                                                 | E2E 6                            | P2.9             | done   |
 | GP-23 | Restart creates a fresh match (health, score, timer, entities reset)                                    | E2E 6                            | P2.9, P3.6       | done   |
 | GP-24 | Health shown above player and each enemy                                                                | Visual baseline (arena)          | P3.2             | wip    |
-| GP-25 | HUD shows score and remaining time                                                                      | E2E 6                            | P4.5             | wip    |
+| GP-25 | HUD shows score and remaining time                                                                      | E2E 6                            | P4.5             | done   |
 | GP-26 | Manual pause, and automatic pause on blur or hidden tab                                                 | E2E 7                            | P2.10            | done   |
 | GP-27 | While paused: timer, cooldowns, simulation frozen                                                       | E2E 7                            | P1.4, P2.10      | done   |
 | GP-28 | Resume needs a player action; no movement or shots accumulated during pause                             | E2E 7                            | P1.5, P2.10      | done   |
@@ -58,7 +58,7 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 | ----- | ------------------------------------------------------------------------------------------------------ | ------------------------------- | ---------- | ------ |
 | SC-01 | Main menu: Play, Options, control instructions, Ranking and Match History tabs                         | E2E 1, visual baseline          | P4.3       | wip    |
 | SC-02 | Options: Game session time and Enemy spawn time with validation, save, persistence after refresh       | E2E 1                           | P4.4       | done   |
-| SC-03 | Match screen: Pixi arena, HUD, controls, pause                                                         | E2E 3                           | P4.5       | todo   |
+| SC-03 | Match screen: Pixi arena, HUD, controls, pause                                                         | E2E 3                           | P4.5       | done   |
 | SC-04 | Result: total score, time played, end reason, record status, Play Again, Main Menu                     | E2E 8, visual baseline          | P4.6       | todo   |
 | SC-05 | Ranking: position, player identity, score, pagination                                                  | E2E 10                          | P5.6       | todo   |
 | SC-06 | Match History: date, score, duration, end reason, pagination                                           | E2E 10                          | P5.6       | todo   |
@@ -124,12 +124,12 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 | ID    | Requirement                                                                          | Acceptance check      | Backlog    | Status |
 | ----- | ------------------------------------------------------------------------------------ | --------------------- | ---------- | ------ |
 | UI-01 | Provided assets used as visual base; sources and licenses of derived assets included | `CREDITS.md`          | P0.7, P8.4 | todo   |
-| UI-02 | Works on desktop and mobile, usable touch controls, no clipping of arena or HUD      | E2E mobile project    | P4.8       | todo   |
-| UI-03 | Supported mobile orientation defined; layout adapts to resize without changing rules | E2E 9                 | P4.8       | todo   |
-| UI-04 | Visible loading progress for match assets                                            | E2E 2                 | P1.7, P4.5 | wip    |
-| UI-05 | Keyboard navigation in menus, visible focus, dialog focus control                    | E2E 1                 | P4.7       | wip    |
-| UI-06 | Labels, adequate contrast, accessible error messages                                 | Axe check in E2E      | P4.7       | todo   |
-| UI-07 | Score, time and match state exposed semantically, no per-frame announcements         | E2E reads live region | P4.7       | todo   |
+| UI-02 | Works on desktop and mobile, usable touch controls, no clipping of arena or HUD      | E2E mobile project    | P4.8       | done   |
+| UI-03 | Supported mobile orientation defined; layout adapts to resize without changing rules | E2E 9                 | P4.8       | done   |
+| UI-04 | Visible loading progress for match assets                                            | E2E 2                 | P1.7, P4.5 | done   |
+| UI-05 | Keyboard navigation in menus, visible focus, dialog focus control                    | E2E 1                 | P4.7       | done   |
+| UI-06 | Labels, adequate contrast, accessible error messages                                 | Axe check in E2E      | P4.7       | done   |
+| UI-07 | Score, time and match state exposed semantically, no per-frame announcements         | E2E reads live region | P4.7       | done   |
 | UI-08 | Game keys captured only while gameplay context is active                             | E2E 9                 | P1.5       | wip    |
 
 ## TE: Playwright (§8)

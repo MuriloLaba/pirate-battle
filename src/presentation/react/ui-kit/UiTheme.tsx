@@ -27,6 +27,8 @@ const themeVariables = {
   '--ui-round': uiFrameImage(roundButton.normal),
   '--ui-round-hover': uiFrameImage(roundButton.hover),
   '--ui-round-pressed': uiFrameImage(roundButton.pressed),
+  '--ui-counter': uiFrameImage(uiArt.hud.counterPanel),
+  '--ui-health-frame': uiFrameImage(uiArt.hud.healthFrame),
   '--ui-scene': `url("${rootAssetUrl(uiArt.sceneBackground)}")`,
 } as CSSProperties;
 

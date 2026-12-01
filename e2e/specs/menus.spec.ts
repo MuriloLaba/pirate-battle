@@ -1,6 +1,7 @@
 // Menus (SC-01, SC-02, SC-08, SC-09, SC-11, UI-05): the main menu, Options with its checks, saving
 // on this device, the saved options reaching the next match, and the Captain's Log tabs.
 import { expect, test } from '../fixtures/test';
+import { expectNoAxeViolations } from '../support/accessibility';
 import { openWithTestBridge } from '../support/test-bridge';
 
 test.describe('menus', () => {
@@ -15,6 +16,7 @@ test.describe('menus', () => {
     await expect(page.getByRole('table', { name: 'Controls' })).toContainText('Fire front cannon');
     await expect(page.getByRole('button', { name: 'Sound on' })).toBeVisible();
     await expect(page.getByRole('img', { name: 'Jungle Gaming' })).toBeVisible();
+    await expectNoAxeViolations(page);
   });
 
   test('the keyboard reaches every menu action in order', async ({ page }) => {
@@ -43,6 +45,7 @@ test.describe('menus', () => {
     await expect(session).toHaveValue('120');
     await expect(session).toHaveAccessibleDescription('60 s to 180 s, in steps of 10 s');
 
+    await expectNoAxeViolations(page);
     await session.fill('65');
     await expect(session).toHaveAttribute('aria-invalid', 'true');
     await expect(session).toHaveAccessibleDescription(
@@ -113,6 +116,7 @@ test.describe('menus', () => {
     await expect(ranking).toHaveAttribute('aria-selected', 'true');
     await expect(ranking).toBeFocused();
     await expect(page.getByRole('tabpanel')).toContainText('ranking');
+    await expectNoAxeViolations(page);
 
     await page.getByRole('button', { name: 'Main Menu' }).click();
     await expect(page.getByRole('button', { name: 'Play' })).toBeVisible();

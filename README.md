@@ -2,7 +2,7 @@
 
 A top-down 2D naval shooter built with React, strict TypeScript and PixiJS, with ranking and match history served by REST APIs mocked with MSW. This is a solution to the [Jungle Gaming game developer challenge](docs/challenge/CHALLENGE.md).
 
-> **Status:** every gameplay rule is in, with its feedback: the player ship sails, collides and fires its three weapons; Chasers ram and Shooters close in and fire, spawning from the margin every 3 s; shots flash and trail, hits splinter, misses splash, sunk ships explode and go under, damaged ships burn, and every event has a sound (`M` mutes); the match ends when the time runs out or the ship sinks, with the score on screen and Play again; Esc / P, window blur and a hidden tab pause it. The game opens on a main menu drawn from the atlas, with the controls, a sound toggle and Options, where the session time and spawn time are checked as they are typed and kept on this device; mute is kept too. Keyboard only for now (see Controls); touch buttons, the styled HUD and result screen, ranking and history arrive with P4 to P6. Sections marked _(pending)_ are filled in as the matching roadmap item lands.
+> **Status:** every gameplay rule is in, with its feedback: the player ship sails, collides and fires its three weapons; Chasers ram and Shooters close in and fire, spawning from the margin every 3 s; shots flash and trail, hits splinter, misses splash, sunk ships explode and go under, damaged ships burn, and every event has a sound (`M` mutes); the match ends when the time runs out or the ship sinks, with the result over the arena and Play Again; Esc / P, the Pause button, window blur, a hidden tab and turning a phone upright pause it. The game opens on a main menu drawn from the atlas, with the controls, a sound toggle and Options, where the session time and spawn time are checked as they are typed and kept on this device; mute is kept too. The HUD, dialogs and touch buttons use the atlas art; touch screens get the helm and gun buttons in the bottom corners. Ranking and history arrive with P5 and P6. Sections marked _(pending)_ are filled in as the matching roadmap item lands.
 
 - **Live demo:** <https://pirate-battle-chi.vercel.app> (Vercel; `pirate-battle.vercel.app` belongs to another project)
 - **Estimate:** 16 working days, see [ROADMAP.md](docs/planning/ROADMAP.md#1-estimate)
@@ -44,14 +44,16 @@ None. The app runs entirely in the browser; ranking and history are served by MS
 
 ## Controls
 
-| Action                      | Keyboard             | Touch             |
-| --------------------------- | -------------------- | ----------------- |
-| Sail forward                | `W` / `↑`            | Forward button    |
-| Turn left / right           | `A` / `←`, `D` / `→` | Turn buttons      |
-| Fire front                  | `Space`              | Front fire button |
-| Fire left / right broadside | `Q` / `E`            | Side fire buttons |
-| Pause / resume              | `Esc` / `P`          | Pause button      |
-| Sound on / off              | `M`                  | Sound button      |
+| Action                      | Keyboard             | Touch                       |
+| --------------------------- | -------------------- | --------------------------- |
+| Sail forward                | `W` / `↑`            | Forward button              |
+| Turn left / right           | `A` / `←`, `D` / `→` | Turn buttons                |
+| Fire front                  | `Space`              | Front fire button           |
+| Fire left / right broadside | `Q` / `E`            | Side fire buttons           |
+| Pause / resume              | `Esc` / `P`          | Pause button                |
+| Sound on / off              | `M`                  | Sound button (pause dialog) |
+
+Touch buttons appear on touch screens only; several can be held at once, so the ship can sail and fire together. Phones play in landscape: turning one upright pauses the match until it is turned back and resumed.
 
 ## Gameplay configuration
 

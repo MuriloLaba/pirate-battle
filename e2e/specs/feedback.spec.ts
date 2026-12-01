@@ -26,6 +26,8 @@ test.describe('feedback', () => {
       'play cannon_fire_1',
       'play game_pause',
       'loop-stop ocean_ambience_loop',
+      // The dialog's Resume button clicks too.
+      'play ui_click',
       'play game_resume',
       'loop-start ocean_ambience_loop',
     ]);
@@ -33,15 +35,16 @@ test.describe('feedback', () => {
 
   test('M and the Sound toggle mute every later cue', async ({ page }) => {
     await startDeterministicMatch(page, 6);
-    const toggle = page.getByRole('button', { name: /^Sound (on|off)$/ });
-    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
 
     await page.keyboard.press('KeyM');
-    await expect(toggle).toHaveText('Sound off');
-    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
     await holdKeys(page, ['Space'], 50);
     expect(await played(page)).toContain('play cannon_fire_1 (muted)');
 
+    // The toggle sits in the pause dialog, where touch players reach it too.
+    await page.getByRole('button', { name: 'Pause' }).click();
+    const toggle = page.getByRole('button', { name: /^Sound (on|off)$/ });
+    await expect(toggle).toHaveText('Sound off');
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
     await toggle.click();
     await expect(toggle).toHaveText('Sound on');
   });

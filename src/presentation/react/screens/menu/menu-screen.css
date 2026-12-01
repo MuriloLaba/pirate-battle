@@ -81,15 +81,6 @@
   text-align: center;
 }
 
-/* Shared title for the menus' panels. */
-.screen-title {
-  margin: 0 0 0.75rem;
-  font-size: 1.8rem;
-  text-align: center;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
 .screen-loading {
   display: grid;
   height: 100%;

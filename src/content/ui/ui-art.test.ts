@@ -14,6 +14,9 @@ describe('UI art', () => {
       ...Object.values(uiArt.secondaryButton),
       ...Object.values(uiArt.roundButton),
       ...Object.values(uiArt.icons),
+      uiArt.hud.counterPanel,
+      uiArt.hud.healthFrame,
+      ...uiArt.hud.healthFills.map((fill) => fill.frame),
     ];
     const { sourceDir, densities } = servedAssetsConfig;
     const missing = frames.flatMap((frame) =>

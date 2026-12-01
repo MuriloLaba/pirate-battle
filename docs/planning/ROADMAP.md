@@ -38,6 +38,7 @@ Fill in when you start and delete the row when the item is merged. Two rows must
 | P2.9, P2.10                       | Claude | `feat/match-flow`    | PR open, base `feat/enemies`. HUD, pause dialog and end panel are plain stand-ins (Known debt)                                                                      |
 | P3.3 to P3.5                      | Claude | `feat/feedback`      | PR open, base `feat/match-flow`                                                                                                                                     |
 | P4.2 to P4.4, part of P4.1        | Claude | `feat/menus`         | PR open, base `feat/feedback`. P4.1 so far: panel, primary, secondary and round buttons, title banner, backdrop; tabs, pagination and dialog still to come          |
+| P4.1, P4.5, P4.7, P4.8            | Claude | `feat/match-ui`      | PR open, base `feat/menus`. The result is still the end panel without a record (P4.6 with P5)                                                                       |
 
 ## 3. Backlog
 
@@ -96,14 +97,14 @@ Fill in when you start and delete the row when the item is merged. Two rows must
 
 | Code | Item                                                                                                                    | Size | Req                 | State |
 | ---- | ----------------------------------------------------------------------------------------------------------------------- | ---- | ------------------- | ----- |
-| P4.1 | UI kit from the atlas: 9-slice panel, primary, secondary and round buttons with states, icons, tabs, pagination, dialog | M    | SC-13               | 🟡    |
+| P4.1 | UI kit from the atlas: 9-slice panel, primary, secondary and round buttons with states, icons, tabs, pagination, dialog | M    | SC-13               | ✅    |
 | P4.2 | Screen routing (menu, options, match, result, captain's log)                                                            | S    | SC-01               | ✅    |
 | P4.3 | Main menu: Play, Options, controls help, Ranking and Match History entries                                              | S    | SC-01, GP-06        | ✅    |
 | P4.4 | Options: session time and spawn interval with validation, save, persistence                                             | S    | SC-02, SC-08, SC-11 | ✅    |
-| P4.5 | Match screen: loading progress, asset error with retry, HUD, pause dialog, on-screen touch controls                     | M    | SC-03, GP-25, UI-04 | ⬜    |
+| P4.5 | Match screen: loading progress, asset error with retry, HUD, pause dialog, on-screen touch controls                     | M    | SC-03, GP-25, UI-04 | ✅    |
 | P4.6 | Result screen and last-result persistence; record status                                                                | S    | SC-04, SC-11        | ⬜    |
-| P4.7 | Accessibility: keyboard nav, focus ring, focus trap, labels, contrast, throttled live region, semantic match status     | M    | UI-05, UI-06, UI-07 | ⬜    |
-| P4.8 | Responsive and mobile: landscape, rotate prompt, safe areas, no clipping                                                | S    | UI-02, UI-03        | ⬜    |
+| P4.7 | Accessibility: keyboard nav, focus ring, focus trap, labels, contrast, throttled live region, semantic match status     | M    | UI-05, UI-06, UI-07 | ✅    |
+| P4.8 | Responsive and mobile: landscape, rotate prompt, safe areas, no clipping                                                | S    | UI-02, UI-03        | ✅    |
 
 ### P5 Ranking and history (1.5 days)
 
@@ -151,8 +152,7 @@ Fill in when you start and delete the row when the item is merged. Two rows must
 
 Temporary code must be listed here with its reason and the item that removes it (CODE_STANDARDS principle 1).
 
-| Where                                                                       | Why temporary                                                                 | Removed by       |
-| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ---------------- |
-| `src/presentation/react/screens/match/MatchHud.tsx`, `MatchPauseDialog.tsx` | Plain HTML until the atlas UI kit; no focus trap or throttled live region yet | P4.1, P4.5, P4.7 |
-| `src/presentation/react/screens/match/MatchEndPanel.tsx`                    | Stands in for the result screen; the match is not recorded                    | P4.6, P5.4       |
-| `src/presentation/react/screens/captains-log/CaptainsLogScreen.tsx`         | Tabs work, but each panel only says its list is not available yet             | P5.6             |
+| Where                                                               | Why temporary                                                     | Removed by |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------- | ---------- |
+| `src/presentation/react/screens/match/MatchEndPanel.tsx`            | Stands in for the result screen; the match is not recorded        | P4.6, P5.4 |
+| `src/presentation/react/screens/captains-log/CaptainsLogScreen.tsx` | Tabs work, but each panel only says its list is not available yet | P5.6       |
