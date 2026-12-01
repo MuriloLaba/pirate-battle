@@ -44,6 +44,11 @@ export interface GameHost {
   onDestroy(cleanup: Cleanup): () => void;
   /** Starts the ticker, which renders every display frame from now on. Idempotent. */
   startRendering(): void;
+  /**
+   * Draws one frame at the next display frame without starting the ticker; calls before it are
+   * merged. For a clock that is not the display's (tests), where nothing changes between steps.
+   */
+  requestFrame(): void;
   /** Runs the registered cleanups, then destroys the Application. Safe to call more than once. */
   destroy(): void;
 }
@@ -66,7 +71,8 @@ export async function createGameHost(
     // Nothing to draw until the match starts; an idle main thread loads the sprites faster.
     autoStart: false,
     background: options.backgroundColor,
-    antialias: true,
+    // Off: sprites gain nothing from multisampling, and it is costly on software renderers (D45).
+    antialias: false,
     autoDensity: true,
     resolution: renderResolution(window.devicePixelRatio, options.maxResolution),
     width: Math.max(1, container.clientWidth),
@@ -94,6 +100,10 @@ export async function createGameHost(
   applyFit();
 
   const disposer = createDisposer();
+  let pendingFrame: number | undefined;
+  disposer.add(() => {
+    if (pendingFrame !== undefined) cancelAnimationFrame(pendingFrame);
+  });
   return {
     app,
     world,
@@ -107,6 +117,13 @@ export async function createGameHost(
     },
     startRendering() {
       if (!disposer.disposed) app.start();
+    },
+    requestFrame() {
+      if (pendingFrame !== undefined || disposer.disposed) return;
+      pendingFrame = requestAnimationFrame((now) => {
+        pendingFrame = undefined;
+        if (!disposer.disposed) app.ticker.update(now);
+      });
     },
     destroy() {
       if (disposer.disposed) return;

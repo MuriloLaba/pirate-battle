@@ -18,9 +18,9 @@
     "semantic_hash": ""
   },
   "ARCHITECTURE.md": {
-    "mtime": 1796084077.4645963,
-    "seen": 1796084305.2159827,
-    "ast_hash": "3e96b80e11456225eb4970b0e9cdb5cd",
+    "mtime": 1796094533.2138155,
+    "seen": 1796094641.685457,
+    "ast_hash": "965543e27bebd00b34a3def34f9cc53e",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -54,9 +54,9 @@
     "semantic_hash": ""
   },
   "docs/architecture/DECISIONS.md": {
-    "mtime": 1796084118.431748,
-    "seen": 1796084305.2159927,
-    "ast_hash": "787f4953a656a18dc3eca6ff1af6e7bf",
+    "mtime": 1796094564.3814135,
+    "seen": 1796094641.6854725,
+    "ast_hash": "103deb0662be74f4e4811ab1ebc172c5",
     "semantic_hash": ""
   },
   "docs/assets/ASSET_CATALOG.md": {
@@ -3648,9 +3648,9 @@
     "semantic_hash": ""
   },
   "src/presentation/pixi/stage/game-host.ts": {
-    "mtime": 1796084130.003165,
-    "seen": 1796084305.2158866,
-    "ast_hash": "091b753a4789a7f306bdfd700c730813",
+    "mtime": 1796094460.597362,
+    "seen": 1796094641.6853056,
+    "ast_hash": "36189eb7ee6722889f94e4012fc1dca9",
     "semantic_hash": ""
   },
   "src/presentation/pixi/stage/stage-layers.ts": {
@@ -3702,9 +3702,9 @@
     "semantic_hash": ""
   },
   "src/presentation/react/screens/match/use-match-session.ts": {
-    "mtime": 1796083545.1428225,
-    "seen": 1796084305.2159224,
-    "ast_hash": "6b72e8396285945f36c208fdd15156f8",
+    "mtime": 1796094478.8895335,
+    "seen": 1796094641.6853645,
+    "ast_hash": "ba78311be83442ca545f04dd187c3c25",
     "semantic_hash": ""
   },
   "src/presentation/react/screens/match/use-sprite-loading.ts": {
@@ -4326,9 +4326,9 @@
     "semantic_hash": ""
   },
   "e2e/specs/match-flow.spec.ts": {
-    "mtime": 1796084297.169119,
-    "seen": 1796084305.215617,
-    "ast_hash": "3ba38ff7ea8f8ffa961c5b6f1affa137",
+    "mtime": 1796094528.5127523,
+    "seen": 1796094641.6849396,
+    "ast_hash": "dcba35305490fbff6e4d7b3aff67bda4",
     "semantic_hash": ""
   },
   "e2e/specs/pause.spec.ts": {
@@ -4467,6 +4467,18 @@
     "mtime": 1796084475.8822584,
     "seen": 1796084723.0048232,
     "ast_hash": "0bbffaef4f983642e23a52719be99971",
+    "semantic_hash": ""
+  },
+  "src/presentation/pixi/stage/draw-on-demand-clock.test.ts": {
+    "mtime": 1796094478.8106513,
+    "seen": 1796094641.6852992,
+    "ast_hash": "d6bf84ab4f668db6c420091e1a10a6e9",
+    "semantic_hash": ""
+  },
+  "src/presentation/pixi/stage/draw-on-demand-clock.ts": {
+    "mtime": 1796094478.787302,
+    "seen": 1796094641.6853027,
+    "ast_hash": "5276b02736cf738d963fcd5cd2ba263c",
     "semantic_hash": ""
   },
   "package-lock.json": {

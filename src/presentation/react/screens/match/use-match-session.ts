@@ -15,6 +15,7 @@ import {
 import type { MatchConfig } from '../../../../domain/config/match-config';
 import { createDisposer } from '../../../../shared/lifecycle/disposer';
 import type { GameHost } from '../../../pixi/stage/game-host';
+import { drawOnDemand } from '../../../pixi/stage/draw-on-demand-clock';
 import { attachMatchView } from '../../../pixi/sync/attach-match-view';
 import { createTickerFrameClock } from '../../../pixi/stage/ticker-frame-clock';
 import { useGameServices } from '../../services/use-game-services';
@@ -51,12 +52,16 @@ export function useMatchSession({
   useEffect(() => {
     if (!host || !assetsReady) return;
     const actions = createActionState();
+    // A test clock steps the match; the stage then draws only when it moves (D45).
+    const testClock = matchInstrumentation.createClock(config.simulation.stepSeconds);
     const session = createMatchSession({
       config,
       seed: matchInstrumentation.nextSeed() ?? createSeed(),
-      clock:
-        matchInstrumentation.createClock(config.simulation.stepSeconds) ??
-        createTickerFrameClock(host.app.ticker),
+      clock: testClock
+        ? drawOnDemand(testClock, () => {
+            host.requestFrame();
+          })
+        : createTickerFrameClock(host.app.ticker),
       ruleset,
       readIntents: () => actions.readIntents(),
     });
@@ -82,7 +87,8 @@ export function useMatchSession({
       disposer.dispose();
     };
     const unregister = host.onDestroy(teardown);
-    host.startRendering();
+    if (testClock) host.requestFrame();
+    else host.startRendering();
     session.start();
     // Publishing the running match is the effect's output, not a render-driven update.
     // eslint-disable-next-line react-hooks/set-state-in-effect

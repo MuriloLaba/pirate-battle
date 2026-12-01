@@ -124,7 +124,7 @@ The service worker file ships in `public/` and starts before React in every buil
 
 ## 10. Test instrumentation
 
-With `?test=1` `src/testing/test-bridge.ts` exposes `window.__pirateBattle` with: set seed, switch to the manual clock and advance it, read a frozen state probe (`match-probe.ts`: seed, phase, time, steps, and entities with faction, position and health; score and timer join with their systems). `app/create-game-services.ts` installs it and hands its `MatchInstrumentation` (an application port) to the screens; production gets an inert one. It never sets state directly; Playwright still presses the real controls, so rules, input, collisions and rendering run for real (TE-15, TE-16).
+With `?test=1` `src/testing/test-bridge.ts` exposes `window.__pirateBattle` with: set seed, switch to the manual clock and advance it, read a frozen state probe (`match-probe.ts`: seed, phase, time, steps, score, end reason, remaining time, and entities with faction, ship type, position, health and wreck state). `app/create-game-services.ts` installs it and hands its `MatchInstrumentation` (an application port) to the screens; production gets an inert one. It never sets state directly; Playwright still presses the real controls, so rules, input, collisions and rendering run for real (TE-15, TE-16). Under the manual clock the stage draws one frame after each advance instead of every display frame (D45).
 
 ## 11. Balancing decisions and limitations
 
