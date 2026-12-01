@@ -136,23 +136,23 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 
 | ID    | Requirement                                                                         | Backlog      | Status |
 | ----- | ----------------------------------------------------------------------------------- | ------------ | ------ |
-| TE-01 | E2E 1: navigation, options validation and persistence                               | P7.2         | todo   |
-| TE-02 | E2E 2: asset loading, failures, retry                                               | P7.3         | todo   |
-| TE-03 | E2E 3: match start, movement, rotation, arena limits, island collision              | P7.4         | todo   |
-| TE-04 | E2E 4: front and side fire, damage, cooldown, score without duplicates              | P7.5         | todo   |
-| TE-05 | E2E 5: Chaser and Shooter behaviour, spawn interval                                 | P7.6         | todo   |
-| TE-06 | E2E 6: end by time and death, simulation stops, clean restart                       | P7.7         | todo   |
-| TE-07 | E2E 7: pause, focus loss, resume without timer drift                                | P7.8         | todo   |
+| TE-01 | E2E 1: navigation, options validation and persistence                               | P7.2         | done   |
+| TE-02 | E2E 2: asset loading, failures, retry                                               | P7.3         | done   |
+| TE-03 | E2E 3: match start, movement, rotation, arena limits, island collision              | P7.4         | done   |
+| TE-04 | E2E 4: front and side fire, damage, cooldown, score without duplicates              | P7.5         | done   |
+| TE-05 | E2E 5: Chaser and Shooter behaviour, spawn interval                                 | P7.6         | done   |
+| TE-06 | E2E 6: end by time and death, simulation stops, clean restart                       | P7.7         | done   |
+| TE-07 | E2E 7: pause, focus loss, resume without timer drift                                | P7.8         | done   |
 | TE-08 | E2E 8: result display and persistence after refresh                                 | P7.9         | done   |
 | TE-09 | E2E 9: abandon match, repeated navigation, touch controls                           | P7.10        | done   |
 | TE-10 | E2E 10: Ranking and History reads, pagination, loading, empty, error                | P7.11        | done   |
 | TE-11 | E2E 11: record, both tabs refresh, pending recovery after refresh                   | P7.12        | done   |
 | TE-12 | E2E 12: resend after timeout without duplicate; late responses ignored              | P7.13        | done   |
-| TE-13 | Main flows on Chromium desktop and mobile                                           | P7.15        | todo   |
-| TE-14 | Visual regression of menu, stable arena, result; versioned baselines                | P7.14        | todo   |
-| TE-15 | Seeded scenarios and controlled sim clock; real rules, input, collisions, rendering | P1.8, P7.1   | wip    |
-| TE-16 | Combat tests press game controls and check effects                                  | P7.4 to P7.7 | todo   |
-| TE-17 | Each test starts from isolated state                                                | P7.1         | todo   |
+| TE-13 | Main flows on Chromium desktop and mobile                                           | P7.15        | done   |
+| TE-14 | Visual regression of menu, stable arena, result; versioned baselines                | P7.14        | done   |
+| TE-15 | Seeded scenarios and controlled sim clock; real rules, input, collisions, rendering | P1.8, P7.1   | done   |
+| TE-16 | Combat tests press game controls and check effects                                  | P7.4 to P7.7 | done   |
+| TE-17 | Each test starts from isolated state                                                | P7.1         | done   |
 | TE-18 | HTML report and traces of failures delivered                                        | P0.5, P8.5   | wip    |
 
 ## PF: Performance (§9)

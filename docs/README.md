@@ -14,5 +14,6 @@
 | [assets/ASSET_CATALOG.md](assets/ASSET_CATALOG.md)     | What each asset is and how it is used                                          | Rendering, UI and audio work        |
 | [process/CODE_STANDARDS.md](process/CODE_STANDARDS.md) | Mandatory code rules and PR checklist                                          | Always                              |
 | [process/AGENTS.md](process/AGENTS.md)                 | Branches, task flow, checks, conflict zones, handoff                           | Starting or finishing a task        |
+| [specs/SPEC_E2E.md](specs/SPEC_E2E.md)                 | Playwright coverage: each challenge test area and the spec that covers it      | Writing or reviewing E2E tests      |
 
-Planned folders: `specs/` (short specs for L items), `guides/` (recipes such as adding an enemy, a weapon or a network scenario), `reports/` (Playwright and performance reports).
+Folders: `specs/` (short specs for L items). Planned: `guides/` (recipes such as adding an enemy, a weapon or a network scenario), `reports/` (Playwright and performance reports).

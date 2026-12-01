@@ -89,9 +89,17 @@ The ranking and history API is mocked with MSW in every build, including the pub
 
 To reproduce a recovery: choose `outage`, finish a match (the result says it is not recorded yet and offers Retry), then switch back to `success`: the page reloads and the record is sent.
 
-## Tests and reports _(pending, P7, P8)_
+## Tests and reports
 
-Opening the app with `?test=1` exposes `window.__pirateBattle` (`setSeed`, `useManualClock`, `advance`, `probe`): E2E tests fix the seed and drive the simulation clock, but play through the real controls (ARCHITECTURE §10). Playwright HTML report, failure traces and the performance report will be in `docs/reports/`.
+| Command              | What it does                                                                |
+| -------------------- | --------------------------------------------------------------------------- |
+| `npm run test`       | Unit tests (Vitest)                                                         |
+| `npm run e2e`        | Builds, serves the build and runs Playwright on Chromium desktop and mobile |
+| `npm run e2e:report` | Opens the last Playwright HTML report (`playwright-report/`)                |
+
+Every challenge test area and the spec that covers it are listed in [docs/specs/SPEC_E2E.md](docs/specs/SPEC_E2E.md). Opening the app with `?test=1` exposes `window.__pirateBattle` (`setSeed`, `useManualClock`, `advance`, `probe`, `sounds`): tests fix the seed and drive the simulation clock, but play through the real controls (ARCHITECTURE §10). Failure traces are kept in `test-results/`; CI uploads them with the report.
+
+Visual baselines (`e2e/__screenshots__/`) are rendered on Linux, so `visual.spec.ts` is skipped on other systems. To render them again, run the **Visual baselines** workflow from the Actions tab (or push a commit whose message contains `[update-baselines]`), download its artifact into `e2e/__screenshots__/` and commit it.
 
 ## Assets and credits
 

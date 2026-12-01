@@ -40,6 +40,7 @@ Fill in when you start and delete the row when the item is merged. Two rows must
 | P4.2 to P4.4, part of P4.1        | Claude | `feat/menus`         | PR open, base `feat/feedback`. P4.1 so far: panel, primary, secondary and round buttons, title banner, backdrop; tabs, pagination and dialog still to come          |
 | P4.1, P4.5, P4.7, P4.8            | Claude | `feat/match-ui`      | PR open, base `feat/menus`. The result is still the end panel without a record (P4.6 with P5)                                                                       |
 | P4.6, P5, P6                      | Claude | `feat/records`       | PR open, base `feat/match-ui`. Includes the E2E specs for areas 8 to 12 (part of P7.9 to P7.13)                                                                     |
+| P7                                | Claude | `feat/e2e-coverage`  | PR open, base `feat/records`. Spec `docs/specs/SPEC_E2E.md` written without prior approval; visual baselines rendered on Linux by CI                                |
 
 ## 3. Backlog
 
@@ -124,15 +125,15 @@ Fill in when you start and delete the row when the item is merged. Two rows must
 | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | ------------------- | ----- |
 | P6.1 | Handlers, fixtures (other captains), mock DB persisted, shared by dev, tests, demo                                                                             | S    | MS-01, MS-02, DA-04 | ✅    |
 | P6.2 | Scenario registry: success, empty, many pages, slow, jitter, out-of-order, timeout, offline, 4xx, 5xx, read failure, timeout after write, outage then recovery | M    | MS-03 to MS-08      | ✅    |
-| P6.3 | Scenario selector panel and `?scenario=`, reset to initial state, seeded latency                                                                               | S    | MS-09, MS-10        | ⬜    |
+| P6.3 | Scenario selector panel and `?scenario=`, reset to initial state, seeded latency                                                                               | S    | MS-09, MS-10        | ✅    |
 
 ### P7 Playwright (2.5 days)
 
 | Code          | Item                                                                                      | Size | Req            | State |
 | ------------- | ----------------------------------------------------------------------------------------- | ---- | -------------- | ----- |
-| P7.1          | Harness: isolated storage per test, scenario helper, seed and clock helpers, page objects | M    | TE-15, TE-17   | ⬜    |
-| P7.2 to P7.13 | One spec per challenge test area 1 to 12 (P7.2 = area 1 ... P7.13 = area 12)              | L    | TE-01 to TE-12 | ⬜    |
-| P7.14         | Visual regression: menu, stable arena, result; baselines committed                        | S    | TE-14          | ⬜    |
+| P7.1          | Harness: isolated storage per test, scenario helper, seed and clock helpers, page objects | M    | TE-15, TE-17   | ✅    |
+| P7.2 to P7.13 | One spec per challenge test area 1 to 12 (P7.2 = area 1 ... P7.13 = area 12)              | L    | TE-01 to TE-12 | ✅    |
+| P7.14         | Visual regression: menu, stable arena, result; baselines committed                        | S    | TE-14          | ✅    |
 | P7.15         | Main flows on the mobile project                                                          | S    | TE-13          | ⬜    |
 
 ### P8 Performance, docs and delivery (1.5 days)
