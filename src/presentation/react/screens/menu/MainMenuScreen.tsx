@@ -8,15 +8,18 @@ import { useFocusOnOpen } from '../../hooks/use-focus-on-open';
 import { useLastResult } from '../../records/use-last-result';
 import type { Navigate } from '../../routing/screen-route';
 import { usePlay } from '../../routing/use-play';
+import { useGameServices } from '../../services/use-game-services';
 import { GameButton } from '../../ui-kit/GameButton';
 import { Panel } from '../../ui-kit/Panel';
 import { SceneBackdrop } from '../../ui-kit/SceneBackdrop';
 import { TitleBanner } from '../../ui-kit/TitleBanner';
 import { ControlsHelp } from './ControlsHelp';
+import { MockNetworkNotice } from './MockNetworkNotice';
 import './menu-screen.css';
 
 export function MainMenuScreen({ navigate }: { readonly navigate: Navigate }) {
   const lastResult = useLastResult();
+  const { networkScenarios } = useGameServices();
   const mainRef = useRef<HTMLElement>(null);
   useFocusOnOpen(mainRef);
 
@@ -70,6 +73,7 @@ export function MainMenuScreen({ navigate }: { readonly navigate: Navigate }) {
                 </GameButton>
               )}
             </nav>
+            {networkScenarios && <MockNetworkNotice scenarios={networkScenarios} />}
           </div>
           <div className="menu-panel__side">
             <ControlsHelp />

@@ -27,10 +27,19 @@ describe('option messages (UI-06)', () => {
   it('names the broken rule and the allowed values', () => {
     expect(describeLimit(spawn)).toBe('1 s to 10 s, in steps of 0.5 s');
     expect(optionErrorText({ field: 'sessionSeconds', code: 'off-step', limit: session })).toBe(
-      'Use steps of 10 s from 60 s.',
+      'Use steps of 10 s, such as 60 s, 70 s or 80 s.',
+    );
+    expect(optionErrorText({ field: 'spawnIntervalSeconds', code: 'off-step', limit: spawn })).toBe(
+      'Use steps of 0.5 s, such as 1 s, 1.5 s or 2 s.',
     );
     expect(optionErrorText({ field: 'sessionSeconds', code: 'above-max', limit: session })).toBe(
-      'Use at most 180 s.',
+      'Too high. Allowed: 60 s to 180 s.',
+    );
+    expect(
+      optionErrorText({ field: 'spawnIntervalSeconds', code: 'below-min', limit: spawn }),
+    ).toBe('Too low. Allowed: 1 s to 10 s.');
+    expect(optionErrorText({ field: 'sessionSeconds', code: 'not-a-number', limit: session })).toBe(
+      'Enter a number of seconds, 60 s to 180 s.',
     );
   });
 });

@@ -32,6 +32,7 @@ export interface MockScenarioInfo {
  */
 export interface MockServerControl {
   readonly scenarios: readonly MockScenarioInfo[];
+  readonly defaultId: NetworkScenarioId;
   current(): NetworkScenarioId;
   /** Picks the scenario for the next load. */
   select(id: string): void;
@@ -80,6 +81,7 @@ export async function startMockServer({
       label: scenario.label,
       description: scenario.description,
     })),
+    defaultId: defaultScenarioId,
     current: () => network.scenarioId(),
     select(id) {
       if (!isNetworkScenarioId(id)) return;

@@ -160,10 +160,22 @@
   text-align: center;
 }
 
+/* A message about a value the screen cannot take: a tinted strip with a warning mark, so it stands
+   out from the small print around it. */
 .ui-error {
   margin: 0;
-  color: #ffb4a2;
-  font-weight: 600;
+  padding: 0.3rem 0.65rem;
+  border-left: 0.25rem solid #ff8a75;
+  border-radius: 0.3rem;
+  background: rgb(192 57 43 / 28%);
+  color: #ffd9cf;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ui-error::before {
+  content: '⚠ ' / '';
 }
 
 /* Hidden from sight, read by screen readers. */

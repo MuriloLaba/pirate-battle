@@ -47,6 +47,13 @@
   grid-auto-flow: column;
 }
 
+/* Under a non-default mock network scenario only. Short phone screens hide it with the other notes
+   below, since the panel has no room to spare there; Options still names the scenario. */
+.menu-panel .menu-panel__network {
+  max-width: 24rem;
+  color: #ffd27a;
+}
+
 /* The controls list (UI-05): action on the left, its keys on the right. */
 .controls-help {
   border-collapse: collapse;

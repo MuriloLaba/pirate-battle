@@ -11,6 +11,8 @@ export interface NetworkScenarios {
   readonly list: readonly NetworkScenarioInfo[];
   /** The scenario the mock API runs now. */
   readonly current: string;
+  /** The scenario a fresh visit or Reset Data starts with; any other one fails or slows on purpose. */
+  readonly defaultId: string;
   /** Switches scenario; the page reloads so every request uses it from the start. */
   select(id: string): void;
   /** Back to the seeded data, the default scenario and no pending records; reloads the page. */

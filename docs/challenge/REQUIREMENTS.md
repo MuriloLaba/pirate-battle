@@ -116,14 +116,14 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 | MS-08 | Scenario: API down at match end, record after recovery                           | E2E 11                           | P6.2       | done   |
 | MS-09 | Way to select scenarios and reset initial state                                  | E2E uses it; README documents it | P6.3       | done   |
 | MS-10 | Randomness and latency controlled in tests                                       | Seeded scenarios                 | P6.3       | done   |
-| MS-11 | Mocks work in the published build                                                | Deployed URL check               | P0.4, P8.5 | wip    |
+| MS-11 | Mocks work in the published build                                                | Deployed URL check               | P0.4, P8.5 | done   |
 | MS-12 | Confirmed records and pending sends persisted locally                            | E2E 11                           | P5.4, P6.1 | done   |
 
 ## UI: Interface, assets, accessibility (§7)
 
 | ID    | Requirement                                                                          | Acceptance check      | Backlog    | Status |
 | ----- | ------------------------------------------------------------------------------------ | --------------------- | ---------- | ------ |
-| UI-01 | Provided assets used as visual base; sources and licenses of derived assets included | `CREDITS.md`          | P0.7, P8.4 | todo   |
+| UI-01 | Provided assets used as visual base; sources and licenses of derived assets included | `CREDITS.md`          | P0.7, P8.4 | done   |
 | UI-02 | Works on desktop and mobile, usable touch controls, no clipping of arena or HUD      | E2E mobile project    | P4.8       | done   |
 | UI-03 | Supported mobile orientation defined; layout adapts to resize without changing rules | E2E 9                 | P4.8       | done   |
 | UI-04 | Visible loading progress for match assets                                            | E2E 2                 | P1.7, P4.5 | done   |
@@ -170,7 +170,7 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ---------- | ------ |
 | DL-01 | Time estimate given before starting                                                                                                                                                          | Estimate written in [ROADMAP.md](../planning/ROADMAP.md) "Estimate"; the owner sends it to Jungle Gaming before P0 starts | P0         | done   |
 | DL-02 | Repo has source, lockfile, assets, mocks, fixtures, tests                                                                                                                                    | Clean checkout check                                                                                                      | P8.5       | done   |
-| DL-03 | Public, working deploy that matches the code and runs the mocks; works on open and reload                                                                                                    | Deployed URL check                                                                                                        | P0.6, P8.5 | wip    |
+| DL-03 | Public, working deploy that matches the code and runs the mocks; works on open and reload                                                                                                    | Deployed URL check                                                                                                        | P0.6, P8.5 | done   |
 | DL-04 | README: setup, env vars, controls, gameplay config, network scenarios select and reset, commands, how to reproduce failures                                                                  | File complete                                                                                                             | P8.3       | done   |
 | DL-05 | Scripts for dev, build, preview, lint, typecheck, Playwright                                                                                                                                 | `package.json`                                                                                                            | P0.1       | done   |
 | DL-06 | ARCHITECTURE: React/Pixi integration, sim loop, collisions, resources, local persistence, ranking/history integration (contracts, cache, pending recovery), limitations, balancing decisions | File complete                                                                                                             | P8.3       | done   |
