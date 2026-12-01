@@ -2,7 +2,7 @@
 
 The working board: what the challenge asks, what exists, what is missing and in what order to build it. Read this before picking a task and update it when you start and finish one. Requirements and their IDs are in [REQUIREMENTS.md](../challenge/REQUIREMENTS.md); game design and default numbers in [GDD.md](GDD.md); how to work in [AGENTS.md](../process/AGENTS.md).
 
-Last update: 2026-11-30 (gameplay rules complete: P2.5 to P2.8 on `feat/enemies`, P2.9 and P2.10 on `feat/match-flow`, each stacked on the one before. The repository is public. Vercel: `main` deploys to https://pirate-battle-chi.vercel.app, PRs get previews.)
+Last update: 2026-12-01 (gameplay rules complete; rendering and feedback complete: P3.3 to P3.5 on `feat/feedback`, stacked on `feat/match-flow`. The repository is public. Vercel: `main` deploys to https://pirate-battle-chi.vercel.app, PRs get previews.)
 
 Legend: ✅ done · 🟡 partial · ⬜ not started · 🔒 waits on another item. Size: S (half a day or less), M (about a day), L (more than a day, needs a short spec).
 
@@ -36,6 +36,7 @@ Fill in when you start and delete the row when the item is merged. Two rows must
 | P3.1, P3.2, part of P3.3 and P3.6 | Claude | `feat/arena-view`    | PR open, base `feat/gameplay-core`. P3.3 so far: plain cannonball sprite (no pool, no trail). P3.6 so far: view sync and cleanup on exit; restart arrives with P2.9 |
 | P2.5 to P2.8                      | Claude | `feat/enemies`       | PR open, base `feat/arena-view`                                                                                                                                     |
 | P2.9, P2.10                       | Claude | `feat/match-flow`    | PR open, base `feat/enemies`. HUD, pause dialog and end panel are plain stand-ins (Known debt)                                                                      |
+| P3.3 to P3.5                      | Claude | `feat/feedback`      | PR open, base `feat/match-flow`. Sound toggle is a plain button (Known debt)                                                                                        |
 
 ## 3. Backlog
 
@@ -85,9 +86,9 @@ Fill in when you start and delete the row when the item is merged. Two rows must
 | ---- | ------------------------------------------------------------------------------ | ---- | ------------ | ----- |
 | P3.1 | Arena renderer from map data (tile sheet, decorations)                         | S    | ST-03        | ✅    |
 | P3.2 | Ship view (colour × damage stage), overhead health bars for player and enemies | S    | GP-24, GP-29 | ✅    |
-| P3.3 | Projectile views with pooling, trails                                          | S    | GP-30        | 🟡    |
-| P3.4 | Effects: muzzle flash, impact, explosion, fire on damaged ships, sinking       | M    | GP-29, GP-30 | ⬜    |
-| P3.5 | Audio: event → sound cues, ambience loops, mute, autoplay unlock               | S    | GP-30        | ⬜    |
+| P3.3 | Projectile views with pooling, trails                                          | S    | GP-30        | ✅    |
+| P3.4 | Effects: muzzle flash, impact, explosion, fire on damaged ships, sinking       | M    | GP-29, GP-30 | ✅    |
+| P3.5 | Audio: event → sound cues, ambience loops, mute, autoplay unlock               | S    | GP-30        | ✅    |
 | P3.6 | View sync and cleanup on exit and restart                                      | S    | AR-07, GP-23 | ✅    |
 
 ### P4 Screens and UI (2 days)
@@ -154,3 +155,4 @@ Temporary code must be listed here with its reason and the item that removes it 
 | `src/app/App.tsx`                                                           | Two-state shell (title ↔ match) with the default config, so the match screen is reachable before routing and Options exist | P4.2, P4.4       |
 | `src/presentation/react/screens/match/MatchHud.tsx`, `MatchPauseDialog.tsx` | Plain HTML until the atlas UI kit; no focus trap or throttled live region yet                                              | P4.1, P4.5, P4.7 |
 | `src/presentation/react/screens/match/MatchEndPanel.tsx`                    | Stands in for the result screen; the match is not recorded                                                                 | P4.6, P5.4       |
+| `src/presentation/react/components/SoundToggle.tsx`                         | Plain button until the atlas UI kit; mute is not remembered after a reload yet                                             | P4.1, P4.4       |

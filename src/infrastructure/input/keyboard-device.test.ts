@@ -81,7 +81,7 @@ describe('attachKeyboardDevice', () => {
     expect(() =>
       attachKeyboardDevice({
         target: new EventTarget(),
-        bindings: { ...keyBindings, commands: { pause: ['KeyW'] } },
+        bindings: { ...keyBindings, commands: { pause: ['KeyW'], mute: [] } },
         sink: createActionState(),
         onCommand: () => undefined,
       }),

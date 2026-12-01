@@ -5,6 +5,7 @@ import { useCallback, useRef, useState } from 'react';
 import { standardRuleset } from '../../../../application/match/match-ruleset';
 import type { MatchConfig } from '../../../../domain/config/match-config';
 import { stageConfig } from '../../../../content/stage/stage-config';
+import { SoundToggle } from '../../components/SoundToggle';
 import { MatchEndPanel } from './MatchEndPanel';
 import { MatchHud } from './MatchHud';
 import { MatchLoadingOverlay } from './MatchLoadingOverlay';
@@ -79,12 +80,15 @@ export default function MatchScreen({ config, onExit }: MatchScreenProps) {
           onLeave={onExit}
         />
       )}
-      {/* The dialogs carry their own way out; the corner button covers loading and play. */}
-      {(state === 'preparing' || state === 'running') && (
-        <button type="button" className="match-screen__exit" onClick={onExit}>
-          Leave match
-        </button>
-      )}
+      <div className="match-screen__corner">
+        <SoundToggle className="match-screen__button" />
+        {/* The dialogs carry their own way out; this button covers loading and play. */}
+        {(state === 'preparing' || state === 'running') && (
+          <button type="button" className="match-screen__button" onClick={onExit}>
+            Leave match
+          </button>
+        )}
+      </div>
     </main>
   );
 }

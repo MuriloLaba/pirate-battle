@@ -44,7 +44,7 @@
 }
 
 .match-overlay__button,
-.match-screen__exit {
+.match-screen__button {
   min-height: 2.75rem;
   padding: 0.5rem 1.25rem;
   border: 2px solid #f6e7c8;
@@ -55,10 +55,12 @@
   cursor: pointer;
 }
 
-.match-screen__exit {
+.match-screen__corner {
   position: absolute;
   top: 0.75rem;
   right: 0.75rem;
+  display: flex;
+  gap: 0.5rem;
 }
 
 .match-overlay__title {

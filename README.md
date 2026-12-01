@@ -2,7 +2,7 @@
 
 A top-down 2D naval shooter built with React, strict TypeScript and PixiJS, with ranking and match history served by REST APIs mocked with MSW. This is a solution to the [Jungle Gaming game developer challenge](docs/challenge/CHALLENGE.md).
 
-> **Status:** every gameplay rule is in: the player ship sails, collides and fires its three weapons; Chasers ram and Shooters close in and fire, spawning from the margin every 3 s; the match ends when the time runs out or the ship sinks, with the score on screen and Play again; Esc / P, window blur and a hidden tab pause it. Keyboard only for now (see Controls); touch buttons, menus, options, the styled HUD, effects, sound, ranking and history arrive with P3 to P6. Sections marked _(pending)_ are filled in as the matching roadmap item lands.
+> **Status:** every gameplay rule is in, with its feedback: the player ship sails, collides and fires its three weapons; Chasers ram and Shooters close in and fire, spawning from the margin every 3 s; shots flash and trail, hits splinter, misses splash, sunk ships explode and go under, damaged ships burn, and every event has a sound (`M` mutes); the match ends when the time runs out or the ship sinks, with the score on screen and Play again; Esc / P, window blur and a hidden tab pause it. Keyboard only for now (see Controls); touch buttons, menus, options, the styled HUD, ranking and history arrive with P4 to P6. Sections marked _(pending)_ are filled in as the matching roadmap item lands.
 
 - **Live demo:** <https://pirate-battle-chi.vercel.app> (Vercel; `pirate-battle.vercel.app` belongs to another project)
 - **Estimate:** 16 working days, see [ROADMAP.md](docs/planning/ROADMAP.md#1-estimate)
@@ -51,6 +51,7 @@ None. The app runs entirely in the browser; ranking and history are served by MS
 | Fire front                  | `Space`              | Front fire button |
 | Fire left / right broadside | `Q` / `E`            | Side fire buttons |
 | Pause / resume              | `Esc` / `P`          | Pause button      |
+| Sound on / off              | `M`                  | Sound button      |
 
 ## Gameplay configuration
 

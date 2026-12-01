@@ -13,6 +13,6 @@ export const controlActions = [
 export type ControlAction = (typeof controlActions)[number];
 
 /** Commands outside the simulation, handled by the match screen (not read by systems). */
-export const gameCommands = ['pause'] as const;
+export const gameCommands = ['pause', 'mute'] as const;
 
 export type GameCommand = (typeof gameCommands)[number];

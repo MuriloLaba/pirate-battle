@@ -2,6 +2,7 @@
 import type { Page } from '@playwright/test';
 
 import type { EntityProbe, MatchProbe } from '../../src/testing/match-probe';
+import type { SoundRecord } from '../../src/testing/recording-sound-player';
 import type { TestBridgeApi } from '../../src/testing/test-bridge';
 
 type BridgeWindow = Window & { __pirateBattle: TestBridgeApi };
@@ -63,4 +64,9 @@ export async function enemyShips(page: Page): Promise<readonly EntityProbe[]> {
   return ((await probe(page))?.entities ?? []).filter(
     (entity) => entity.kind === 'ship' && entity.faction === 'enemy',
   );
+}
+
+/** Every sound the game asked for so far ("play", "loop-start", "loop-stop"), in order. */
+export function sounds(page: Page): Promise<readonly SoundRecord[]> {
+  return page.evaluate(() => (window as unknown as BridgeWindow).__pirateBattle.sounds());
 }
