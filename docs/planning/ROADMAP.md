@@ -36,7 +36,8 @@ Fill in when you start and delete the row when the item is merged. Two rows must
 | P3.1, P3.2, part of P3.3 and P3.6 | Claude | `feat/arena-view`    | PR open, base `feat/gameplay-core`. P3.3 so far: plain cannonball sprite (no pool, no trail). P3.6 so far: view sync and cleanup on exit; restart arrives with P2.9 |
 | P2.5 to P2.8                      | Claude | `feat/enemies`       | PR open, base `feat/arena-view`                                                                                                                                     |
 | P2.9, P2.10                       | Claude | `feat/match-flow`    | PR open, base `feat/enemies`. HUD, pause dialog and end panel are plain stand-ins (Known debt)                                                                      |
-| P3.3 to P3.5                      | Claude | `feat/feedback`      | PR open, base `feat/match-flow`. Sound toggle is a plain button (Known debt)                                                                                        |
+| P3.3 to P3.5                      | Claude | `feat/feedback`      | PR open, base `feat/match-flow`                                                                                                                                     |
+| P4.2 to P4.4, part of P4.1        | Claude | `feat/menus`         | PR open, base `feat/feedback`. P4.1 so far: panel, primary, secondary and round buttons, title banner, backdrop; tabs, pagination and dialog still to come          |
 
 ## 3. Backlog
 
@@ -95,10 +96,10 @@ Fill in when you start and delete the row when the item is merged. Two rows must
 
 | Code | Item                                                                                                                    | Size | Req                 | State |
 | ---- | ----------------------------------------------------------------------------------------------------------------------- | ---- | ------------------- | ----- |
-| P4.1 | UI kit from the atlas: 9-slice panel, primary, secondary and round buttons with states, icons, tabs, pagination, dialog | M    | SC-13               | ⬜    |
-| P4.2 | Screen routing (menu, options, match, result, captain's log)                                                            | S    | SC-01               | ⬜    |
-| P4.3 | Main menu: Play, Options, controls help, Ranking and Match History entries                                              | S    | SC-01, GP-06        | ⬜    |
-| P4.4 | Options: session time and spawn interval with validation, save, persistence                                             | S    | SC-02, SC-08, SC-11 | ⬜    |
+| P4.1 | UI kit from the atlas: 9-slice panel, primary, secondary and round buttons with states, icons, tabs, pagination, dialog | M    | SC-13               | 🟡    |
+| P4.2 | Screen routing (menu, options, match, result, captain's log)                                                            | S    | SC-01               | ✅    |
+| P4.3 | Main menu: Play, Options, controls help, Ranking and Match History entries                                              | S    | SC-01, GP-06        | ✅    |
+| P4.4 | Options: session time and spawn interval with validation, save, persistence                                             | S    | SC-02, SC-08, SC-11 | ✅    |
 | P4.5 | Match screen: loading progress, asset error with retry, HUD, pause dialog, on-screen touch controls                     | M    | SC-03, GP-25, UI-04 | ⬜    |
 | P4.6 | Result screen and last-result persistence; record status                                                                | S    | SC-04, SC-11        | ⬜    |
 | P4.7 | Accessibility: keyboard nav, focus ring, focus trap, labels, contrast, throttled live region, semantic match status     | M    | UI-05, UI-06, UI-07 | ⬜    |
@@ -150,9 +151,8 @@ Fill in when you start and delete the row when the item is merged. Two rows must
 
 Temporary code must be listed here with its reason and the item that removes it (CODE_STANDARDS principle 1).
 
-| Where                                                                       | Why temporary                                                                                                              | Removed by       |
-| --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| `src/app/App.tsx`                                                           | Two-state shell (title ↔ match) with the default config, so the match screen is reachable before routing and Options exist | P4.2, P4.4       |
-| `src/presentation/react/screens/match/MatchHud.tsx`, `MatchPauseDialog.tsx` | Plain HTML until the atlas UI kit; no focus trap or throttled live region yet                                              | P4.1, P4.5, P4.7 |
-| `src/presentation/react/screens/match/MatchEndPanel.tsx`                    | Stands in for the result screen; the match is not recorded                                                                 | P4.6, P5.4       |
-| `src/presentation/react/components/SoundToggle.tsx`                         | Plain button until the atlas UI kit; mute is not remembered after a reload yet                                             | P4.1, P4.4       |
+| Where                                                                       | Why temporary                                                                 | Removed by       |
+| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ---------------- |
+| `src/presentation/react/screens/match/MatchHud.tsx`, `MatchPauseDialog.tsx` | Plain HTML until the atlas UI kit; no focus trap or throttled live region yet | P4.1, P4.5, P4.7 |
+| `src/presentation/react/screens/match/MatchEndPanel.tsx`                    | Stands in for the result screen; the match is not recorded                    | P4.6, P5.4       |
+| `src/presentation/react/screens/captains-log/CaptainsLogScreen.tsx`         | Tabs work, but each panel only says its list is not available yet             | P5.6             |

@@ -5,6 +5,7 @@ import { createContext } from 'react';
 import type { AttachKeyboard } from '../../../application/ports/keyboard-input';
 import type { MatchInstrumentation } from '../../../application/ports/match-instrumentation';
 import type { SoundSettingsStore } from '../../../application/audio/sound-settings';
+import type { OptionsStore } from '../../../application/options/options-store';
 import type { AttachPageFocus } from '../../../application/ports/page-focus';
 import type { SoundPlayer } from '../../../application/ports/sound-player';
 
@@ -21,6 +22,8 @@ export interface GameServices {
   readonly soundPlayer: SoundPlayer;
   /** Mute, shared by every screen. */
   readonly soundSettings: SoundSettingsStore;
+  /** The player's saved options; Play snapshots them into the match config (SC-09). */
+  readonly options: OptionsStore;
 }
 
 export const GameServicesContext = createContext<GameServices | undefined>(undefined);

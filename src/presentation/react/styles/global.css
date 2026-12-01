@@ -29,20 +29,3 @@ body {
   outline: 3px solid #ffd36b;
   outline-offset: 2px;
 }
-
-.app-shell {
-  display: grid;
-  height: 100%;
-  place-items: center;
-}
-
-.app-shell__play {
-  min-height: 2.75rem;
-  padding: 0.5rem 2rem;
-  border: 2px solid #f6e7c8;
-  border-radius: 0.5rem;
-  background: #7a4a24;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}

@@ -19,6 +19,8 @@ test.describe('feedback', () => {
     await expect(page.locator('main')).toHaveAttribute('data-match-state', 'running');
 
     expect(await played(page)).toEqual([
+      // The menu's Play button clicks before the match starts.
+      'play ui_click',
       'play game_start',
       'loop-start ocean_ambience_loop',
       'play cannon_fire_1',

@@ -6,6 +6,7 @@ import { standardRuleset } from '../../../../application/match/match-ruleset';
 import type { MatchConfig } from '../../../../domain/config/match-config';
 import { stageConfig } from '../../../../content/stage/stage-config';
 import { SoundToggle } from '../../components/SoundToggle';
+import { GameButton } from '../../ui-kit/GameButton';
 import { MatchEndPanel } from './MatchEndPanel';
 import { MatchHud } from './MatchHud';
 import { MatchLoadingOverlay } from './MatchLoadingOverlay';
@@ -81,12 +82,17 @@ export default function MatchScreen({ config, onExit }: MatchScreenProps) {
         />
       )}
       <div className="match-screen__corner">
-        <SoundToggle className="match-screen__button" />
+        <SoundToggle className="match-screen__corner-button" />
         {/* The dialogs carry their own way out; this button covers loading and play. */}
         {(state === 'preparing' || state === 'running') && (
-          <button type="button" className="match-screen__button" onClick={onExit}>
+          <GameButton
+            variant="secondary"
+            clickSound="back"
+            className="match-screen__corner-button"
+            onClick={onExit}
+          >
             Leave match
-          </button>
+          </GameButton>
         )}
       </div>
     </main>

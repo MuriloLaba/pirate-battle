@@ -4,7 +4,7 @@ import { useRef } from 'react';
 
 import type { PauseReason } from '../../../../application/pause/pause-reason';
 import { keyBindings } from '../../../../content/input/key-bindings';
-import { useFocusOnOpen } from './use-focus-on-open';
+import { useFocusOnOpen } from '../../hooks/use-focus-on-open';
 import { useKeyCommand } from './use-key-command';
 
 const reasonText: Readonly<Record<PauseReason, string>> = {

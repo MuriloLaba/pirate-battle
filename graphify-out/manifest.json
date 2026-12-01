@@ -18,9 +18,9 @@
     "semantic_hash": ""
   },
   "ARCHITECTURE.md": {
-    "mtime": 1796095652.6044185,
-    "seen": 1796095661.5910063,
-    "ast_hash": "be026dc8dece5a88adab6e997f2f4f48",
+    "mtime": 1796096469.9056602,
+    "seen": 1796096603.1973372,
+    "ast_hash": "ba5a28ef4d0d9f5b2c3f67330a740428",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796095652.6044185,
-    "seen": 1796095661.5910132,
-    "ast_hash": "21c655833195d0261aaea435deea3f29",
+    "mtime": 1796096482.301279,
+    "seen": 1796096603.1973429,
+    "ast_hash": "c51467ba4f5beba8d63398e73aaa051a",
     "semantic_hash": ""
   },
   "assets/tilesheet/tilesheets.txt": {
@@ -54,9 +54,9 @@
     "semantic_hash": ""
   },
   "docs/architecture/DECISIONS.md": {
-    "mtime": 1796095654.3773022,
-    "seen": 1796095661.5910192,
-    "ast_hash": "d76720dd02979d5247a8d2b9640f52dc",
+    "mtime": 1796096485.1022432,
+    "seen": 1796096603.197349,
+    "ast_hash": "5560ae896f8a9cd31bbe4d1f1841f940",
     "semantic_hash": ""
   },
   "docs/assets/ASSET_CATALOG.md": {
@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "docs/challenge/REQUIREMENTS.md": {
-    "mtime": 1796095654.4588692,
-    "seen": 1796095661.5910249,
-    "ast_hash": "7b74f17c8faa1134fdc8fef56a094325",
+    "mtime": 1796096469.9026582,
+    "seen": 1796096603.197355,
+    "ast_hash": "f60e304cd5a869f1efb0cd7c9b615685",
     "semantic_hash": ""
   },
   "docs/challenge/SOURCE.md": {
@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "docs/planning/ROADMAP.md": {
-    "mtime": 1796095654.5190256,
-    "seen": 1796095661.5910308,
-    "ast_hash": "ee8cc113eea1c85d6c9daf339751c1f2",
+    "mtime": 1796096485.269066,
+    "seen": 1796096603.1973612,
+    "ast_hash": "f6bc73f90127819286365a134ef16dc4",
     "semantic_hash": ""
   },
   "docs/process/AGENTS.md": {
@@ -3234,9 +3234,9 @@
     "semantic_hash": ""
   },
   "src/app/App.tsx": {
-    "mtime": 1796064217.952777,
-    "seen": 1796065213.941612,
-    "ast_hash": "271a96a39ac7e716172607509643a2a7",
+    "mtime": 1796096191.9027412,
+    "seen": 1796096603.1968043,
+    "ast_hash": "7853b385f4ae2e39b9c72df1860fb730",
     "semantic_hash": ""
   },
   "src/app/AppProviders.tsx": {
@@ -3378,9 +3378,9 @@
     "semantic_hash": ""
   },
   "e2e/specs/match-stage.spec.ts": {
-    "mtime": 1796065500.8333864,
-    "seen": 1796065640.055179,
-    "ast_hash": "827cd4ab9efce45df45d43b923c0051c",
+    "mtime": 1796096525.2508714,
+    "seen": 1796096603.1967723,
+    "ast_hash": "641758f2ff3acff6c8d7b578dc7811e1",
     "semantic_hash": ""
   },
   "e2e/support/test-bridge.ts": {
@@ -3390,9 +3390,9 @@
     "semantic_hash": ""
   },
   "src/app/create-game-services.ts": {
-    "mtime": 1796095329.2074459,
-    "seen": 1796095661.5904145,
-    "ast_hash": "dbb4293d306bbe8776f67b2f184e4ccb",
+    "mtime": 1796095838.0986016,
+    "seen": 1796096603.1968088,
+    "ast_hash": "6657669f9fcea5ddac6863e2661aa4b3",
     "semantic_hash": ""
   },
   "src/application/input/action-state.test.ts": {
@@ -3690,9 +3690,9 @@
     "semantic_hash": ""
   },
   "src/presentation/react/screens/match/MatchScreen.tsx": {
-    "mtime": 1796095400.2148755,
-    "seen": 1796095661.5908313,
-    "ast_hash": "f431cb8bacd5c271374ff826a92927ed",
+    "mtime": 1796096190.7501335,
+    "seen": 1796096603.197219,
+    "ast_hash": "10e7c5a1e7a8714bfaebca3350f0d8b7",
     "semantic_hash": ""
   },
   "src/presentation/react/screens/match/use-game-host.ts": {
@@ -3720,9 +3720,9 @@
     "semantic_hash": ""
   },
   "src/presentation/react/services/game-services.ts": {
-    "mtime": 1796095320.0855129,
-    "seen": 1796095661.5909367,
-    "ast_hash": "43ab62f5b294de98378f3c1ea5572005",
+    "mtime": 1796095838.0986016,
+    "seen": 1796096603.1972551,
+    "ast_hash": "d1ccfc0556fa596a11d6be120a568ddc",
     "semantic_hash": ""
   },
   "src/presentation/react/services/use-game-services.ts": {
@@ -4416,9 +4416,9 @@
     "semantic_hash": ""
   },
   "src/presentation/react/screens/match/MatchEndPanel.tsx": {
-    "mtime": 1796084479.7998745,
-    "seen": 1796084723.0048127,
-    "ast_hash": "619519e206e277db93fc1dd4709b75ea",
+    "mtime": 1796095976.369089,
+    "seen": 1796096603.1972106,
+    "ast_hash": "ca3baf2d34f6f81b6546f85abc498279",
     "semantic_hash": ""
   },
   "src/presentation/react/screens/match/MatchHud.tsx": {
@@ -4428,9 +4428,9 @@
     "semantic_hash": ""
   },
   "src/presentation/react/screens/match/MatchPauseDialog.tsx": {
-    "mtime": 1796084476.1855135,
-    "seen": 1796084723.0048172,
-    "ast_hash": "15423a271d384134fbf57ed7a5bc0ca0",
+    "mtime": 1796095976.3806422,
+    "seen": 1796096603.1972167,
+    "ast_hash": "26c25ed9e7e193a4799562ed63b2ab28",
     "semantic_hash": ""
   },
   "src/presentation/react/screens/match/format-clock.test.ts": {
@@ -4463,12 +4463,6 @@
     "ast_hash": "5beb75c5747021fff658cf8739f173c6",
     "semantic_hash": ""
   },
-  "src/presentation/react/screens/match/use-focus-on-open.ts": {
-    "mtime": 1796084475.8822584,
-    "seen": 1796084723.0048232,
-    "ast_hash": "0bbffaef4f983642e23a52719be99971",
-    "semantic_hash": ""
-  },
   "src/presentation/pixi/stage/draw-on-demand-clock.test.ts": {
     "mtime": 1796094478.8106513,
     "seen": 1796094641.6852992,
@@ -4482,9 +4476,9 @@
     "semantic_hash": ""
   },
   "e2e/specs/feedback.spec.ts": {
-    "mtime": 1796095458.720027,
-    "seen": 1796095661.590368,
-    "ast_hash": "a8d3012b9328a6ff8774d1fd457f43f6",
+    "mtime": 1796096524.8710084,
+    "seen": 1796096603.1967664,
+    "ast_hash": "605ba162e83bfdf613fe98413555d07a",
     "semantic_hash": ""
   },
   "src/application/audio/audio.test.ts": {
@@ -4644,9 +4638,9 @@
     "semantic_hash": ""
   },
   "src/presentation/react/components/SoundToggle.tsx": {
-    "mtime": 1796095400.1542344,
-    "seen": 1796095661.5908175,
-    "ast_hash": "a1360c73e844a7fc7968527790ac61f4",
+    "mtime": 1796096008.9673855,
+    "seen": 1796096603.1971962,
+    "ast_hash": "d3056bbe4453ea58198e371f23fa072a",
     "semantic_hash": ""
   },
   "src/presentation/react/hooks/use-sound-settings.ts": {
@@ -4659,6 +4653,204 @@
     "mtime": 1796095281.397874,
     "seen": 1796095661.59098,
     "ast_hash": "c257d44ca0ddae8db1d5d343ef7356ad",
+    "semantic_hash": ""
+  },
+  "e2e/specs/menus.spec.ts": {
+    "mtime": 1796096362.0410225,
+    "seen": 1796096603.196776,
+    "ast_hash": "a1950ab53e94c58e410debca64477d5b",
+    "semantic_hash": ""
+  },
+  "src/application/audio/stored-sound-settings.ts": {
+    "mtime": 1796095804.5663962,
+    "seen": 1796096603.1968274,
+    "ast_hash": "db80e219c528795974e778382fa1f984",
+    "semantic_hash": ""
+  },
+  "src/application/options/options-store.ts": {
+    "mtime": 1796095806.3101425,
+    "seen": 1796096603.196851,
+    "ast_hash": "38fb408b8f6ad6e9479ab013d06f39bc",
+    "semantic_hash": ""
+  },
+  "src/application/ports/key-value-storage.ts": {
+    "mtime": 1796095775.168193,
+    "seen": 1796096603.1968634,
+    "ast_hash": "5020f0b5ecfb1f332f8f88777a8ac439",
+    "semantic_hash": ""
+  },
+  "src/application/storage/memory-key-value-storage.ts": {
+    "mtime": 1796095775.2518072,
+    "seen": 1796096603.1968734,
+    "ast_hash": "7b8924a5ad4aef81afe61e52d74b7c82",
+    "semantic_hash": ""
+  },
+  "src/application/storage/storage-keys.ts": {
+    "mtime": 1796095775.205878,
+    "seen": 1796096603.1968756,
+    "ast_hash": "2d4af6b4df7e71e03031d7697e99c7fa",
+    "semantic_hash": ""
+  },
+  "src/application/storage/storage.test.ts": {
+    "mtime": 1796095804.594397,
+    "seen": 1796096603.1968772,
+    "ast_hash": "6ec8ab4a3924cdb3a7469583c50588cb",
+    "semantic_hash": ""
+  },
+  "src/application/storage/stored-record.ts": {
+    "mtime": 1796095775.2324739,
+    "seen": 1796096603.196879,
+    "ast_hash": "668c90388eea2e633ebd9ff577375470",
+    "semantic_hash": ""
+  },
+  "src/content/input/control-labels.test.ts": {
+    "mtime": 1796095986.7316918,
+    "seen": 1796096603.1969132,
+    "ast_hash": "3064d2b81175978ca9acb47bf8b1a398",
+    "semantic_hash": ""
+  },
+  "src/content/input/control-labels.ts": {
+    "mtime": 1796095986.4859288,
+    "seen": 1796096603.1969147,
+    "ast_hash": "1d6ff39692235fad47781803b7220ed9",
+    "semantic_hash": ""
+  },
+  "src/content/ui/ui-art.test.ts": {
+    "mtime": 1796095858.5924933,
+    "seen": 1796096603.1969295,
+    "ast_hash": "14d85e3597b5e3e59d35b424fa46a36e",
+    "semantic_hash": ""
+  },
+  "src/content/ui/ui-art.ts": {
+    "mtime": 1796096226.3294935,
+    "seen": 1796096603.1969316,
+    "ast_hash": "ec21ae0782e2c00135bc706561358fed",
+    "semantic_hash": ""
+  },
+  "src/infrastructure/storage/browser-key-value-storage.ts": {
+    "mtime": 1796095775.2791924,
+    "seen": 1796096603.1971095,
+    "ast_hash": "4bfa7ce005f6b1c65f3e956f0b7e6f1b",
+    "semantic_hash": ""
+  },
+  "src/presentation/react/hooks/use-focus-on-open.ts": {
+    "mtime": 1796084475.8822584,
+    "seen": 1796096603.1971986,
+    "ast_hash": "0bbffaef4f983642e23a52719be99971",
+    "semantic_hash": ""
+  },
+  "src/presentation/react/routing/ScreenRouter.tsx": {
+    "mtime": 1796096235.9043355,
+    "seen": 1796096603.1972048,
+    "ast_hash": "ecdb3651796f96c5662b94b2035b31e5",
+    "semantic_hash": ""
+  },
+  "src/presentation/react/routing/screen-route.ts": {
+    "mtime": 1796095986.9047196,
+    "seen": 1796096603.1972065,
+    "ast_hash": "75f0a417f2b811e100c4e4f52a3350cd",
+    "semantic_hash": ""
+  },
+  "src/presentation/react/screens/captains-log/CaptainsLogScreen.tsx": {
+    "mtime": 1796096226.9663913,
+    "seen": 1796096603.1972084,
+    "ast_hash": "cebcecf35bc736f51d2a4d8f220ed125",
+    "semantic_hash": ""
+  },
+  "src/presentation/react/screens/menu/ControlsHelp.tsx": {
+    "mtime": 1796096227.029635,
+    "seen": 1796096603.1972375,
+    "ast_hash": "b6a68d705df8b3ffc61e9593b47dba34",
+    "semantic_hash": ""
+  },
+  "src/presentation/react/screens/menu/MainMenuScreen.tsx": {
+    "mtime": 1796096008.6528378,
+    "seen": 1796096603.1972394,
+    "ast_hash": "0adbb078e162e2ad424ac00e68af5b95",
+    "semantic_hash": ""
+  },
+  "src/presentation/react/screens/options/OptionField.tsx": {
+    "mtime": 1796096069.0159793,
+    "seen": 1796096603.197241,
+    "ast_hash": "5e90fe107e909982fe8b1c20815a6db3",
+    "semantic_hash": ""
+  },
+  "src/presentation/react/screens/options/OptionsScreen.tsx": {
+    "mtime": 1796096069.2597413,
+    "seen": 1796096603.1972432,
+    "ast_hash": "db837ed90a83872d47fbcd534f44b75d",
+    "semantic_hash": ""
+  },
+  "src/presentation/react/screens/options/option-error-text.ts": {
+    "mtime": 1796096024.712451,
+    "seen": 1796096603.197245,
+    "ast_hash": "0c2cbb475a68e50f0f9fcb90a05234d2",
+    "semantic_hash": ""
+  },
+  "src/presentation/react/screens/options/option-step.ts": {
+    "mtime": 1796096041.9318147,
+    "seen": 1796096603.197247,
+    "ast_hash": "44083911195cc3fcad6a1dd0ccfd5e4e",
+    "semantic_hash": ""
+  },
+  "src/presentation/react/screens/options/options-form.test.ts": {
+    "mtime": 1796096040.2601025,
+    "seen": 1796096603.1972487,
+    "ast_hash": "558008b95108bac982a0bc8459cd9b57",
+    "semantic_hash": ""
+  },
+  "src/presentation/react/screens/options/use-options-form.ts": {
+    "mtime": 1796096040.3112607,
+    "seen": 1796096603.1972506,
+    "ast_hash": "3fbc5028696a17953daf7aaa14c9a91a",
+    "semantic_hash": ""
+  },
+  "src/presentation/react/ui-kit/GameButton.tsx": {
+    "mtime": 1796095925.0401957,
+    "seen": 1796096603.197259,
+    "ast_hash": "b2403c90b5ea8c8f228ab6ce993fe2f6",
+    "semantic_hash": ""
+  },
+  "src/presentation/react/ui-kit/Panel.tsx": {
+    "mtime": 1796095925.4451911,
+    "seen": 1796096603.1972609,
+    "ast_hash": "41a237fe49311100d9c70a44eed8beef",
+    "semantic_hash": ""
+  },
+  "src/presentation/react/ui-kit/RoundButton.tsx": {
+    "mtime": 1796096227.0933018,
+    "seen": 1796096603.1972623,
+    "ast_hash": "82cc223ab390591a421e1c61131d7e3d",
+    "semantic_hash": ""
+  },
+  "src/presentation/react/ui-kit/SceneBackdrop.tsx": {
+    "mtime": 1796095945.9788482,
+    "seen": 1796096603.1972644,
+    "ast_hash": "a27a4c789230f5e427a5e64ee436011c",
+    "semantic_hash": ""
+  },
+  "src/presentation/react/ui-kit/TitleBanner.tsx": {
+    "mtime": 1796095925.7170553,
+    "seen": 1796096603.197266,
+    "ast_hash": "04a4dba42f53f6b4386c634108ea709c",
+    "semantic_hash": ""
+  },
+  "src/presentation/react/ui-kit/UiTheme.tsx": {
+    "mtime": 1796095924.8631923,
+    "seen": 1796096603.1972682,
+    "ast_hash": "83445eea029631d54ff14f50d00489f2",
+    "semantic_hash": ""
+  },
+  "src/presentation/react/ui-kit/ui-asset-url.ts": {
+    "mtime": 1796095924.655954,
+    "seen": 1796096603.19727,
+    "ast_hash": "54036e11dfa43a58c6cf74f548465410",
+    "semantic_hash": ""
+  },
+  "src/presentation/react/ui-kit/use-ui-sound.ts": {
+    "mtime": 1796095926.2744539,
+    "seen": 1796096603.1972716,
+    "ast_hash": "242cbc8f8251aac7dc0ac8c970eadc6d",
     "semantic_hash": ""
   },
   "package-lock.json": {
