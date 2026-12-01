@@ -2,7 +2,14 @@
 // the end of the step so no system sees an entity vanish halfway through.
 import type { MatchPhase } from '../match/match-phase';
 import type { DomainEvent } from './domain-event';
-import type { ComponentKey, Entity, EntityComponents, EntityId, EntityWith } from './entity';
+import {
+  hasComponents,
+  type ComponentKey,
+  type Entity,
+  type EntityComponents,
+  type EntityId,
+  type EntityWith,
+} from './entity';
 
 export interface World {
   readonly entities: Map<EntityId, Entity>;
@@ -65,7 +72,7 @@ export function* queryEntities<Key extends ComponentKey>(
 ): Generator<EntityWith<Key>> {
   for (const entity of world.entities.values()) {
     if (world.pendingRemovals.has(entity.id)) continue;
-    if (keys.every((key) => entity[key] !== undefined)) yield entity as EntityWith<Key>;
+    if (hasComponents(entity, ...keys)) yield entity;
   }
 }
 

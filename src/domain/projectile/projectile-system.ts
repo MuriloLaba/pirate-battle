@@ -6,6 +6,7 @@ import { isInsideArena } from '../arena/arena-geometry';
 import { getIslandGrid } from '../arena/island-grid';
 import { createSpatialHash } from '../collision/spatial-hash';
 import { sweepCircleAgainstIslands } from '../collision/sweep-islands';
+import { isAlive } from '../health/alive';
 import type { EntityId } from '../world/entity';
 import type { System } from '../world/system';
 import { emitEvent, markForRemoval, queryEntities, type World } from '../world/world';
@@ -41,6 +42,8 @@ export function createProjectileSystem(): System {
       const { tileSize } = config.arena;
       ships.clear();
       for (const ship of queryEntities(world, 'transform', 'collider', 'faction', 'ship')) {
+        // Wrecks no longer stop shots (GP-18).
+        if (!isAlive(ship)) continue;
         ships.insert(ship.id, ship.transform.position, ship.collider.radius);
       }
 

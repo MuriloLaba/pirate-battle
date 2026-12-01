@@ -13,6 +13,8 @@ export interface EntityProbe {
   readonly id: number;
   readonly kind: EntityKind;
   readonly faction: Faction | null;
+  /** `player` or the enemy type id, ships only. */
+  readonly shipType: string | null;
   readonly x: number | null;
   readonly y: number | null;
   readonly heading: number | null;
@@ -20,6 +22,8 @@ export interface EntityProbe {
   readonly speed: number | null;
   readonly health: number | null;
   readonly maxHealth: number | null;
+  /** True once the ship has been destroyed (the player's wreck stays in the world). */
+  readonly wrecked: boolean;
 }
 
 export interface MatchProbe {
@@ -37,6 +41,12 @@ function kindOf(entity: Entity): EntityKind {
   return 'other';
 }
 
+function shipTypeOf(entity: Entity): string | null {
+  const role = entity.ship?.role;
+  if (!role) return null;
+  return role.kind === 'player' ? 'player' : role.enemyType;
+}
+
 export function probeMatch(session: MatchSession): MatchProbe {
   const { world } = session;
   return deepFreeze({
@@ -49,12 +59,14 @@ export function probeMatch(session: MatchSession): MatchProbe {
       id: entity.id,
       kind: kindOf(entity),
       faction: entity.faction ?? null,
+      shipType: shipTypeOf(entity),
       x: entity.transform?.position.x ?? null,
       y: entity.transform?.position.y ?? null,
       heading: entity.transform?.heading ?? null,
       speed: entity.motion?.speed ?? null,
       health: entity.health?.current ?? null,
       maxHealth: entity.health?.max ?? null,
+      wrecked: entity.wreck !== undefined,
     })),
   });
 }

@@ -59,7 +59,7 @@ Broadsides each have their own cooldown, so left and right can alternate. Projec
 | **Chaser**  | 30     | 125 px/s | 140°/s | Steers toward the player; on contact explodes and is removed                                                                | 25 on contact; **no score** for the self-destruct (GP-20) |
 | **Shooter** | 50     | 90 px/s  | 100°/s | Approaches until 300 px, keeps that distance, turns to aim, fires when the player is within 360 px and roughly ahead (±10°) | Shooter cannon                                            |
 
-Both avoid islands with simple steering (look-ahead probe and turn away) and respect island collision (GP-09). Health is shown above every ship (GP-24).
+Both find their way around islands: with a clear line they head straight for the player, otherwise they follow a flow field over the water cells toward the player's cell (D39), and island collision still applies (GP-09). Enemy ships do not collide with each other, so a pack can overlap. Health is shown above every ship (GP-24). A destroyed enemy is removed at once; the player's ship stays as a wreck (D41).
 
 ## 8. Spawning
 
