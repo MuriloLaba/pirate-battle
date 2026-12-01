@@ -52,13 +52,16 @@ export function createPipeline(
 
 /**
  * Runs one fixed step. The phase is checked before each system, so a system that ends the match
- * stops every later one in the same step.
+ * stops every later one in the same step. Match time only advances in steps that began running,
+ * so the clock stops with the match (GP-22).
  */
 export function stepWorld(pipeline: Pipeline, world: World, context: StepContext): void {
+  const wasRunning = world.phase === 'running';
   for (const system of pipeline.systems) {
     if (system.phases.includes(world.phase)) system.step(world, context);
   }
   flushRemovals(world);
+  if (!wasRunning) return;
   world.elapsedSeconds += context.dt;
   world.stepCount += 1;
 }

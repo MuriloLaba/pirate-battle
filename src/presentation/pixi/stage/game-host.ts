@@ -38,11 +38,17 @@ export interface GameHost {
   /**
    * Registers a cleanup that runs before the Pixi Application is destroyed, newest first. Anything
    * attached to the ticker or the stage registers here, so it detaches while they still exist
-   * (Pixi's ticker throws on `remove` after `destroy`).
+   * (Pixi's ticker throws on `remove` after `destroy`). Returns the function that unregisters it,
+   * for an owner that cleans up earlier (a match that ends before the stage does).
    */
-  onDestroy(cleanup: Cleanup): void;
+  onDestroy(cleanup: Cleanup): () => void;
   /** Starts the ticker, which renders every display frame from now on. Idempotent. */
   startRendering(): void;
+  /**
+   * Draws one frame at the next display frame without starting the ticker; calls before it are
+   * merged. For a clock that is not the display's (tests), where nothing changes between steps.
+   */
+  requestFrame(): void;
   /** Runs the registered cleanups, then destroys the Application. Safe to call more than once. */
   destroy(): void;
 }
@@ -65,7 +71,8 @@ export async function createGameHost(
     // Nothing to draw until the match starts; an idle main thread loads the sprites faster.
     autoStart: false,
     background: options.backgroundColor,
-    antialias: true,
+    // Off: sprites gain nothing from multisampling, and it is costly on software renderers (D45).
+    antialias: false,
     autoDensity: true,
     resolution: renderResolution(window.devicePixelRatio, options.maxResolution),
     width: Math.max(1, container.clientWidth),
@@ -93,6 +100,10 @@ export async function createGameHost(
   applyFit();
 
   const disposer = createDisposer();
+  let pendingFrame: number | undefined;
+  disposer.add(() => {
+    if (pendingFrame !== undefined) cancelAnimationFrame(pendingFrame);
+  });
   return {
     app,
     world,
@@ -102,10 +113,17 @@ export async function createGameHost(
       return viewportToWorld({ x: clientX - rect.left, y: clientY - rect.top }, fit);
     },
     onDestroy(cleanup) {
-      disposer.add(cleanup);
+      return disposer.add(cleanup);
     },
     startRendering() {
       if (!disposer.disposed) app.start();
+    },
+    requestFrame() {
+      if (pendingFrame !== undefined || disposer.disposed) return;
+      pendingFrame = requestAnimationFrame((now) => {
+        pendingFrame = undefined;
+        if (!disposer.disposed) app.ticker.update(now);
+      });
     },
     destroy() {
       if (disposer.disposed) return;

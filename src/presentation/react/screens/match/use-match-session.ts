@@ -1,14 +1,21 @@
-// Creates and runs the match session once the stage and its textures are ready, draws it on the
-// stage, and attaches the keyboard only while it runs (UI-08). The session's teardown is registered with the host, so it
-// detaches from the ticker before Pixi destroys it, whichever React cleanup runs first.
+// Creates and runs one match once the stage and its textures are ready, draws it on the stage and
+// pauses it when the page loses focus (GP-26). A new `attempt` number creates a fresh match (GP-23).
+// The match's teardown is registered with the host, so it detaches from the ticker before Pixi
+// destroys it, whichever React cleanup runs first; a match that ends earlier unregisters it, so
+// restarts never pile up old worlds in the host.
 import { useEffect, useState } from 'react';
 
-import { createActionState } from '../../../../application/input/action-state';
+import { createActionState, type ActionState } from '../../../../application/input/action-state';
 import { createMatchSession, type MatchSession } from '../../../../application/match/match-session';
 import type { MatchRuleset } from '../../../../application/match/match-ruleset';
+import {
+  createPauseController,
+  type PauseController,
+} from '../../../../application/pause/pause-controller';
 import type { MatchConfig } from '../../../../domain/config/match-config';
 import { createDisposer } from '../../../../shared/lifecycle/disposer';
 import type { GameHost } from '../../../pixi/stage/game-host';
+import { drawOnDemand } from '../../../pixi/stage/draw-on-demand-clock';
 import { attachMatchView } from '../../../pixi/sync/attach-match-view';
 import { createTickerFrameClock } from '../../../pixi/stage/ticker-frame-clock';
 import { useGameServices } from '../../services/use-game-services';
@@ -20,6 +27,16 @@ export interface UseMatchSessionOptions {
   readonly assetsReady: boolean;
   readonly config: MatchConfig;
   readonly ruleset: MatchRuleset;
+  /** Changing it ends the current match and starts a fresh one. */
+  readonly attempt: number;
+}
+
+/** A running match and what the screen drives it with. */
+export interface MatchRun {
+  readonly session: MatchSession;
+  readonly pause: PauseController;
+  /** Where input devices send the player's actions. */
+  readonly actions: ActionState;
 }
 
 export function useMatchSession({
@@ -27,47 +44,70 @@ export function useMatchSession({
   assetsReady,
   config,
   ruleset,
-}: UseMatchSessionOptions): MatchSession | undefined {
-  const { matchInstrumentation, createSeed, attachKeyboard } = useGameServices();
-  const [session, setSession] = useState<MatchSession>();
+  attempt,
+}: UseMatchSessionOptions): MatchRun | undefined {
+  const { matchInstrumentation, createSeed, attachPageFocus } = useGameServices();
+  const [run, setRun] = useState<MatchRun>();
 
   useEffect(() => {
     if (!host || !assetsReady) return;
     const actions = createActionState();
-    const created = createMatchSession({
+    // A test clock steps the match; the stage then draws only when it moves (D45).
+    const testClock = matchInstrumentation.createClock(config.simulation.stepSeconds);
+    const session = createMatchSession({
       config,
       seed: matchInstrumentation.nextSeed() ?? createSeed(),
-      clock:
-        matchInstrumentation.createClock(config.simulation.stepSeconds) ??
-        createTickerFrameClock(host.app.ticker),
+      clock: testClock
+        ? drawOnDemand(testClock, () => {
+            host.requestFrame();
+          })
+        : createTickerFrameClock(host.app.ticker),
       ruleset,
       readIntents: () => actions.readIntents(),
     });
-    // Released newest first: input stops before the session does.
+    const pause = createPauseController({
+      session,
+      clearInput: () => {
+        actions.releaseAll();
+      },
+    });
+    // Released newest first: focus watching stops before the session does.
     const disposer = createDisposer();
     disposer.add(() => {
-      created.dispose();
+      session.dispose();
     });
-    disposer.add(matchInstrumentation.observe(created));
-    disposer.add(attachMatchView(host, created));
+    disposer.add(matchInstrumentation.observe(session));
+    disposer.add(attachMatchView(host, session));
     disposer.add(
-      // The pause command joins with the pause controller (P2.10).
-      attachKeyboard({ sink: actions, onCommand: () => undefined }),
+      attachPageFocus((loss) => {
+        pause.pause(loss);
+      }),
     );
     const teardown = () => {
       disposer.dispose();
     };
-    host.onDestroy(teardown);
-    host.startRendering();
-    created.start();
-    // Publishing the running session is the effect's output, not a render-driven update.
+    const unregister = host.onDestroy(teardown);
+    if (testClock) host.requestFrame();
+    else host.startRendering();
+    session.start();
+    // Publishing the running match is the effect's output, not a render-driven update.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setSession(created);
+    setRun({ session, pause, actions });
     return () => {
+      unregister();
       teardown();
-      setSession(undefined);
+      setRun(undefined);
     };
-  }, [host, assetsReady, config, ruleset, matchInstrumentation, createSeed, attachKeyboard]);
+  }, [
+    host,
+    assetsReady,
+    config,
+    ruleset,
+    attempt,
+    matchInstrumentation,
+    createSeed,
+    attachPageFocus,
+  ]);
 
-  return session;
+  return run;
 }

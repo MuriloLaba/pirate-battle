@@ -1,13 +1,18 @@
-// The match screen: the Pixi stage plus the React layers over it. Loaded lazily, so Pixi is not in
-// the menu's bundle and is only mounted here (ARCHITECTURE §3).
-import { useRef } from 'react';
+// The match screen: the Pixi stage plus the React layers over it (HUD, pause dialog, end panel).
+// Loaded lazily, so Pixi is not in the menu's bundle and is only mounted here (ARCHITECTURE §3).
+import { useCallback, useRef, useState } from 'react';
 
 import { standardRuleset } from '../../../../application/match/match-ruleset';
 import type { MatchConfig } from '../../../../domain/config/match-config';
 import { stageConfig } from '../../../../content/stage/stage-config';
+import { MatchEndPanel } from './MatchEndPanel';
+import { MatchHud } from './MatchHud';
 import { MatchLoadingOverlay } from './MatchLoadingOverlay';
+import { MatchPauseDialog } from './MatchPauseDialog';
 import { useGameHost } from './use-game-host';
+import { useMatchKeyboard } from './use-match-keyboard';
 import { useMatchSession } from './use-match-session';
+import { useMatchStatus } from './use-match-status';
 import { useSpriteLoading } from './use-sprite-loading';
 import './match-screen.css';
 
@@ -18,6 +23,7 @@ export interface MatchScreenProps {
 
 export default function MatchScreen({ config, onExit }: MatchScreenProps) {
   const stageRef = useRef<HTMLDivElement>(null);
+  const [attempt, setAttempt] = useState(0);
   const { arena, simulation } = config;
   const hostState = useGameHost(stageRef, {
     world: { width: arena.widthTiles * arena.tileSize, height: arena.heightTiles * arena.tileSize },
@@ -26,25 +32,59 @@ export default function MatchScreen({ config, onExit }: MatchScreenProps) {
     maxFrameSeconds: simulation.maxFrameSeconds,
   });
   const loading = useSpriteLoading();
-  const session = useMatchSession({
+  const run = useMatchSession({
     host: hostState.status === 'ready' ? hostState.host : undefined,
     assetsReady: loading.state.status === 'ready',
     config,
     ruleset: standardRuleset,
+    attempt,
   });
+  const status = useMatchStatus(run?.session);
+  const playing = status?.phase === 'running' && status.pauseReason === null;
+  useMatchKeyboard(run, playing);
+
+  const resume = useCallback(() => {
+    run?.pause.resume();
+  }, [run]);
+  const playAgain = useCallback(() => {
+    setAttempt((current) => current + 1);
+  }, []);
+
+  const state = !status
+    ? 'preparing'
+    : status.phase === 'ended'
+      ? 'ended'
+      : status.pauseReason !== null
+        ? 'paused'
+        : 'running';
 
   return (
-    <main className="match-screen" data-match-state={session ? 'running' : 'preparing'}>
+    <main className="match-screen" data-match-state={state}>
       <div ref={stageRef} className="match-screen__stage" />
+      {status && <MatchHud status={status} />}
       <MatchLoadingOverlay
         loading={loading.state}
         hostFailed={hostState.status === 'failed'}
-        preparing={!session}
+        preparing={!status}
         onRetry={loading.retry}
       />
-      <button type="button" className="match-screen__exit" onClick={onExit}>
-        Leave match
-      </button>
+      {status?.phase === 'running' && status.pauseReason !== null && (
+        <MatchPauseDialog reason={status.pauseReason} onResume={resume} onLeave={onExit} />
+      )}
+      {status?.phase === 'ended' && status.endReason !== null && (
+        <MatchEndPanel
+          reason={status.endReason}
+          score={status.score}
+          onPlayAgain={playAgain}
+          onLeave={onExit}
+        />
+      )}
+      {/* The dialogs carry their own way out; the corner button covers loading and play. */}
+      {(state === 'preparing' || state === 'running') && (
+        <button type="button" className="match-screen__exit" onClick={onExit}>
+          Leave match
+        </button>
+      )}
     </main>
   );
 }

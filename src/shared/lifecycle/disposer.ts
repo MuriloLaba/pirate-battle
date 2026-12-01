@@ -3,8 +3,11 @@
 export type Cleanup = () => void;
 
 export interface Disposer {
-  /** Registers a cleanup; it runs on `dispose()`, in reverse order of registration. */
-  add(cleanup: Cleanup): void;
+  /**
+   * Registers a cleanup; it runs on `dispose()`, in reverse order of registration. Returns the
+   * function that drops it unrun, for an owner that cleans up earlier on its own.
+   */
+  add(cleanup: Cleanup): () => void;
   /** Runs every cleanup once. Later calls do nothing; cleanups added afterwards run immediately. */
   dispose(): void;
   readonly disposed: boolean;
@@ -18,9 +21,13 @@ export function createDisposer(): Disposer {
     add(cleanup) {
       if (disposed) {
         cleanup();
-        return;
+        return () => undefined;
       }
       cleanups.push(cleanup);
+      return () => {
+        const index = cleanups.indexOf(cleanup);
+        if (index !== -1) cleanups.splice(index, 1);
+      };
     },
     dispose() {
       if (disposed) return;

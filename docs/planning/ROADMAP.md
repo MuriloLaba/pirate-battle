@@ -2,7 +2,7 @@
 
 The working board: what the challenge asks, what exists, what is missing and in what order to build it. Read this before picking a task and update it when you start and finish one. Requirements and their IDs are in [REQUIREMENTS.md](../challenge/REQUIREMENTS.md); game design and default numbers in [GDD.md](GDD.md); how to work in [AGENTS.md](../process/AGENTS.md).
 
-Last update: 2026-11-30 (enemies: P2.5 to P2.8 on `feat/enemies`, stacked on `feat/arena-view`. The repository is public. Vercel: `main` deploys to https://pirate-battle-chi.vercel.app, PRs get previews.)
+Last update: 2026-11-30 (gameplay rules complete: P2.5 to P2.8 on `feat/enemies`, P2.9 and P2.10 on `feat/match-flow`, each stacked on the one before. The repository is public. Vercel: `main` deploys to https://pirate-battle-chi.vercel.app, PRs get previews.)
 
 Legend: ✅ done · 🟡 partial · ⬜ not started · 🔒 waits on another item. Size: S (half a day or less), M (about a day), L (more than a day, needs a short spec).
 
@@ -35,6 +35,7 @@ Fill in when you start and delete the row when the item is merged. Two rows must
 | P2.1 to P2.4, part of P2.5        | Claude | `feat/gameplay-core` | PR open, base `feat/engine-core`. P2.5 so far: flight, range, faction filter, removal on island, edge, range and hit; damage applies with P2.6                      |
 | P3.1, P3.2, part of P3.3 and P3.6 | Claude | `feat/arena-view`    | PR open, base `feat/gameplay-core`. P3.3 so far: plain cannonball sprite (no pool, no trail). P3.6 so far: view sync and cleanup on exit; restart arrives with P2.9 |
 | P2.5 to P2.8                      | Claude | `feat/enemies`       | PR open, base `feat/arena-view`                                                                                                                                     |
+| P2.9, P2.10                       | Claude | `feat/match-flow`    | PR open, base `feat/enemies`. HUD, pause dialog and end panel are plain stand-ins (Known debt)                                                                      |
 
 ## 3. Backlog
 
@@ -75,8 +76,8 @@ Fill in when you start and delete the row when the item is merged. Two rows must
 | P2.6  | Health, damage, destruction, damage stage                                                            | S    | GP-04, GP-18          | ✅    |
 | P2.7  | Behaviour registry; Chaser (pursue, ram, explode) and Shooter (approach, hold range, fire)           | M    | GP-07, GP-08, GP-09   | ✅    |
 | P2.8  | Spawner: interval, weighted table guaranteeing both types, safe spawn picker                         | S    | GP-10, GP-11, GP-12   | ✅    |
-| P2.9  | Match rules: timer, score only from player kills, end reasons, freeze on end, clean restart, abandon | M    | GP-19 to GP-23, SC-10 | ⬜    |
-| P2.10 | Pause controller: manual, blur, hidden tab; resume needs action; no accumulation                     | S    | GP-26, GP-27, GP-28   | ⬜    |
+| P2.9  | Match rules: timer, score only from player kills, end reasons, freeze on end, clean restart, abandon | M    | GP-19 to GP-23, SC-10 | ✅    |
+| P2.10 | Pause controller: manual, blur, hidden tab; resume needs action; no accumulation                     | S    | GP-26, GP-27, GP-28   | ✅    |
 
 ### P3 Rendering and feedback (1.5 days)
 
@@ -87,7 +88,7 @@ Fill in when you start and delete the row when the item is merged. Two rows must
 | P3.3 | Projectile views with pooling, trails                                          | S    | GP-30        | 🟡    |
 | P3.4 | Effects: muzzle flash, impact, explosion, fire on damaged ships, sinking       | M    | GP-29, GP-30 | ⬜    |
 | P3.5 | Audio: event → sound cues, ambience loops, mute, autoplay unlock               | S    | GP-30        | ⬜    |
-| P3.6 | View sync and cleanup on exit and restart                                      | S    | AR-07, GP-23 | 🟡    |
+| P3.6 | View sync and cleanup on exit and restart                                      | S    | AR-07, GP-23 | ✅    |
 
 ### P4 Screens and UI (2 days)
 
@@ -148,8 +149,8 @@ Fill in when you start and delete the row when the item is merged. Two rows must
 
 Temporary code must be listed here with its reason and the item that removes it (CODE_STANDARDS principle 1).
 
-| Where                                                       | Why temporary                                                                                                              | Removed by |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| `src/app/App.tsx`                                           | Two-state shell (title ↔ match) with the default config, so the match screen is reachable before routing and Options exist | P4.2, P4.4 |
-| `src/presentation/react/screens/match/use-match-session.ts` | The keyboard's pause command is ignored: there is no pause controller yet                                                  | P2.10      |
-| `src/domain/combat/hits-system.ts`                          | A hit is reported and the ball removed, but no damage is applied yet                                                       | P2.6       |
+| Where                                                                       | Why temporary                                                                                                              | Removed by       |
+| --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| `src/app/App.tsx`                                                           | Two-state shell (title ↔ match) with the default config, so the match screen is reachable before routing and Options exist | P4.2, P4.4       |
+| `src/presentation/react/screens/match/MatchHud.tsx`, `MatchPauseDialog.tsx` | Plain HTML until the atlas UI kit; no focus trap or throttled live region yet                                              | P4.1, P4.5, P4.7 |
+| `src/presentation/react/screens/match/MatchEndPanel.tsx`                    | Stands in for the result screen; the match is not recorded                                                                 | P4.6, P5.4       |

@@ -6,8 +6,10 @@ import type { DomainEvent } from '../../domain/world/domain-event';
 import { createPipeline } from '../../domain/world/pipeline';
 import { createWorld, type World } from '../../domain/world/world';
 import { createMulberry32 } from '../../shared/random/random-source';
+import type { PauseReason } from '../pause/pause-reason';
 import type { FrameClock } from '../ports/frame-clock';
 import type { MatchRuleset } from './match-ruleset';
+import { createMatchStatusStore, readMatchStatus, type MatchStatusStore } from './match-status';
 import { createSimulationRunner } from './simulation-runner';
 
 export interface MatchSessionOptions {
@@ -26,10 +28,14 @@ export interface MatchSession {
   readonly seed: number;
   /** Live simulation state. Read it; only systems write it. */
   readonly world: Readonly<World>;
+  /** What screens show; refreshed after every frame and on pause and resume. */
+  readonly status: MatchStatusStore;
   start(): void;
-  pause(): void;
+  /** Freezes the simulation; the reason is kept for the screens. Policy lives in the PauseController. */
+  pause(reason: PauseReason): void;
   resume(): void;
   readonly paused: boolean;
+  readonly pauseReason: PauseReason | null;
   /** Stops the clock for good. Safe to call more than once. */
   dispose(): void;
   readonly disposed: boolean;
@@ -39,6 +45,8 @@ export function createMatchSession(options: MatchSessionOptions): MatchSession {
   const { config, seed, clock, ruleset, readIntents, onEvents } = options;
   const world = createWorld();
   ruleset.setUp(world, config);
+  let pauseReason: PauseReason | null = null;
+  const status = createMatchStatusStore(() => readMatchStatus(world, config, pauseReason));
   const runner = createSimulationRunner({
     world,
     pipeline: createPipeline(ruleset.createSystems()),
@@ -47,6 +55,9 @@ export function createMatchSession(options: MatchSessionOptions): MatchSession {
     clock,
     readIntents,
     onEvents: onEvents ?? (() => undefined),
+    onFrame: () => {
+      status.refresh();
+    },
   });
   let disposed = false;
 
@@ -54,17 +65,25 @@ export function createMatchSession(options: MatchSessionOptions): MatchSession {
     config,
     seed,
     world,
+    status,
     start() {
       if (!disposed) runner.start();
     },
-    pause() {
+    pause(reason) {
       runner.pause();
+      pauseReason = reason;
+      status.refresh();
     },
     resume() {
       runner.resume();
+      pauseReason = null;
+      status.refresh();
     },
     get paused() {
       return runner.paused;
+    },
+    get pauseReason() {
+      return pauseReason;
     },
     dispose() {
       if (disposed) return;

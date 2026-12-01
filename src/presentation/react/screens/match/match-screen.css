@@ -60,3 +60,50 @@
   top: 0.75rem;
   right: 0.75rem;
 }
+
+.match-overlay__title {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.match-overlay__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+/* Score and time, top left; plain until the atlas HUD (P4.5). */
+.match-hud {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.4rem 0.9rem;
+  border: 2px solid #f6e7c8;
+  border-radius: 0.5rem;
+  background: rgb(27 42 58 / 75%);
+  pointer-events: none;
+}
+
+.match-hud__item {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.match-hud dt {
+  opacity: 0.8;
+}
+
+.match-hud dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dialogs take focus on their container when they open (use-focus-on-open.ts); buttons keep the ring. */
+.match-overlay:focus {
+  outline: none;
+}

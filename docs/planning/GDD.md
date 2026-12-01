@@ -93,3 +93,5 @@ Main menu, Options, Match (with pause dialog), Result, Captain's Log (Ranking an
 ## 12. Balancing notes
 
 Numbers aim for a 120 s match in which an average player sinks 15 to 30 enemies and takes real risk after about 60 s, when the enemy count grows. They will be tuned after the vertical slice; every change happens in `content/gameplay/` and is recorded here with the date.
+
+- 2026-11-30, first full match: a test pilot that only turns toward the nearest enemy and holds the front cannon (`e2e/support/fight-back.ts`, seed 6) lasted the whole 120 s at full health and sank 39 enemies. Enemies are too weak against focused front fire; candidates are more Shooter health or range, Chasers that weave, or a longer front cannon cooldown. Not tuned yet.

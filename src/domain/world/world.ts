@@ -1,6 +1,7 @@
 // The simulation state of one match. Systems update it in place (D27); removals are deferred to
 // the end of the step so no system sees an entity vanish halfway through.
 import type { MatchPhase } from '../match/match-phase';
+import { createMatchState, type MatchState } from '../match/match-state';
 import type { DomainEvent } from './domain-event';
 import {
   hasComponents,
@@ -16,6 +17,8 @@ export interface World {
   readonly pendingRemovals: Set<EntityId>;
   readonly events: DomainEvent[];
   phase: MatchPhase;
+  /** Score and end reason (domain/match). */
+  readonly match: MatchState;
   /** Simulation time since the match started, seconds. */
   elapsedSeconds: number;
   /** Number of completed steps. */
@@ -29,6 +32,7 @@ export function createWorld(): World {
     pendingRemovals: new Set(),
     events: [],
     phase: 'running',
+    match: createMatchState(),
     elapsedSeconds: 0,
     stepCount: 0,
     nextEntityId: 1,
