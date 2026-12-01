@@ -113,6 +113,7 @@ test.describe('match stage', () => {
     await expectMatchRunning(page);
     const firstMatchRequests = requests;
 
+    await page.getByRole('button', { name: 'Pause' }).click();
     await page.getByRole('button', { name: 'Leave match' }).click();
     await startMatch(page);
     await expectMatchRunning(page);

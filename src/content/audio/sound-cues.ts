@@ -48,14 +48,5 @@ export const ambienceLoop = { sound: 'ocean_ambience_loop', volume: 0.3 } as con
   readonly volume: number;
 };
 
-export interface AudioThresholds {
-  /** The warning plays once when the time left drops to this, seconds. */
-  readonly timeWarningSeconds: number;
-  /** The low-health alarm plays once when the player's health drops to this fraction. */
-  readonly lowHealthFraction: number;
-}
-
-export const audioThresholds: AudioThresholds = { timeWarningSeconds: 10, lowHealthFraction: 0.33 };
-
 /** The menus' cues, loaded when the app starts so the first click is heard. */
 export const menuCues = ['uiClick', 'uiBack'] as const satisfies readonly SoundCueId[];

@@ -98,6 +98,8 @@ describe('status sounds', () => {
     score: 0,
     secondsLeft: 60,
     endReason: null,
+    health: 100,
+    maxHealth: 100,
     ...patch,
   });
 

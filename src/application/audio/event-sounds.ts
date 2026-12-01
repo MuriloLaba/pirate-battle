@@ -1,6 +1,7 @@
 // Which cues each domain event plays (D08, GP-30). A new event or feedback rule adds an entry here;
 // the rules never know a sound exists.
-import { audioThresholds, weaponSounds, type SoundCueId } from '../../content/audio/sound-cues';
+import { weaponSounds, type SoundCueId } from '../../content/audio/sound-cues';
+import { matchAlerts } from '../../content/match/match-alerts';
 import type { ProjectileExpiry } from '../../domain/projectile/projectile-expiry';
 import type { DomainEventsByType, DomainEventType } from '../../domain/world/domain-event';
 import type { EntityId } from '../../domain/world/entity';
@@ -35,7 +36,7 @@ export const eventSounds: { readonly [Type in DomainEventType]?: EventSound<Type
     const cues: SoundCueId[] = cause.kind === 'ram' ? ['ram'] : [];
     const max = context.maxHealthOf(entityId);
     if (entityId === context.playerId && max !== undefined && remaining > 0) {
-      const alarm = audioThresholds.lowHealthFraction * max;
+      const alarm = matchAlerts.lowHealthFraction * max;
       // Once, as health crosses the line, never again on every later hit.
       if (remaining <= alarm && remaining + amount > alarm) cues.push('healthLow');
     }

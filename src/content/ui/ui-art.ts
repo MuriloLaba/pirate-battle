@@ -2,6 +2,8 @@
 // are files under png/<density>/ui/ (true 2× copies exist, D29); slices and the content inset come
 // from the atlas metadata in assets/spritesheet/ui_sheet.json, in logical (1×) pixels.
 
+import { playerHealthBar } from '../overlay/health-bars';
+
 /** A UI frame file, relative to the density folder, without extension. */
 export type UiFrame = `ui/${string}`;
 
@@ -21,13 +23,44 @@ export interface UiArt {
   readonly buttonSlice: NineSlice;
   readonly roundButton: Readonly<Record<'normal' | 'hover' | 'pressed', UiFrame>>;
   readonly icons: Readonly<Record<UiIcon, UiFrame>>;
+  /** The match HUD (GP-25): counters and the player's health bar. */
+  readonly hud: {
+    readonly counterPanel: UiFrame;
+    readonly healthFrame: UiFrame;
+    /** High to low; the first fill whose threshold the health fraction is above is shown. */
+    readonly healthFills: readonly { readonly above: number; readonly frame: UiFrame }[];
+    /** Where the fill sits inside the 256 × 48 frame, in logical px (atlas `fill_rect`). */
+    readonly healthFillRect: {
+      readonly x: number;
+      readonly y: number;
+      readonly width: number;
+      readonly height: number;
+    };
+    readonly frameSize: { readonly width: number; readonly height: number };
+  };
   /** Files at the root of the served assets. */
   readonly sceneBackground: string;
   readonly studioLogo: string;
 }
 
 export type UiIcon =
-  'close' | 'home' | 'minus' | 'pause' | 'play' | 'plus' | 'restart' | 'settings';
+  | 'close'
+  | 'home'
+  | 'minus'
+  | 'pause'
+  | 'play'
+  | 'plus'
+  | 'restart'
+  | 'settings'
+  | 'forward'
+  | 'turn-left'
+  | 'turn-right'
+  | 'fire-front'
+  | 'fire-left'
+  | 'fire-right'
+  | 'heart'
+  | 'score'
+  | 'time';
 
 export const uiArt: UiArt = {
   panel: {
@@ -62,6 +95,26 @@ export const uiArt: UiArt = {
     plus: 'ui/controls/icon_plus',
     restart: 'ui/controls/icon_restart',
     settings: 'ui/controls/icon_settings',
+    forward: 'ui/controls/icon_forward',
+    'turn-left': 'ui/controls/icon_turn_left',
+    'turn-right': 'ui/controls/icon_turn_right',
+    'fire-front': 'ui/controls/icon_fire_front',
+    'fire-left': 'ui/controls/icon_fire_left',
+    'fire-right': 'ui/controls/icon_fire_right',
+    heart: 'ui/hud/icon_heart',
+    score: 'ui/hud/icon_score',
+    time: 'ui/hud/icon_time',
+  },
+  hud: {
+    counterPanel: 'ui/hud/counter_panel',
+    healthFrame: 'ui/hud/health_frame',
+    // The same art and thresholds as the bar over the player's ship.
+    healthFills: playerHealthBar.fills.map(({ above, sprite }) => ({
+      above,
+      frame: `ui/hud/${sprite}` as const,
+    })),
+    healthFillRect: playerHealthBar.fillRect,
+    frameSize: { width: 256, height: 48 },
   },
   sceneBackground: 'ui_scene_background.png',
   studioLogo: 'logo_jungle_gaming.svg',

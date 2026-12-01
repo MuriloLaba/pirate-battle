@@ -1,5 +1,5 @@
 // E2E 6: the HUD shows score and time, the match ends on time up or when the player's ship sinks,
-// the end freezes everything, and Play again starts a fresh match. Default match: 120 s.
+// the end freezes everything, and Play Again starts a fresh match. Default match: 120 s.
 import { expect, test } from '../fixtures/test';
 import { fightBack } from '../support/fight-back';
 import {
@@ -26,7 +26,7 @@ test.describe('match flow', () => {
     await advance(page, 1000);
 
     await expect(page.locator('main')).toHaveAttribute('data-match-state', 'ended');
-    await expect(page.getByRole('heading', { name: "Time's up!" })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Battle complete' })).toBeVisible();
     const ended = await probe(page);
     expect(ended?.endReason).toBe('time-up');
     expect(ended?.score).toBeGreaterThan(0);
@@ -41,7 +41,7 @@ test.describe('match flow', () => {
     expect(await enemyShips(page)).toEqual(before);
   });
 
-  test('a sunk player ends the match, and Play again starts fresh (GP-21, GP-23)', async ({
+  test('a sunk player ends the match, and Play Again starts fresh (GP-21, GP-23)', async ({
     page,
   }) => {
     await startDeterministicMatch(page, 5);
@@ -53,7 +53,7 @@ test.describe('match flow', () => {
     expect((await playerShip(page)).wrecked).toBe(true);
     await expect(page.getByRole('heading', { name: 'Your ship was sunk' })).toBeVisible();
 
-    await page.getByRole('button', { name: 'Play again' }).click();
+    await page.getByRole('button', { name: 'Play Again' }).click();
     await expect(page.locator('main')).toHaveAttribute('data-match-state', 'running');
     const fresh = await probe(page);
     expect(fresh).toMatchObject({

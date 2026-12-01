@@ -1,48 +1,55 @@
-// Shown when the match ends (GP-21): why, the final score, and a fresh match or the way out
-// (GP-23). Stands in for the result screen of P4.6, which will also record the match.
-import { useRef } from 'react';
-
+// The result over the ended arena (GP-21, SC-04, sample_result.png): why the match ended, the
+// points, the time played, and Play Again or Main Menu (GP-23).
 import type { EndReason } from '../../../../domain/match/match-state';
-import { useFocusOnOpen } from '../../hooks/use-focus-on-open';
-
-const endTitle: Readonly<Record<EndReason, string>> = {
-  'time-up': "Time's up!",
-  destroyed: 'Your ship was sunk',
-};
+import { GameButton } from '../../ui-kit/GameButton';
+import { endReasonText, endTitle } from '../../text/end-reason-text';
+import { ModalDialog } from '../../ui-kit/ModalDialog';
+import { formatClock } from './format-clock';
 
 interface MatchEndPanelProps {
   readonly reason: EndReason;
   readonly score: number;
+  /** Active match time, whole seconds. */
+  readonly secondsPlayed: number;
   readonly onPlayAgain: () => void;
   readonly onLeave: () => void;
 }
 
-export function MatchEndPanel({ reason, score, onPlayAgain, onLeave }: MatchEndPanelProps) {
-  const panel = useRef<HTMLDivElement>(null);
-  useFocusOnOpen(panel);
+export function MatchEndPanel({
+  reason,
+  score,
+  secondsPlayed,
+  onPlayAgain,
+  onLeave,
+}: MatchEndPanelProps) {
   return (
-    <div
-      ref={panel}
-      tabIndex={-1}
-      className="match-overlay"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="end-title"
-    >
-      <h2 id="end-title" className="match-overlay__title">
+    <ModalDialog labelledBy="end-title" describedBy="end-summary" className="match-dialog">
+      <h2 id="end-title" className="screen-title">
         {endTitle[reason]}
       </h2>
-      <p>
-        Ships sunk: <strong data-testid="final-score">{score}</strong>
+      <p className="result-score" data-testid="final-score" aria-hidden="true">
+        {score}
       </p>
-      <div className="match-overlay__actions">
-        <button type="button" className="match-overlay__button" onClick={onPlayAgain}>
-          Play again
-        </button>
-        <button type="button" className="match-overlay__button" onClick={onLeave}>
-          Leave match
-        </button>
+      <dl id="end-summary" className="result-summary">
+        <div>
+          <dt>Points</dt>
+          <dd>{score}</dd>
+        </div>
+        <div>
+          <dt>Time played</dt>
+          <dd data-testid="time-played">{formatClock(secondsPlayed)}</dd>
+        </div>
+        <div>
+          <dt>Ended by</dt>
+          <dd>{endReasonText[reason]}</dd>
+        </div>
+      </dl>
+      <div className="match-dialog__actions">
+        <GameButton onClick={onPlayAgain}>Play Again</GameButton>
+        <GameButton clickSound="back" onClick={onLeave}>
+          Main Menu
+        </GameButton>
       </div>
-    </div>
+    </ModalDialog>
   );
 }

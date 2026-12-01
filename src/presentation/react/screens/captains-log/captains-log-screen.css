@@ -1,36 +1,17 @@
-/* The Captain's Log (SC-01): Ranking and Match History tabs over one panel. */
+/* The Captain's Log (SC-01, sample_ranking.png): tabs over one panel of rows. */
 .captains-log-panel {
   display: grid;
   justify-items: center;
   gap: 0.75rem;
-  width: min(36rem, 100%);
+  width: min(56rem, 100%);
 }
 
-.captains-log__tabs {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.captains-log__tab {
-  min-height: 2.75rem;
-  padding: 0.4rem 1.1rem;
-  border: 2px solid #6b4423;
-  border-radius: 0.5rem 0.5rem 0 0;
-  background: #3b2410;
-  color: #d9c9a8;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.captains-log__tab[aria-selected='true'] {
-  background: #f6e7c8;
-  color: #2b1a0c;
-}
-
-.captains-log__panel {
-  display: grid;
+.captains-log-panel .ui-tabs {
   width: 100%;
+}
+
+.captains-log__empty {
+  display: grid;
   min-height: 8rem;
   place-items: center;
   padding: 1rem;

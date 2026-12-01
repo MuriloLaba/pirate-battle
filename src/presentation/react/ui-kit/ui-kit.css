@@ -165,3 +165,85 @@
   color: #ffb4a2;
   font-weight: 600;
 }
+
+/* Hidden from sight, read by screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The heading of every panel and dialog. */
+.screen-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.8rem;
+  text-align: center;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Modal dialogs (P4.1): the panel over a dimmed backdrop; focus sits on the panel when it opens. */
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: 1rem;
+  background: rgb(14 28 40 / 55%);
+}
+
+.modal-dialog:focus {
+  outline: none;
+}
+
+/* Tabs (P4.1): atlas buttons, the selected one gold. */
+.ui-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.ui-tabs__tab {
+  min-width: 10rem;
+  min-height: 3rem;
+  border-width: 14px 22px;
+  font-size: 0.95rem;
+}
+
+.ui-tabs__panel {
+  margin-top: 0.75rem;
+}
+
+/* Pagination (P4.1): round arrows around the page number. */
+.ui-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.ui-pagination__button {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.ui-pagination__button .round-button__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.ui-pagination__text {
+  margin: 0;
+  min-width: 7rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}

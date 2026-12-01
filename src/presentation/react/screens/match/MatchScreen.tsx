@@ -1,20 +1,22 @@
-// The match screen: the Pixi stage plus the React layers over it (HUD, pause dialog, end panel).
-// Loaded lazily, so Pixi is not in the menu's bundle and is only mounted here (ARCHITECTURE §3).
+// The match screen (SC-03): the Pixi stage plus the React layers over it (HUD, touch controls,
+// announcer, pause dialog, result). Loaded lazily, so Pixi is not in the menu's bundle and is only
+// mounted here (ARCHITECTURE §3).
 import { useCallback, useRef, useState } from 'react';
 
 import { standardRuleset } from '../../../../application/match/match-ruleset';
 import type { MatchConfig } from '../../../../domain/config/match-config';
 import { stageConfig } from '../../../../content/stage/stage-config';
-import { SoundToggle } from '../../components/SoundToggle';
-import { GameButton } from '../../ui-kit/GameButton';
+import { MatchAnnouncer } from './MatchAnnouncer';
 import { MatchEndPanel } from './MatchEndPanel';
 import { MatchHud } from './MatchHud';
 import { MatchLoadingOverlay } from './MatchLoadingOverlay';
 import { MatchPauseDialog } from './MatchPauseDialog';
+import { TouchControls } from './TouchControls';
 import { useGameHost } from './use-game-host';
 import { useMatchKeyboard } from './use-match-keyboard';
 import { useMatchSession } from './use-match-session';
 import { useMatchStatus } from './use-match-status';
+import { usePortraitPause } from './use-portrait-pause';
 import { useSpriteLoading } from './use-sprite-loading';
 import './match-screen.css';
 
@@ -44,9 +46,13 @@ export default function MatchScreen({ config, onExit }: MatchScreenProps) {
   const status = useMatchStatus(run?.session);
   const playing = status?.phase === 'running' && status.pauseReason === null;
   useMatchKeyboard(run, playing);
+  usePortraitPause(run?.pause, playing);
 
   const resume = useCallback(() => {
     run?.pause.resume();
+  }, [run]);
+  const pause = useCallback(() => {
+    run?.pause.pause('manual');
   }, [run]);
   const playAgain = useCallback(() => {
     setAttempt((current) => current + 1);
@@ -61,14 +67,17 @@ export default function MatchScreen({ config, onExit }: MatchScreenProps) {
         : 'running';
 
   return (
-    <main className="match-screen" data-match-state={state}>
+    <main className="match-screen" data-match-state={state} aria-label="Battle">
       <div ref={stageRef} className="match-screen__stage" />
-      {status && <MatchHud status={status} />}
+      {status && <MatchHud status={status} onPause={playing ? pause : undefined} />}
+      <TouchControls sink={playing ? run?.actions : undefined} />
+      <MatchAnnouncer status={status} />
       <MatchLoadingOverlay
         loading={loading.state}
         hostFailed={hostState.status === 'failed'}
         preparing={!status}
         onRetry={loading.retry}
+        onLeave={onExit}
       />
       {status?.phase === 'running' && status.pauseReason !== null && (
         <MatchPauseDialog reason={status.pauseReason} onResume={resume} onLeave={onExit} />
@@ -77,24 +86,11 @@ export default function MatchScreen({ config, onExit }: MatchScreenProps) {
         <MatchEndPanel
           reason={status.endReason}
           score={status.score}
+          secondsPlayed={config.match.sessionSeconds - status.secondsLeft}
           onPlayAgain={playAgain}
           onLeave={onExit}
         />
       )}
-      <div className="match-screen__corner">
-        <SoundToggle className="match-screen__corner-button" />
-        {/* The dialogs carry their own way out; this button covers loading and play. */}
-        {(state === 'preparing' || state === 'running') && (
-          <GameButton
-            variant="secondary"
-            clickSound="back"
-            className="match-screen__corner-button"
-            onClick={onExit}
-          >
-            Leave match
-          </GameButton>
-        )}
-      </div>
     </main>
   );
 }

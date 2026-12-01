@@ -1,16 +1,17 @@
-// Shown while the match is paused (GP-26). Only the player resumes: the button, or a pause key
-// (GP-28). Plain for now; the atlas-styled dialog with a focus trap comes with P4.1, P4.5 and P4.7.
-import { useRef } from 'react';
-
-import type { PauseReason } from '../../../../application/pause/pause-reason';
+// Shown while the match is paused (GP-26, sample_pause.png). Only the player resumes: the button or
+// a pause key (GP-28). The sound toggle lives here too, so touch players can reach it.
 import { keyBindings } from '../../../../content/input/key-bindings';
-import { useFocusOnOpen } from '../../hooks/use-focus-on-open';
+import type { PauseReason } from '../../../../application/pause/pause-reason';
+import { SoundToggle } from '../../components/SoundToggle';
+import { GameButton } from '../../ui-kit/GameButton';
+import { ModalDialog } from '../../ui-kit/ModalDialog';
 import { useKeyCommand } from './use-key-command';
 
 const reasonText: Readonly<Record<PauseReason, string>> = {
   manual: 'The battle waits for you.',
   blur: 'Paused because the game lost focus.',
   hidden: 'Paused while the game was out of sight.',
+  portrait: 'Turn your device sideways to keep playing.',
 };
 
 interface MatchPauseDialogProps {
@@ -20,32 +21,23 @@ interface MatchPauseDialogProps {
 }
 
 export function MatchPauseDialog({ reason, onResume, onLeave }: MatchPauseDialogProps) {
-  const dialog = useRef<HTMLDivElement>(null);
-  useFocusOnOpen(dialog);
   useKeyCommand(keyBindings.commands.pause, onResume, true);
 
   return (
-    <div
-      ref={dialog}
-      tabIndex={-1}
-      className="match-overlay"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="pause-title"
-      aria-describedby="pause-reason"
-    >
-      <h2 id="pause-title" className="match-overlay__title">
+    <ModalDialog labelledBy="pause-title" describedBy="pause-reason" className="match-dialog">
+      <h2 id="pause-title" className="screen-title">
         Paused
       </h2>
-      <p id="pause-reason">{reasonText[reason]}</p>
-      <div className="match-overlay__actions">
-        <button type="button" className="match-overlay__button" onClick={onResume}>
-          Resume
-        </button>
-        <button type="button" className="match-overlay__button" onClick={onLeave}>
+      <p id="pause-reason" className="match-dialog__text">
+        {reasonText[reason]}
+      </p>
+      <div className="match-dialog__actions">
+        <GameButton onClick={onResume}>Resume</GameButton>
+        <GameButton variant="secondary" clickSound="back" onClick={onLeave}>
           Leave match
-        </button>
+        </GameButton>
+        <SoundToggle />
       </div>
-    </div>
+    </ModalDialog>
   );
 }
