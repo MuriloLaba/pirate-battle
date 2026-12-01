@@ -8,6 +8,8 @@ export type ScreenRoute =
   | { readonly screen: 'menu' }
   | { readonly screen: 'options' }
   | { readonly screen: 'captains-log'; readonly tab: CaptainsLogTab }
+  /** The last completed match, kept on this device (SC-11). */
+  | { readonly screen: 'result' }
   /** A match runs on the config snapshot taken when Play was pressed (SC-09). */
   | { readonly screen: 'match'; readonly config: MatchConfig };
 

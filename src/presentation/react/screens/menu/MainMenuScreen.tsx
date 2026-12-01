@@ -1,13 +1,13 @@
 // The main menu (P4.3, SC-01): Play, Options, the controls, and the Ranking and Match History tabs
-// of the Captain's Log. Play snapshots the saved options into the match config (SC-09).
+// of the Captain's Log, and the last result once there is one (SC-11). Play snapshots the saved
+// options into the match config (SC-09).
 import { useRef } from 'react';
 
-import { defaultGameplayConfig } from '../../../../content/gameplay/default-gameplay-config';
-import { createMatchConfig } from '../../../../domain/config/match-config';
 import { SoundToggle } from '../../components/SoundToggle';
 import { useFocusOnOpen } from '../../hooks/use-focus-on-open';
+import { useLastResult } from '../../records/use-last-result';
 import type { Navigate } from '../../routing/screen-route';
-import { useGameServices } from '../../services/use-game-services';
+import { usePlay } from '../../routing/use-play';
 import { GameButton } from '../../ui-kit/GameButton';
 import { Panel } from '../../ui-kit/Panel';
 import { SceneBackdrop } from '../../ui-kit/SceneBackdrop';
@@ -16,16 +16,11 @@ import { ControlsHelp } from './ControlsHelp';
 import './menu-screen.css';
 
 export function MainMenuScreen({ navigate }: { readonly navigate: Navigate }) {
-  const { options } = useGameServices();
+  const lastResult = useLastResult();
   const mainRef = useRef<HTMLElement>(null);
   useFocusOnOpen(mainRef);
 
-  const play = () => {
-    navigate({
-      screen: 'match',
-      config: createMatchConfig(defaultGameplayConfig, options.getSnapshot()),
-    });
-  };
+  const play = usePlay(navigate);
 
   return (
     <main ref={mainRef} tabIndex={-1} className="menu-screen" aria-labelledby="menu-title">
@@ -64,6 +59,16 @@ export function MainMenuScreen({ navigate }: { readonly navigate: Navigate }) {
               >
                 Match History
               </GameButton>
+              {lastResult && (
+                <GameButton
+                  variant="secondary"
+                  onClick={() => {
+                    navigate({ screen: 'result' });
+                  }}
+                >
+                  Last Result
+                </GameButton>
+              )}
             </nav>
           </div>
           <div className="menu-panel__side">

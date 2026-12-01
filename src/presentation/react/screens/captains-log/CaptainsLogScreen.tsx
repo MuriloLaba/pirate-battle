@@ -1,5 +1,5 @@
-// TEMPORARY: the Captain's Log with its Ranking and Match History tabs (SC-01). The tabs work; their
-// content arrives with the ranking and history queries (P5.6, logged in ROADMAP "Known debt").
+// The Captain's Log (SC-01, SC-05, SC-06, sample_ranking.png): the Ranking and Match History tabs.
+// A tab mounts its list when shown, so showing a tab again refreshes it (DA-06).
 import { useRef } from 'react';
 
 import { useFocusOnOpen } from '../../hooks/use-focus-on-open';
@@ -8,17 +8,15 @@ import { GameButton } from '../../ui-kit/GameButton';
 import { Panel } from '../../ui-kit/Panel';
 import { SceneBackdrop } from '../../ui-kit/SceneBackdrop';
 import { Tabs, type TabItem } from '../../ui-kit/Tabs';
+import { HistoryTab } from './HistoryTab';
+import { PendingRecordsNotice } from './PendingRecordsNotice';
+import { RankingTab } from './RankingTab';
 import './captains-log-screen.css';
 
 const tabs: readonly TabItem<CaptainsLogTab>[] = [
   { id: 'ranking', label: 'Ranking' },
   { id: 'history', label: 'Match History' },
 ];
-
-const emptyText: Readonly<Record<CaptainsLogTab, string>> = {
-  ranking: 'The ranking is not available yet.',
-  history: 'Your match history is not available yet.',
-};
 
 export interface CaptainsLogScreenProps {
   readonly tab: CaptainsLogTab;
@@ -37,6 +35,7 @@ export function CaptainsLogScreen({ tab, navigate, onBack }: CaptainsLogScreenPr
           <h1 id="log-title" className="screen-title">
             Captain&apos;s Log
           </h1>
+          <PendingRecordsNotice />
           <Tabs
             label="Captain's Log"
             tabs={tabs}
@@ -45,7 +44,7 @@ export function CaptainsLogScreen({ tab, navigate, onBack }: CaptainsLogScreenPr
               navigate({ screen: 'captains-log', tab: id });
             }}
           >
-            <p className="ui-note captains-log__empty">{emptyText[tab]}</p>
+            {tab === 'ranking' ? <RankingTab key="ranking" /> : <HistoryTab key="history" />}
           </Tabs>
           <GameButton clickSound="back" onClick={onBack}>
             Main Menu

@@ -66,9 +66,28 @@ All gameplay numbers live in one typed config (`src/content/gameplay/`); default
 
 A value outside the limits or off the step is refused with the rule it breaks, and Save stays disabled until both values are valid. Saved options are kept in localStorage (`pirate-battle/v1/options`) and apply to every match started afterwards; a match already running keeps the values it started with.
 
-## Network scenarios _(pending, P6.3)_
+## Network scenarios
 
-How to select a scenario, reset the mock database and reproduce each failure will be documented here.
+The ranking and history API is mocked with MSW in every build, including the published one. Pick a network scenario in **Options → Mock network** (the page reloads), or open the app with `?scenario=<id>`; the choice is kept until you change it. **Reset Data** forgets every recorded match, pending record and the last result, and goes back to `success`. `?mockSeed=<n>` changes the seed that draws latencies.
+
+| Id                 | What happens                                                                |
+| ------------------ | --------------------------------------------------------------------------- |
+| `success`          | Every request answers within 200 ms (default)                               |
+| `empty`            | No other captains: empty ranking until you record a match                   |
+| `many-pages`       | Ten times the usual captains, for paging                                    |
+| `slow`             | Every answer takes 2.5 s                                                    |
+| `variable-latency` | Answers take 0.1 s to 2 s                                                   |
+| `out-of-order`     | Page 1 answers after 1.5 s, other pages at once, so answers cross           |
+| `timeout`          | No request answers; the client gives up after 3 s                           |
+| `offline`          | Every request loses its connection                                          |
+| `client-error`     | Every request answers HTTP 400                                              |
+| `server-error`     | Every request answers HTTP 500                                              |
+| `ranking-down`     | The ranking answers 503; history and recording work                         |
+| `history-down`     | The history answers 503; ranking and recording work                         |
+| `write-timeout`    | A new match is stored but its first answer never comes; the resend finds it |
+| `outage`           | Everything answers 503 until you switch back; pending records are sent then |
+
+To reproduce a recovery: choose `outage`, finish a match (the result says it is not recorded yet and offers Retry), then switch back to `success`: the page reloads and the record is sent.
 
 ## Tests and reports _(pending, P7, P8)_
 

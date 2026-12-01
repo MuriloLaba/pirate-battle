@@ -1,5 +1,6 @@
 // Options (P4.4, SC-02, SC-08, SC-11): game session time and enemy spawn time, checked as they are
-// typed, saved on this device, and used by every match started afterwards (SC-09).
+// typed, saved on this device, and used by every match started afterwards (SC-09); the captain's
+// name; and the mock network scenario (MS-09).
 import { useRef } from 'react';
 
 import { useFocusOnOpen } from '../../hooks/use-focus-on-open';
@@ -7,12 +8,14 @@ import { useGameServices } from '../../services/use-game-services';
 import { GameButton } from '../../ui-kit/GameButton';
 import { Panel } from '../../ui-kit/Panel';
 import { SceneBackdrop } from '../../ui-kit/SceneBackdrop';
+import { CaptainNameForm } from './CaptainNameForm';
+import { NetworkScenarioPanel } from './NetworkScenarioPanel';
 import { OptionField } from './OptionField';
 import { useOptionsForm } from './use-options-form';
 import './options-screen.css';
 
 export function OptionsScreen({ onBack }: { readonly onBack: () => void }) {
-  const { options } = useGameServices();
+  const { options, networkScenarios } = useGameServices();
   const form = useOptionsForm(options);
   const mainRef = useRef<HTMLElement>(null);
   useFocusOnOpen(mainRef);
@@ -63,11 +66,13 @@ export function OptionsScreen({ onBack }: { readonly onBack: () => void }) {
               <GameButton submit disabled={!form.valid}>
                 Save
               </GameButton>
-              <GameButton variant="secondary" clickSound="back" onClick={onBack}>
-                Main Menu
-              </GameButton>
             </div>
           </form>
+          <CaptainNameForm />
+          {networkScenarios && <NetworkScenarioPanel scenarios={networkScenarios} />}
+          <GameButton clickSound="back" className="options-panel__back" onClick={onBack}>
+            Main Menu
+          </GameButton>
         </Panel>
       </SceneBackdrop>
     </main>

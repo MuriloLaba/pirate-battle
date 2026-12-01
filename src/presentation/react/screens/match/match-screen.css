@@ -226,39 +226,6 @@
 }
 
 /* The result (sample_result.png): a big score over one line of facts. */
-.result-score {
-  margin: 0;
-  color: #ffd36b;
-  font-size: 4rem;
-  font-weight: 800;
-  line-height: 1;
-}
-
-.result-summary {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.25rem 1rem;
-  margin: 0;
-  font-size: 0.85rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.result-summary div {
-  display: flex;
-  gap: 0.35rem;
-}
-
-.result-summary dt {
-  opacity: 0.75;
-}
-
-.result-summary dd {
-  margin: 0;
-  font-weight: 700;
-}
-
 /* Short screens (phones held sideways): smaller HUD and dialogs, still clear of the arena edges. */
 @media (max-height: 500px) {
   .match-hud__gauge {
@@ -297,9 +264,5 @@
     min-height: 3.25rem;
     border-width: 16px 26px;
     font-size: 1.2rem;
-  }
-
-  .result-score {
-    font-size: 2.5rem;
   }
 }

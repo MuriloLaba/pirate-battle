@@ -73,7 +73,7 @@ test.describe('menus', () => {
     await page.getByRole('button', { name: 'Less enemy spawn time' }).click();
     await expect(spawn).toHaveValue('2.5');
     await page.getByRole('button', { name: 'Save' }).click();
-    await expect(page.getByRole('status')).toHaveText('Options saved. New matches use them.');
+    await expect(page.getByText('Options saved. New matches use them.')).toBeVisible();
 
     // A reload lands on the menu, with the options kept on this device.
     await openWithTestBridge(page);
@@ -115,10 +115,31 @@ test.describe('menus', () => {
     const ranking = page.getByRole('tab', { name: 'Ranking' });
     await expect(ranking).toHaveAttribute('aria-selected', 'true');
     await expect(ranking).toBeFocused();
-    await expect(page.getByRole('tabpanel')).toContainText('ranking');
+    await expect(page.getByRole('tabpanel')).toContainText('120 s matches, an enemy every 3 s');
     await expectNoAxeViolations(page);
 
     await page.getByRole('button', { name: 'Main Menu' }).click();
     await expect(page.getByRole('button', { name: 'Play' })).toBeVisible();
+  });
+
+  test('the captain name is checked, saved and kept after a reload', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Options' }).click();
+    const name = page.getByRole('textbox', { name: 'Captain name' });
+    await expect(name).toHaveValue(/^Captain [0-9A-F]{4}$/);
+
+    await name.fill('x');
+    await expect(page.getByRole('alert')).toHaveText('Use at least 2 characters.');
+    await expect(page.getByRole('button', { name: 'Rename' })).toBeDisabled();
+    await name.fill('Anne <Bonny>');
+    await expect(page.getByRole('alert')).toContainText('Use letters, digits, spaces');
+    await name.fill('Anne Bonny');
+    await page.getByRole('button', { name: 'Rename' }).click();
+    await expect(page.getByText('Name saved. Your next matches use it.')).toBeVisible();
+    await expectNoAxeViolations(page);
+
+    await page.reload();
+    await page.getByRole('button', { name: 'Match History' }).click();
+    await expect(page.getByText('Matches of Anne Bonny on this device')).toBeVisible();
   });
 });

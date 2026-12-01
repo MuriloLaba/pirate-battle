@@ -9,7 +9,7 @@ import { uiArt, type UiIcon } from '../../../../content/ui/ui-art';
 import { healthFraction } from '../../../../domain/health/damage-stage';
 import { RoundButton } from '../../ui-kit/RoundButton';
 import { uiFrameImage } from '../../ui-kit/ui-asset-url';
-import { formatClock } from './format-clock';
+import { formatClock } from '../../text/format-clock';
 
 const { hud } = uiArt;
 

@@ -17,6 +17,7 @@ import { useMatchKeyboard } from './use-match-keyboard';
 import { useMatchSession } from './use-match-session';
 import { useMatchStatus } from './use-match-status';
 import { usePortraitPause } from './use-portrait-pause';
+import { useRecordOnEnd } from './use-record-on-end';
 import { useSpriteLoading } from './use-sprite-loading';
 import './match-screen.css';
 
@@ -47,6 +48,7 @@ export default function MatchScreen({ config, onExit }: MatchScreenProps) {
   const playing = status?.phase === 'running' && status.pauseReason === null;
   useMatchKeyboard(run, playing);
   usePortraitPause(run?.pause, playing);
+  const matchId = useRecordOnEnd(run?.session, status?.phase === 'ended', config);
 
   const resume = useCallback(() => {
     run?.pause.resume();
@@ -87,6 +89,7 @@ export default function MatchScreen({ config, onExit }: MatchScreenProps) {
           reason={status.endReason}
           score={status.score}
           secondsPlayed={config.match.sessionSeconds - status.secondsLeft}
+          matchId={matchId}
           onPlayAgain={playAgain}
           onLeave={onExit}
         />
