@@ -80,6 +80,23 @@ describe('player destroyed (GP-21)', () => {
 });
 
 describe('score (GP-20)', () => {
+  it('includes sinkings of the step the player sinks in the final score', () => {
+    const { world, player, simulation } = match();
+    const shooter = spawnEnemy(world, config, enemyTypeIds.shooter, { x: 200, y: 200 }, 0);
+    if (!hasComponents(shooter, 'health')) throw new Error('enemy needs health');
+    applyDamage(world, player, 100, { kind: 'self-destruct' });
+    applyDamage(world, shooter, 50, { kind: 'projectile', faction: 'player', sourceId: player.id });
+    drainEvents(world);
+    simulation.run(1);
+
+    expect(world.match.score).toBe(1);
+    expect(drainEvents(world)).toContainEqual({
+      type: 'match-ended',
+      reason: 'destroyed',
+      score: 1,
+    });
+  });
+
   it('adds a point per enemy sunk by the player and none for a self-destruct', () => {
     const { world, player, simulation } = match();
     const sunkByPlayer = spawnEnemy(world, config, enemyTypeIds.shooter, { x: 200, y: 200 }, 0);

@@ -102,3 +102,8 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
+
+/* Dialogs take focus on their container when they open (use-focus-on-open.ts); buttons keep the ring. */
+.match-overlay:focus {
+  outline: none;
+}

@@ -11,6 +11,7 @@ export const destructionSystem: System = {
   id: 'destruction',
   phases: ['running'],
   step(world, { config }) {
+    let playerSunk = false;
     for (const ship of queryEntities(world, 'ship', 'health', 'transform')) {
       if (ship.wreck || ship.health.current > 0) continue;
       const cause = ship.health.lastDamage;
@@ -36,8 +37,10 @@ export const destructionSystem: System = {
       if (ship.armament) {
         for (const mount of ship.armament.mounts) setTrigger(ship.armament, mount.slot, false);
       }
-      // The player's ship sinking ends the match in this step: nothing after it moves (GP-21).
-      endMatch(world, 'destroyed');
+      playerSunk = true;
     }
+    // The player's ship sinking ends the match in this step, after every sinking of the step is
+    // credited, so the final score includes them; nothing after this system moves (GP-21).
+    if (playerSunk) endMatch(world, 'destroyed');
   },
 };
