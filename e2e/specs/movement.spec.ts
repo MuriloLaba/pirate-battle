@@ -2,7 +2,13 @@
 // Map facts (content/arena/arena-map.ts): the ship starts at (992, 800) facing north, the sand
 // island north of it ends at y = 512, the bottom edge is y = 1088, and the hull radius is 28 px.
 import { expect, test } from '../fixtures/test';
-import { advance, holdKeys, playerShip, startDeterministicMatch } from '../support/test-bridge';
+import {
+  advance,
+  holdKeys,
+  openWithTestBridge,
+  playerShip,
+  startDeterministicMatch,
+} from '../support/test-bridge';
 
 const SHIP_RADIUS = 28;
 const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
@@ -54,5 +60,37 @@ test.describe('movement', () => {
     await holdKeys(page, ['KeyW'], 500);
     await advance(page, 4000);
     expect((await playerShip(page)).speed).toBeLessThan(1);
+  });
+});
+
+test.describe('movement on the display clock', () => {
+  // Real time passes between Playwright calls, and under load a 400 ms hold can last seconds, so
+  // the ship may turn past south or wrap its heading. This checks behaviour only: it sailed, it
+  // turned, and after release the helm is idle. The manual-clock tests above pin the numbers.
+  test('held keys sail and turn without the manual clock, and stop when released (AR-03)', async ({
+    page,
+  }) => {
+    await openWithTestBridge(page);
+    await page.getByRole('button', { name: 'Play' }).click();
+    await page.locator('main[data-match-state="running"]').waitFor({ timeout: 20_000 });
+
+    await page.keyboard.down('KeyW');
+    await page.keyboard.down('KeyD');
+    await page.waitForTimeout(200);
+    const turning = await playerShip(page);
+    await page.waitForTimeout(200);
+    await page.keyboard.up('KeyD');
+    await page.keyboard.up('KeyW');
+    const released = await playerShip(page);
+    await page.waitForTimeout(300);
+    const later = await playerShip(page);
+
+    const moved = Math.hypot((released.x ?? 992) - 992, (released.y ?? 800) - 800);
+    expect(moved).toBeGreaterThan(10);
+    // A long hold can bring the bow round to north again, so one of two readings must show the turn.
+    const turned = [turning, released].some((ship) => Math.abs(ship.heading ?? 0) > toRadians(5));
+    expect(turned).toBe(true);
+    expect(later.heading).toBe(released.heading);
+    expect(later.speed ?? 0).toBeLessThanOrEqual(released.speed ?? 0);
   });
 });

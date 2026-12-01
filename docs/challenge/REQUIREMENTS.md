@@ -10,7 +10,7 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 | ----- | ---------------------------------------------------------------- | -------------------------------------------------------------------------- | ---------- | ------ |
 | ST-01 | React for interface and menus                                    | All menus, forms, panels, dialogs are React components                     | P0.1, P4   | todo   |
 | ST-02 | TypeScript strict mode                                           | `strict: true` plus `noUncheckedIndexedAccess`; `npm run typecheck` clean  | P0.1       | done   |
-| ST-03 | PixiJS renders the game                                          | Arena, ships, projectiles, effects, overhead bars are Pixi display objects | P1.6, P3   | todo   |
+| ST-03 | PixiJS renders the game                                          | Arena, ships, projectiles, effects, overhead bars are Pixi display objects | P1.6, P3   | wip    |
 | ST-04 | TanStack Query for remote ranking/history state                  | All ranking/history reads and the record write go through Query            | P5.3, P5.4 | todo   |
 | ST-05 | Axios as HTTP client                                             | Single Axios instance used by every API call                               | P0.4, P5.1 | todo   |
 | ST-06 | MSW mocks the APIs                                               | Handlers serve every endpoint in dev, tests and published build            | P0.4, P6   | todo   |
@@ -44,12 +44,12 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 | GP-21 | Match ends on time up or player health zero                                                             | E2E 6                            | P2.9             | todo   |
 | GP-22 | End stops movement, attacks, damage, spawns and scoring                                                 | E2E 6                            | P2.9             | todo   |
 | GP-23 | Restart creates a fresh match (health, score, timer, entities reset)                                    | E2E 6                            | P2.9, P3.6       | todo   |
-| GP-24 | Health shown above player and each enemy                                                                | Visual baseline (arena)          | P3.2             | todo   |
+| GP-24 | Health shown above player and each enemy                                                                | Visual baseline (arena)          | P3.2             | wip    |
 | GP-25 | HUD shows score and remaining time                                                                      | E2E 6                            | P4.5             | todo   |
 | GP-26 | Manual pause, and automatic pause on blur or hidden tab                                                 | E2E 7                            | P2.10            | todo   |
 | GP-27 | While paused: timer, cooldowns, simulation frozen                                                       | E2E 7                            | P1.4, P2.10      | wip    |
 | GP-28 | Resume needs a player action; no movement or shots accumulated during pause                             | E2E 7                            | P1.5, P2.10      | todo   |
-| GP-29 | Effects for firing, destruction explosion, visual ship deterioration by health                          | Visual check + baseline          | P3.2, P3.4       | todo   |
+| GP-29 | Effects for firing, destruction explosion, visual ship deterioration by health                          | Visual check + baseline          | P3.2, P3.4       | wip    |
 | GP-30 | Perceptible feedback for attacks, impacts and damage, arena stays readable                              | Manual review                    | P3.4, P3.5       | todo   |
 
 ## SC: Screens and options (§3)

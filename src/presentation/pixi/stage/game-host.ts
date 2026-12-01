@@ -25,11 +25,14 @@ export interface GameHostOptions {
   readonly maxFrameSeconds: number;
 }
 
+/** One container per draw layer, back to front (stage-layers.ts). */
+export type StageLayers = Readonly<Record<StageLayer, Container>>;
+
 export interface GameHost {
   readonly app: Application;
   /** Holds every layer; scaled and offset so the world fits the canvas. */
   readonly world: Container;
-  readonly layers: Readonly<Record<StageLayer, Container>>;
+  readonly layers: StageLayers;
   /** Client (CSS px) coordinates to world px, for pointer input. */
   clientToWorld(clientX: number, clientY: number): Vec2;
   /**

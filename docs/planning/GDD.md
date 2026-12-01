@@ -8,7 +8,7 @@ Pirate Battle: a top-down naval shooter. The player captains a ship among island
 
 ## 2. Units
 
-World pixels (px) in a fixed logical arena; time in seconds of simulation time (s); angles in radians in code, degrees in this document for readability. Heading 0 points up the screen (the ship sprites face up).
+World pixels (px) in a fixed logical arena; time in seconds of simulation time (s); angles in radians in code, degrees in this document for readability. Heading 0 points up the screen (north). The ship art is drawn with the bow at the bottom, so ship views add a half turn (`content/ships/ship-looks.ts`).
 
 ## 3. Arena
 
@@ -16,7 +16,7 @@ World pixels (px) in a fixed logical arena; time in seconds of simulation time (
 - Water background with at least two islands built from sand and grass tiles; island cells block ships and projectiles (GP-13). Rocks and decorations on islands are visual only.
 - The arena edge blocks ships and removes projectiles (GP-05, GP-16).
 - Player spawns at a fixed safe point in open water: tile (15, 12), facing north toward a small sand island.
-- Default map (`content/arena/arena-map.ts`): five rectangular islands of whole tiles, two sand and three grass, each at least 2 × 2 tiles and one tile of water away from the edge, so a ring of open water always surrounds the arena and edge spawns have room (GP-12).
+- Default map (`content/arena/arena-map.ts`): five rectangular islands of whole tiles, two sand (3 × 3) and three grass (4 × 4), each one tile of water away from the edge, so a ring of open water always surrounds the arena and edge spawns have room (GP-12). Islands keep the size the tile sheet draws them at, because their inner tiles show seams when repeated (D37).
 
 ## 4. Controls
 
