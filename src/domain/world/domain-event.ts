@@ -5,6 +5,7 @@ import type { Vec2 } from '../../shared/math/vec2';
 import type { ProjectileLaunch } from '../combat/fire-pattern';
 import type { WeaponId } from '../config/gameplay-config';
 import type { DamageCause } from '../health/damage-cause';
+import type { EndReason } from '../match/match-state';
 import type { ShipRole } from '../ship/ship';
 import type { ProjectileExpiry } from '../projectile/projectile-expiry';
 import type { EntityId } from './entity';
@@ -41,12 +42,19 @@ export interface DomainEventMap {
     readonly cause: DamageCause | undefined;
     readonly points: number;
   };
+  /** The match is over (GP-21); `score` is final. */
+  'match-ended': MatchEndedEvent;
   /** A projectile ended without hitting a ship (GP-16). */
   'projectile-expired': {
     readonly projectileId: EntityId;
     readonly position: Vec2;
     readonly reason: ProjectileExpiry;
   };
+}
+
+export interface MatchEndedEvent {
+  readonly reason: EndReason;
+  readonly score: number;
 }
 
 export type DomainEventType = keyof DomainEventMap;

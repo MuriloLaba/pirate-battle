@@ -3,7 +3,9 @@
 import type { MatchSession } from '../application/match/match-session';
 import type { Faction } from '../domain/world/components';
 import type { Entity } from '../domain/world/entity';
+import { remainingSeconds } from '../domain/match/match-clock';
 import type { MatchPhase } from '../domain/match/match-phase';
+import type { EndReason } from '../domain/match/match-state';
 import { deepFreeze } from '../shared/object/deep-freeze';
 
 /** What an entity is, read from its components. */
@@ -30,6 +32,10 @@ export interface MatchProbe {
   readonly seed: number;
   readonly phase: MatchPhase;
   readonly paused: boolean;
+  readonly score: number;
+  readonly endReason: EndReason | null;
+  /** Active play time left, seconds (from the step count). */
+  readonly remainingSeconds: number;
   readonly elapsedSeconds: number;
   readonly stepCount: number;
   readonly entities: readonly EntityProbe[];
@@ -53,6 +59,9 @@ export function probeMatch(session: MatchSession): MatchProbe {
     seed: session.seed,
     phase: world.phase,
     paused: session.paused,
+    score: world.match.score,
+    endReason: world.match.endReason,
+    remainingSeconds: remainingSeconds(world, session.config),
     elapsedSeconds: world.elapsedSeconds,
     stepCount: world.stepCount,
     entities: [...world.entities.values()].map((entity) => ({

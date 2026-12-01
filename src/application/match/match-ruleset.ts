@@ -8,6 +8,7 @@ import type { MatchConfig } from '../../domain/config/match-config';
 import { playerControlSystem } from '../../domain/control/player-control-system';
 import { createEnemyBehaviourSystem } from '../../domain/enemy/enemy-behaviour-system';
 import { destructionSystem } from '../../domain/health/destruction-system';
+import { matchRulesSystem } from '../../domain/match/match-rules-system';
 import { setUpMatch } from '../../domain/match/set-up-match';
 import { movementSystem } from '../../domain/movement/movement-system';
 import { createProjectileSystem } from '../../domain/projectile/projectile-system';
@@ -35,5 +36,6 @@ export const standardRuleset: MatchRuleset = {
     contactDamageSystem,
     destructionSystem,
     createSpawningSystem(),
+    matchRulesSystem,
   ],
 };

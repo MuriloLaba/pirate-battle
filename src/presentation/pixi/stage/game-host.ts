@@ -38,9 +38,10 @@ export interface GameHost {
   /**
    * Registers a cleanup that runs before the Pixi Application is destroyed, newest first. Anything
    * attached to the ticker or the stage registers here, so it detaches while they still exist
-   * (Pixi's ticker throws on `remove` after `destroy`).
+   * (Pixi's ticker throws on `remove` after `destroy`). Returns the function that unregisters it,
+   * for an owner that cleans up earlier (a match that ends before the stage does).
    */
-  onDestroy(cleanup: Cleanup): void;
+  onDestroy(cleanup: Cleanup): () => void;
   /** Starts the ticker, which renders every display frame from now on. Idempotent. */
   startRendering(): void;
   /** Runs the registered cleanups, then destroys the Application. Safe to call more than once. */
@@ -102,7 +103,7 @@ export async function createGameHost(
       return viewportToWorld({ x: clientX - rect.left, y: clientY - rect.top }, fit);
     },
     onDestroy(cleanup) {
-      disposer.add(cleanup);
+      return disposer.add(cleanup);
     },
     startRendering() {
       if (!disposer.disposed) app.start();

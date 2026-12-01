@@ -18,6 +18,8 @@ export interface SimulationRunnerOptions {
   readonly readIntents: () => PlayerIntents;
   /** Receives the domain events of each step, in order. */
   readonly onEvents: (events: readonly DomainEvent[]) => void;
+  /** Called after each clock tick, once its steps have run (screens refresh from here). */
+  readonly onFrame?: () => void;
 }
 
 export interface SimulationRunner {
@@ -32,7 +34,7 @@ export interface SimulationRunner {
 }
 
 export function createSimulationRunner(options: SimulationRunnerOptions): SimulationRunner {
-  const { world, pipeline, config, random, clock, readIntents, onEvents } = options;
+  const { world, pipeline, config, random, clock, readIntents, onEvents, onFrame } = options;
   let paused = false;
   let running = false;
 
@@ -52,6 +54,7 @@ export function createSimulationRunner(options: SimulationRunnerOptions): Simula
       running = true;
       clock.start((elapsedSeconds) => {
         if (!paused) loop.advance(elapsedSeconds);
+        onFrame?.();
       });
     },
     pause() {

@@ -16,6 +16,19 @@ describe('createDisposer', () => {
     expect(disposer.disposed).toBe(true);
   });
 
+  it('drops a cleanup unrun when its owner unregisters it', () => {
+    const disposer = createDisposer();
+    const kept = vi.fn();
+    const dropped = vi.fn();
+    disposer.add(kept);
+    const unregister = disposer.add(dropped);
+    unregister();
+    unregister();
+    disposer.dispose();
+    expect(kept).toHaveBeenCalledOnce();
+    expect(dropped).not.toHaveBeenCalled();
+  });
+
   it('runs a cleanup immediately when added after disposal', () => {
     const disposer = createDisposer();
     disposer.dispose();

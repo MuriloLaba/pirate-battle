@@ -1,7 +1,8 @@
-// Takes ships with no health left out of the fight, once each (GP-18). Enemies are removed at the
-// end of the step; the player's ship stays as a wreck with its helm and triggers released, so the
-// match rules can end the match and the view can show it sinking.
+// Takes ships with no health left out of the fight, once each (GP-18), and credits the player's
+// points (GP-20, D41). Enemies are removed at the end of the step; the player's ship stays as a
+// wreck with its helm and triggers released, and its sinking ends the match (GP-21).
 import { setTrigger } from '../combat/armament';
+import { endMatch } from '../match/end-match';
 import { killPoints } from '../match/kill-points';
 import type { System } from '../world/system';
 import { emitEvent, markForRemoval, queryEntities } from '../world/world';
@@ -13,14 +14,16 @@ export const destructionSystem: System = {
     for (const ship of queryEntities(world, 'ship', 'health', 'transform')) {
       if (ship.wreck || ship.health.current > 0) continue;
       const cause = ship.health.lastDamage;
+      const points = killPoints(ship.ship.role, cause, config);
       ship.wreck = { sinceSeconds: world.elapsedSeconds };
+      world.match.score += points;
       emitEvent(world, {
         type: 'ship-destroyed',
         entityId: ship.id,
         role: ship.ship.role,
         position: ship.transform.position,
         cause,
-        points: killPoints(ship.ship.role, cause, config),
+        points,
       });
       if (ship.ship.role.kind === 'enemy') {
         markForRemoval(world, ship.id);
@@ -33,6 +36,8 @@ export const destructionSystem: System = {
       if (ship.armament) {
         for (const mount of ship.armament.mounts) setTrigger(ship.armament, mount.slot, false);
       }
+      // The player's ship sinking ends the match in this step: nothing after it moves (GP-21).
+      endMatch(world, 'destroyed');
     }
   },
 };
