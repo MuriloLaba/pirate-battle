@@ -2,6 +2,7 @@
 // fire controls (GP-01 to GP-03, GP-06). Moving and firing are independent, so both work at once.
 import { setTrigger } from '../combat/armament';
 import type { PlayerLoadout } from '../config/gameplay-config';
+import { isAlive } from '../health/alive';
 import type { System } from '../world/system';
 import { queryEntities } from '../world/world';
 import type { PlayerIntents } from './player-intents';
@@ -18,7 +19,7 @@ export const playerControlSystem: System = {
   phases: ['running'],
   step(world, { intents }) {
     for (const ship of queryEntities(world, 'ship', 'helm', 'armament')) {
-      if (ship.ship.role.kind !== 'player') continue;
+      if (ship.ship.role.kind !== 'player' || !isAlive(ship)) continue;
       ship.helm.sailForward = intents.sailForward;
       ship.helm.turn = intents.turn;
       for (const slot of Object.keys(triggerOf) as (keyof PlayerLoadout)[]) {

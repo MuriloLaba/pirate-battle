@@ -4,6 +4,8 @@
 import type { Vec2 } from '../../shared/math/vec2';
 import type { ProjectileLaunch } from '../combat/fire-pattern';
 import type { WeaponId } from '../config/gameplay-config';
+import type { DamageCause } from '../health/damage-cause';
+import type { ShipRole } from '../ship/ship';
 import type { ProjectileExpiry } from '../projectile/projectile-expiry';
 import type { EntityId } from './entity';
 
@@ -23,6 +25,21 @@ export interface DomainEventMap {
     readonly targetId: EntityId;
     readonly position: Vec2;
     readonly damage: number;
+  };
+  /** A ship lost health (GP-04); `remaining` is its health after the damage. */
+  'ship-damaged': {
+    readonly entityId: EntityId;
+    readonly amount: number;
+    readonly remaining: number;
+    readonly cause: DamageCause;
+  };
+  /** A ship reached 0 health and left the fight (GP-18); `points` is what the player earns (GP-20). */
+  'ship-destroyed': {
+    readonly entityId: EntityId;
+    readonly role: ShipRole;
+    readonly position: Vec2;
+    readonly cause: DamageCause | undefined;
+    readonly points: number;
   };
   /** A projectile ended without hitting a ship (GP-16). */
   'projectile-expired': {

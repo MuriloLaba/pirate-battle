@@ -58,3 +58,9 @@ export async function playerShip(page: Page): Promise<EntityProbe> {
 export async function projectiles(page: Page): Promise<readonly EntityProbe[]> {
   return ((await probe(page))?.entities ?? []).filter((entity) => entity.kind === 'projectile');
 }
+
+export async function enemyShips(page: Page): Promise<readonly EntityProbe[]> {
+  return ((await probe(page))?.entities ?? []).filter(
+    (entity) => entity.kind === 'ship' && entity.faction === 'enemy',
+  );
+}

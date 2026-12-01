@@ -4,7 +4,7 @@ import { createArmament } from '../combat/armament';
 import type { ShipStats, WeaponId } from '../config/gameplay-config';
 import { createHelm } from '../movement/helm';
 import type { Faction } from '../world/components';
-import type { Entity } from '../world/entity';
+import type { Entity, EntityComponents } from '../world/entity';
 import { spawnEntity, type World } from '../world/world';
 import type { Vec2 } from '../../shared/math/vec2';
 import type { ShipRole } from './ship';
@@ -19,11 +19,14 @@ export interface SpawnShipOptions {
   readonly heading: number;
   /** Weapon in each mount slot. */
   readonly weapons: Readonly<Record<string, WeaponId>>;
+  /** Components only this kind of ship has (an enemy's pilot, a ram). */
+  readonly extra?: EntityComponents;
 }
 
 export function spawnShip(world: World, options: SpawnShipOptions): Entity {
-  const { role, faction, stats, position, heading, weapons } = options;
+  const { role, faction, stats, position, heading, weapons, extra } = options;
   return spawnEntity(world, {
+    ...extra,
     transform: { position, heading },
     faction,
     health: { current: stats.maxHealth, max: stats.maxHealth },

@@ -70,12 +70,14 @@ describe('test bridge', () => {
         id: 1,
         kind: 'other',
         faction: 'player',
+        shipType: null,
         x: 10,
         y: 20,
         heading: 0,
         speed: null,
         health: 100,
         maxHealth: 100,
+        wrecked: false,
       },
     ]);
     expect(Object.isFrozen(probe?.entities[0])).toBe(true);

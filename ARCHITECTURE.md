@@ -43,6 +43,7 @@ src/
     projectile/           lifetime, range, removal rules
     health/               health, destruction, damage stages
     enemy/                EnemyBehaviour contract, registry, chaser, shooter, steering
+    navigation/           flow field over water cells, waypoint toward a goal (D39)
     spawn/                spawn scheduler, spawn point picker, weighted table
     match/                match phase, timer, score, end reasons
   content/                typed data: gameplay defaults, ship classes, weapons, enemies, spawn table,
@@ -86,13 +87,13 @@ Import rules per layer: [CODE_STANDARDS.md §2](docs/process/CODE_STANDARDS.md).
 - **Pause** stops stepping, freezes timer and cooldowns (they are simulation time, not wall time), clears one-shot intents and **resets the accumulator on resume**, so nothing from the paused period is replayed (GP-27, GP-28).
 - **End of match** switches the phase to `ended`; every system checks the phase through the pipeline guard, so movement, attacks, damage, spawns and scoring stop in the same step (GP-22).
 
-## 5. Collisions _(implemented; damage joins in P2.6)_
+## 5. Collisions _(implemented)_
 
 - Ships and projectiles are circles; islands are rectangles of whole tiles in the arena config, turned once into a grid of blocking cells (`domain/arena/island-grid.ts`, D32).
 - Broad phase: uniform spatial hash of ships rebuilt per step (`domain/collision/spatial-hash.ts`). Narrow phase: swept circle vs ship circle, circle vs cell rectangle.
 - Projectiles use a swept segment test from the previous to the current position, so fast shots cannot tunnel through ships or thin islands.
 - Ships against islands are pushed out along the contact normal, deepest overlap first, so a ship slides along a straight shore without being nudged at the seams between cells (`circle-vs-islands.ts`); the arena edge clamps each axis apart (`movement/arena-bounds.ts`).
-- The projectile system (`domain/projectile/projectile-system.ts`) flags the first ship of the other faction its path touches; an island, the arena edge or the end of its range removes it with a `projectile-expired` event. The hits system then reports `projectile-hit` and removes the ball in the same step, so it counts once (GP-15, GP-16).
+- The projectile system (`domain/projectile/projectile-system.ts`) flags the first ship of the other faction its path touches; an island, the arena edge or the end of its range removes it with a `projectile-expired` event. The hits system then reports `projectile-hit` and removes the ball in the same step, so it counts once (GP-15, GP-16), and applies its damage through `domain/health/apply-damage.ts`, the one place health goes down. Rams (`combat/contact-damage-system.ts`) damage the touched ship once and sink the rammer. A ship at 0 health stops steering, firing, ramming and being hit from that step (`health/alive.ts`, GP-18); the destruction system then removes enemies and keeps the player as a wreck (D41).
 
 ## 6. Resource management _(planned)_
 
