@@ -1,17 +1,17 @@
 # Graph Report - Jungle Gaming  (2026-11-30)
 
 ## Corpus Check
-- 17 files · ~213,140 words
+- 47 files · ~218,036 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 8 file(s) not represented in the graph (top: (none) 4, .xml 2, .swf 2)
+- Unclassified: 9 file(s) not represented in the graph (top: (none) 4, .xml 2, .swf 2)
 
 ## Summary
-- 132 nodes · 154 edges · 14 communities (13 shown, 1 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
+- 381 nodes · 470 edges · 26 communities (25 shown, 1 thin omitted)
+- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 1 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4dbba596`
+- Built from commit: `0a71559a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -28,32 +28,57 @@
 - Asset catalog
 - CLAUDE.md
 - .prettierrc.json
-- Credits and licences
-- Challenge source
+- package.json
+- main.tsx
+- with
+- resolve-sprite-bundle.test.ts
+- compilerOptions
+- mockServiceWorker.js
+- scripts
+- compilerOptions
+- compilerOptions
+- vitest
+- compilerOptions
+- @playwright/test
+- vercel.json
+- tsconfig.json
 
 ## God Nodes (most connected - your core abstractions)
-1. `Game design document` - 13 edges
-2. `Architecture` - 12 edges
-3. `Desafio React & Pixi JS — Pirate Battle` - 12 edges
-4. `Requirements traceability matrix` - 11 edges
-5. `3. Backlog` - 10 edges
-6. `Pirate Battle` - 10 edges
-7. `Working guide for agents and contributors` - 9 edges
-8. `Code standards: reuse, permanence and scale` - 8 edges
-9. `2. Gameplay` - 6 edges
-10. `Roadmap and project state` - 6 edges
+1. `compilerOptions` - 20 edges
+2. `scripts` - 15 edges
+3. `Game design document` - 13 edges
+4. `Architecture` - 12 edges
+5. `Desafio React & Pixi JS — Pirate Battle` - 12 edges
+6. `Requirements traceability matrix` - 11 edges
+7. `Pirate Battle` - 10 edges
+8. `3. Backlog` - 10 edges
+9. `Working guide for agents and contributors` - 9 edges
+10. `Code standards: reuse, permanence and scale` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
-- None detected - all connections are within the same source files.
+- `bootstrap()` --calls--> `App()`  [EXTRACTED]
+  src/app/main.tsx → src/app/App.tsx
+- `bootstrap()` --calls--> `AppProviders()`  [EXTRACTED]
+  src/app/main.tsx → src/app/AppProviders.tsx
+- `bootstrap()` --calls--> `MissingRootElementError`  [EXTRACTED]
+  src/app/main.tsx → src/app/missing-root-element-error.ts
+- `bootstrap()` --calls--> `startMockServer()`  [EXTRACTED]
+  src/app/main.tsx → src/mocks/start-mock-server.ts
+- `bootstrap()` --calls--> `createQueryClient()`  [EXTRACTED]
+  src/app/main.tsx → src/presentation/react/queries/create-query-client.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (14 total, 1 thin omitted)
+## Communities (26 total, 1 thin omitted)
 
 ### Community 0 - "Desafio React & Pixi JS — Pirate Battle"
 Cohesion: 0.11
 Nodes (18): 10. Critérios de avaliação, 11. Entrega, 1. Stack obrigatória, 2. Gameplay, 3. Telas e configurações, 4. PixiJS e arquitetura, 5. Ranking e histórico de partidas, 6. Mocking com MSW (+10 more)
+
+### Community 1 - "docs/README.md"
+Cohesion: 0.21
+Nodes (8): Credits and licences, Derived assets, Game assets, Decisions, Challenge source, Rules, What was imported, Documentation index
 
 ### Community 2 - "3. Backlog"
 Cohesion: 0.13
@@ -65,7 +90,7 @@ Nodes (13): 10. Damage stages and feedback, 11. Screens, 12. Balancing notes, 1.
 
 ### Community 4 - "Architecture"
 Cohesion: 0.17
-Nodes (12): 10. Test instrumentation *(planned)*, 11. Balancing decisions and limitations, 1. Big picture, 2. Source layout, 3. React and PixiJS integration *(planned)*, 4. Simulation loop *(planned)*, 5. Collisions *(planned)*, 6. Resource management *(planned)* (+4 more)
+Nodes (12): 10. Test instrumentation _(planned)_, 11. Balancing decisions and limitations, 1. Big picture, 2. Source layout, 3. React and PixiJS integration _(planned)_, 4. Simulation loop _(planned)_, 5. Collisions _(planned)_, 6. Resource management _(planned)_ (+4 more)
 
 ### Community 5 - "Requirements traceability matrix"
 Cohesion: 0.18
@@ -73,7 +98,7 @@ Nodes (11): AR: PixiJS and architecture (§4), DA: Ranking and history (§5), DL
 
 ### Community 6 - "Pirate Battle"
 Cohesion: 0.20
-Nodes (10): Assets and credits, Commands *(pending, P0.1)*, Controls, Environment variables *(pending, P0.4)*, Gameplay configuration, Network scenarios *(pending, P6.3)*, Pirate Battle, Setup *(pending, P0.1)* (+2 more)
+Nodes (10): Assets and credits, Commands, Controls, Environment variables, Gameplay configuration, Network scenarios _(pending, P6.3)_, Pirate Battle, Setup (+2 more)
 
 ### Community 7 - "Working guide for agents and contributors"
 Cohesion: 0.22
@@ -95,27 +120,77 @@ Nodes (4): Branches and code standards, graphify, Planning docs, Project
 Cohesion: 0.50
 Nodes (3): printWidth, singleQuote, trailingComma
 
-### Community 12 - "Credits and licences"
-Cohesion: 0.67
-Nodes (3): Credits and licences, Derived assets, Game assets
+### Community 12 - "package.json"
+Cohesion: 0.06
+Nodes (46): LAYER_IMPORTS, LAYERS, PURE_LAYER_GLOBALS, PURE_LAYER_PROPERTIES, description, devDependencies, eslint@^10.16.0, eslint-config-prettier@^10.1.9 (+38 more)
 
-### Community 13 - "Challenge source"
-Cohesion: 0.67
-Nodes (3): Challenge source, Rules, What was imported
+### Community 13 - "main.tsx"
+Cohesion: 0.10
+Nodes (22): dependencies, pixi.js@^8.23.0, react@^19.3.1, react-dom@^19.3.1, @tanstack/react-query@^5.108.4, zod@^4.6.7, msw@^3.0.8, msw (+14 more)
+
+### Community 14 - "with"
+Cohesion: 0.08
+Nodes (28): name, runs-on, steps, concurrency, cancel-in-progress, group, name, needs (+20 more)
+
+### Community 15 - "resolve-sprite-bundle.test.ts"
+Cohesion: 0.11
+Nodes (17): config, configPath, missing, repoRoot, sourceDir, targetDir, ServedAssetsConfig, servedAssetsConfig (+9 more)
+
+### Community 16 - "compilerOptions"
+Cohesion: 0.10
+Nodes (20): compilerOptions, exactOptionalPropertyTypes, forceConsistentCasingInFileNames, isolatedModules, module, moduleDetection, moduleResolution, noEmit (+12 more)
+
+### Community 17 - "mockServiceWorker.js"
+Cohesion: 0.15
+Nodes (17): activeClientIds, activeClientIdsRestorePromise, activeClientIdsStorePromise, getResponse(), handleRequest(), IS_MOCKED_RESPONSE, notifyClient(), pendingRequests (+9 more)
+
+### Community 18 - "scripts"
+Cohesion: 0.13
+Nodes (15): scripts, assets:sync, build, dev, e2e, e2e:report, format, format:check (+7 more)
+
+### Community 19 - "compilerOptions"
+Cohesion: 0.18
+Nodes (10): compilerOptions, composite, jsx, lib, tsBuildInfoFile, types, exclude, extends (+2 more)
+
+### Community 20 - "compilerOptions"
+Cohesion: 0.20
+Nodes (9): compilerOptions, composite, jsx, lib, tsBuildInfoFile, types, extends, include (+1 more)
+
+### Community 21 - "vitest"
+Cohesion: 0.25
+Nodes (6): axios@^1.21.1, vitest@^5.1.2, axios, vitest, createHttpClient(), HttpClientOptions
+
+### Community 22 - "compilerOptions"
+Cohesion: 0.22
+Nodes (8): compilerOptions, composite, lib, tsBuildInfoFile, types, extends, include, ./tsconfig.base.json
+
+### Community 23 - "@playwright/test"
+Cohesion: 0.29
+Nodes (4): test, @playwright/test@^1.65.1, isCi, @playwright/test
+
+### Community 24 - "vercel.json"
+Cohesion: 0.25
+Nodes (7): buildCommand, framework, headers, installCommand, outputDirectory, rewrites, $schema
 
 ## Knowledge Gaps
+- **3 isolated node(s):** `./tsconfig.base.json`, `./tsconfig.base.json`, `./tsconfig.base.json`
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 225 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Desafio React & Pixi JS — Pirate Battle` connect `Desafio React & Pixi JS — Pirate Battle` to `docs/README.md`?**
-  _High betweenness centrality (0.224) - this node is a cross-community bridge._
+- **Why does `vitest` connect `vitest` to `package.json`, `resolve-sprite-bundle.test.ts`?**
+  _High betweenness centrality (0.044) - this node is a cross-community bridge._
+- **What connects `./tsconfig.base.json`, `./tsconfig.base.json`, `./tsconfig.base.json` to the rest of the system?**
+  _3 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Desafio React & Pixi JS — Pirate Battle` be split into smaller, more focused modules?**
   _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
-- **Why does `Roadmap and project state` connect `3. Backlog` to `docs/README.md`?**
-  _High betweenness centrality (0.183) - this node is a cross-community bridge._
+- **Why does `Desafio React & Pixi JS — Pirate Battle` connect `Desafio React & Pixi JS — Pirate Battle` to `docs/README.md`?**
+  _High betweenness centrality (0.026) - this node is a cross-community bridge._
 - **Should `3. Backlog` be split into smaller, more focused modules?**
   _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
-- **Why does `Game design document` connect `Game design document` to `docs/README.md`?**
-  _High betweenness centrality (0.163) - this node is a cross-community bridge._
+- **Why does `scripts` connect `scripts` to `package.json`?**
+  _High betweenness centrality (0.025) - this node is a cross-community bridge._
+- **Should `package.json` be split into smaller, more focused modules?**
+  _Cohesion score 0.06037414965986394 - nodes in this community are weakly interconnected._

@@ -2,9 +2,9 @@
 
 A top-down 2D naval shooter built with React, strict TypeScript and PixiJS, with ranking and match history served by REST APIs mocked with MSW. This is a solution to the [Jungle Gaming game developer challenge](docs/challenge/CHALLENGE.md).
 
-> **Status:** planning baseline. The repository holds the challenge, the assets and the full plan; application code starts with roadmap phase P0. Sections marked *(pending)* are filled in as the matching roadmap item lands.
+> **Status:** foundation (roadmap phase P0) in place: build, lint, unit and E2E tooling, MSW in every build, asset sync. Gameplay starts with phase P1. Sections marked _(pending)_ are filled in as the matching roadmap item lands.
 
-- **Live demo:** *(pending, P0.6)*
+- **Live demo:** <https://pirate-battle-chi.vercel.app> (Vercel; `pirate-battle.vercel.app` belongs to another project)
 - **Estimate:** 16 working days, see [ROADMAP.md](docs/planning/ROADMAP.md#1-estimate)
 - **Architecture:** [ARCHITECTURE.md](ARCHITECTURE.md)
 - **All documents:** [docs/README.md](docs/README.md)
@@ -13,57 +13,59 @@ A top-down 2D naval shooter built with React, strict TypeScript and PixiJS, with
 
 React · TypeScript (strict) · PixiJS · TanStack Query · Axios · MSW · Playwright · Vite · Vitest
 
-## Setup *(pending, P0.1)*
+## Setup
 
 Requirements: Node.js 22 or newer, npm.
 
 ```powershell
 npm ci
 npx playwright install chromium
-npm run dev
+npm run dev          # http://localhost:5173
 ```
 
-## Environment variables *(pending, P0.4)*
+## Environment variables
 
-None are required. Optional variables will be listed in `.env.example`.
+None. The app runs entirely in the browser; ranking and history are served by MSW in every build.
 
-## Commands *(pending, P0.1)*
+## Commands
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Development server with MSW |
-| `npm run build` | Optimised production build |
-| `npm run preview` | Serve the production build locally |
-| `npm run lint` | ESLint with zero warnings, including layer boundaries |
-| `npm run typecheck` | TypeScript in strict mode |
-| `npm run test` | Unit tests (Vitest) |
-| `npm run e2e` | Playwright suite (Chromium desktop and mobile) |
-| `npm run e2e:report` | Open the last HTML report |
+| Command               | What it does                                                |
+| --------------------- | ----------------------------------------------------------- |
+| `npm run dev`         | Sync assets, then development server with MSW               |
+| `npm run build`       | Sync assets, typecheck, optimised production build          |
+| `npm run preview`     | Serve the production build locally                          |
+| `npm run lint`        | ESLint with zero warnings, including layer boundaries       |
+| `npm run typecheck`   | TypeScript in strict mode                                   |
+| `npm run test`        | Unit tests (Vitest)                                         |
+| `npm run e2e`         | Build, preview and run Playwright (desktop + mobile)        |
+| `npm run e2e:report`  | Open the last HTML report                                   |
+| `npm run format`      | Prettier on the whole repository                            |
+| `npm run assets:sync` | Copy runtime assets from `assets/` to `public/game-assets/` |
 
 ## Controls
 
-| Action | Keyboard | Touch |
-| --- | --- | --- |
-| Sail forward | `W` / `↑` | Forward button |
-| Turn left / right | `A` / `←`, `D` / `→` | Turn buttons |
-| Fire front | `Space` | Front fire button |
-| Fire left / right broadside | `Q` / `E` | Side fire buttons |
-| Pause | `Esc` / `P` | Pause button |
+| Action                      | Keyboard             | Touch             |
+| --------------------------- | -------------------- | ----------------- |
+| Sail forward                | `W` / `↑`            | Forward button    |
+| Turn left / right           | `A` / `←`, `D` / `→` | Turn buttons      |
+| Fire front                  | `Space`              | Front fire button |
+| Fire left / right broadside | `Q` / `E`            | Side fire buttons |
+| Pause                       | `Esc` / `P`          | Pause button      |
 
 ## Gameplay configuration
 
 All gameplay numbers live in one typed config (`src/content/gameplay/`); defaults and their reasoning are in [GDD.md](docs/planning/GDD.md). The Options screen exposes:
 
-| Option | Default | Limits |
-| --- | --- | --- |
-| Game session time | 120 s | 60 to 180 s, step 10 s |
-| Enemy spawn time | 3 s | 1 to 10 s, step 0.5 s |
+| Option            | Default | Limits                 |
+| ----------------- | ------- | ---------------------- |
+| Game session time | 120 s   | 60 to 180 s, step 10 s |
+| Enemy spawn time  | 3 s     | 1 to 10 s, step 0.5 s  |
 
-## Network scenarios *(pending, P6.3)*
+## Network scenarios _(pending, P6.3)_
 
 How to select a scenario, reset the mock database and reproduce each failure will be documented here.
 
-## Tests and reports *(pending, P7, P8)*
+## Tests and reports _(pending, P7, P8)_
 
 Playwright HTML report, failure traces and the performance report will be in `docs/reports/`.
 

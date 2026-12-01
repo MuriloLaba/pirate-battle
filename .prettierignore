@@ -3,3 +3,8 @@ dist/
 graphify-out/
 playwright-report/
 test-results/
+public/mockServiceWorker.js
+public/game-assets/
+docs/challenge/CHALLENGE.md
+docs/reports/
+package-lock.json
