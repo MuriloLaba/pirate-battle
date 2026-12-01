@@ -63,4 +63,24 @@ describe('createMatchSession', () => {
     expect(session.world.stepCount).toBe(60);
     expect(session.disposed).toBe(true);
   });
+
+  it("fans each step's events out by type until disposed (D08)", () => {
+    const clock = createManualFrameClock(defaultGameplayConfig.simulation.stepSeconds);
+    const session = createMatchSession({
+      config: defaultGameplayConfig,
+      seed: 3,
+      clock,
+      ruleset: { setUp: () => undefined, createSystems: () => [randomSpawner] },
+      readIntents: () => IDLE_INTENTS,
+    });
+    const spawned: number[] = [];
+    session.events.on('entity-spawned', (event) => spawned.push(event.entityId));
+    session.start();
+    clock.advance(2000);
+    expect(spawned).toHaveLength(2);
+
+    session.dispose();
+    clock.advance(2000);
+    expect(spawned).toHaveLength(2);
+  });
 });

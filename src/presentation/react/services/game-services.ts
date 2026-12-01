@@ -4,7 +4,9 @@ import { createContext } from 'react';
 
 import type { AttachKeyboard } from '../../../application/ports/keyboard-input';
 import type { MatchInstrumentation } from '../../../application/ports/match-instrumentation';
+import type { SoundSettingsStore } from '../../../application/audio/sound-settings';
 import type { AttachPageFocus } from '../../../application/ports/page-focus';
+import type { SoundPlayer } from '../../../application/ports/sound-player';
 
 export interface GameServices {
   /** Seeds, clock and observation for matches; inert in production (D19). */
@@ -15,6 +17,10 @@ export interface GameServices {
   readonly attachKeyboard: AttachKeyboard;
   /** Reports focus loss and hidden tabs, which pause the match (GP-26). */
   readonly attachPageFocus: AttachPageFocus;
+  /** Plays the game's sounds (GP-30); silent and recording in test mode. */
+  readonly soundPlayer: SoundPlayer;
+  /** Mute, shared by every screen. */
+  readonly soundSettings: SoundSettingsStore;
 }
 
 export const GameServicesContext = createContext<GameServices | undefined>(undefined);

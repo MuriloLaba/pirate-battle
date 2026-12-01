@@ -6,11 +6,11 @@ import {
   spawnEntity,
   flushRemovals,
 } from '../../../domain/world/world';
-import type { StageLayers } from '../stage/game-host';
-import type { EntityViewFactory } from './entity-view';
+import type { EntityViewFactory, ViewContext } from './entity-view';
 import { createViewSync } from './view-sync';
 
-const layers = {} as StageLayers;
+const context = {} as ViewContext;
+const frame = { seconds: 0 };
 
 function recordingFactory(log: string[]): EntityViewFactory {
   return {
@@ -32,10 +32,10 @@ describe('view sync', () => {
     const world = createWorld();
     const ship = spawnEntity(world, { faction: 'player' });
     spawnEntity(world, {});
-    const views = createViewSync(world, layers, [recordingFactory(log)]);
+    const views = createViewSync(world, context, [recordingFactory(log)]);
 
-    views.sync();
-    views.sync();
+    views.sync(frame);
+    views.sync(frame);
 
     expect(log).toEqual([`create ${ship.id}`, `update ${ship.id}`, `update ${ship.id}`]);
     expect(views.size).toBe(1);
@@ -46,12 +46,12 @@ describe('view sync', () => {
     const world = createWorld();
     const first = spawnEntity(world, { faction: 'player' });
     const second = spawnEntity(world, { faction: 'enemy' });
-    const views = createViewSync(world, layers, [recordingFactory(log)]);
-    views.sync();
+    const views = createViewSync(world, context, [recordingFactory(log)]);
+    views.sync(frame);
 
     markForRemoval(world, first.id);
     flushRemovals(world);
-    views.sync();
+    views.sync(frame);
     expect(log).toContain(`destroy ${first.id}`);
     expect(views.size).toBe(1);
 

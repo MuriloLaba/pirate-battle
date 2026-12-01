@@ -28,6 +28,7 @@ World pixels (px) in a fixed logical arena; time in seconds of simulation time (
 | Fire left broadside  | `Q`                  | Left fire button  |
 | Fire right broadside | `E`                  | Right fire button |
 | Pause                | `Esc` / `P`          | Pause button      |
+| Sound on / off       | `M`                  | Sound button      |
 
 Movement and firing work at the same time (GP-06). Bindings are data in `content/input/`. Game keys are captured only on the match screen while the match is running.
 
@@ -85,6 +86,8 @@ The match uses a snapshot of the options taken at start (SC-09). Leaving the mat
 ## 10. Damage stages and feedback
 
 Ship sprite stage by remaining health: above 66% intact, 34 to 66% damaged, 1 to 33% heavily damaged with fire, 0 wreck (sinks and fades). Player colour white sails; Chasers red; Shooters black (pirate flag). Firing shows a muzzle flash; impacts show splinters or a water splash; destruction shows the explosion sequence and a sound (GP-29, GP-30).
+
+As built (P3.3 to P3.5): a hit shows a burst and four splinters; a ball ending its range on open water leaves a widening ring, one stopped by an island a puff of dust, one leaving the arena nothing. A sunk enemy explodes while its wreck shrinks and fades under the ships; the player's wreck stays, pale and low. Heavily damaged ships burn at two spots. Cannonballs leave a short fading trail. Every shot, hit, splash, ram, sinking, point, start, pause, resume, end, the 10-second warning and the low-health alarm (once, at 33%) has a sound; the sea loops under the match while it is played. Looks and volumes are data in `content/effects/effect-looks.ts` and `content/audio/sound-cues.ts`.
 
 ## 11. Screens
 

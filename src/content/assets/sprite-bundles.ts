@@ -54,6 +54,33 @@ export const shipPartSprites: SpriteList = {
   names: ['cannon_ball', 'cannon', 'cannon_loose', 'cannon_mobile'],
 };
 
+/** Splinters thrown off a ship that is hit (GDD §10). */
+export const woodSprites: SpriteSeries = {
+  kind: 'series',
+  folder: 'ship_parts',
+  hasRetina: false,
+  prefix: 'wood',
+  count: 4,
+};
+
+/** explosion_1 to 3, large to small: flashes, bursts and the explosion of a sinking ship (GP-29). */
+export const explosionSprites: SpriteSeries = {
+  kind: 'series',
+  folder: 'effects',
+  hasRetina: false,
+  prefix: 'explosion',
+  count: 3,
+};
+
+/** Flames on heavily damaged ships (GDD §10). */
+export const fireSprites: SpriteSeries = {
+  kind: 'series',
+  folder: 'effects',
+  hasRetina: false,
+  prefix: 'fire',
+  count: 2,
+};
+
 /** Health bars drawn over ships in the arena (GP-24). */
 export const shipOverlaySprites: SpriteList = {
   kind: 'list',
@@ -85,17 +112,11 @@ export const spriteBundles: readonly SpriteBundle[] = [
   },
   {
     id: 'ship-parts',
-    groups: [
-      shipPartSprites,
-      { kind: 'series', folder: 'ship_parts', hasRetina: false, prefix: 'wood', count: 4 },
-    ],
+    groups: [shipPartSprites, woodSprites],
   },
   {
     id: 'effects',
-    groups: [
-      { kind: 'series', folder: 'effects', hasRetina: false, prefix: 'explosion', count: 3 },
-      { kind: 'series', folder: 'effects', hasRetina: false, prefix: 'fire', count: 2 },
-    ],
+    groups: [explosionSprites, fireSprites],
   },
   {
     id: 'ship-overlay',

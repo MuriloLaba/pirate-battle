@@ -13,5 +13,6 @@ export const keyBindings: KeyBindings = {
   },
   commands: {
     pause: ['Escape', 'KeyP'],
+    mute: ['KeyM'],
   },
 };

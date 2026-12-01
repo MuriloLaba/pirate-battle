@@ -50,6 +50,7 @@ src/
                           arena map, key bindings, touch layout, asset manifest, sound cues
   application/
     match/                MatchSession (create, restart, abandon), FixedStepLoop, MatchStatus store, event fan-out
+    audio/                match audio (event and status cues, ambience), cue player, sound settings
     pause/                PauseController (manual, blur, visibility)
     options/              OptionsService (load, validate, save)
     records/              RecordOutbox (pending records, idempotent submit, retry)
@@ -77,6 +78,7 @@ Import rules per layer: [CODE_STANDARDS.md §2](docs/process/CODE_STANDARDS.md).
 - _(implemented)_ `presentation/pixi/sync/attach-match-view.ts` draws the match: the static arena (`arena/arena-view.ts`: tiled water, islands from their terrain art, decorations) and one view per entity from the factory registry (ships with damage-stage art and a level health bar in the overlay layer, cannonballs), kept in step by `view-sync.ts` once per frame between the simulation and the render (D38). Its cleanup is registered with the host, so every view goes on exit.
 - _(implemented)_ The ticker does not run while sprites load; it starts with the match (D30). `presentation/react/screens/match/use-match-session.ts` creates the `MatchSession` once the host and every texture are ready.
 - React renders the match screen once. HUD widgets subscribe to the match status store (`application/match/match-status.ts`) with `useSyncExternalStore`; the store emits only when a display value changes (phase, pause reason, score, whole seconds, end reason), so React renders at most a few times per second (AR-04, D44).
+- _(implemented)_ Feedback (P3.3 to P3.5): the match session fans its domain events out by type (`application/match/match-events.ts`, D08). `presentation/pixi/effect/event-effects.ts` maps events to effects (flash, burst, splinters, splash, dust, explosion, sinking hull) that run on match time (D46); ship views add flames and the player's wreck, cannonball views a trail. `application/audio/match-audio.ts` maps the same events, plus start, pause, resume and the time warning from the status store, to sound cues (D47).
 - Menus, dialogs, Options, Result and Captain's Log are React only; Pixi is not mounted outside the match screen.
 
 ## 4. Simulation loop _(implemented)_
@@ -97,13 +99,14 @@ Import rules per layer: [CODE_STANDARDS.md §2](docs/process/CODE_STANDARDS.md).
 - Ships against islands are pushed out along the contact normal, deepest overlap first, so a ship slides along a straight shore without being nudged at the seams between cells (`circle-vs-islands.ts`); the arena edge clamps each axis apart (`movement/arena-bounds.ts`).
 - The projectile system (`domain/projectile/projectile-system.ts`) flags the first ship of the other faction its path touches; an island, the arena edge or the end of its range removes it with a `projectile-expired` event. The hits system then reports `projectile-hit` and removes the ball in the same step, so it counts once (GP-15, GP-16), and applies its damage through `domain/health/apply-damage.ts`, the one place health goes down. Rams (`combat/contact-damage-system.ts`) damage the touched ship once and sink the rammer. A ship at 0 health stops steering, firing, ramming and being hit from that step (`health/alive.ts`, GP-18); the destruction system then removes enemies and keeps the player as a wreck (D41).
 
-## 6. Resource management _(planned)_
+## 6. Resource management _(implemented)_
 
 - _(implemented)_ `scripts/sync-assets.mjs` copies the runtime subset of `assets/` into the git-ignored `public/game-assets/` before `dev` and `build`; `src/content/assets/served-assets.json` is the single definition of what is copied and where it is served (D24).
 - _(implemented)_ `content/assets/sprite-bundles.ts` lists the sprite bundles (arena, ships, ship-parts, effects, ship-overlay) as numbered series or named lists; `presentation/pixi/assets/resolve-sprite-bundle.ts` expands them to aliases and URLs at 1× and 2×. A unit test checks that every sprite exists upstream and is served.
 - _(implemented)_ `presentation/pixi/assets/sprite-loader.ts` loads the match bundles through Pixi `Assets` (strategy `throw`) with a progress callback shown on screen; a failure shows an accessible error with Retry, and combat never starts with missing textures (AR-05, UI-04). Pixi drops a failed file from its cache, so Retry fetches only what is missing.
 - _(implemented)_ Textures are loaded once and reused across matches (the host is destroyed with `texture: false`; an E2E checks that a second match makes no sprite request). Per-match objects (views, pools, listeners, timers, ticker callback) are destroyed on exit or restart through a single `Disposer` that every creator registers with (AR-07).
-- Projectile and effect views come from pools sized by config.
+- _(implemented)_ Cannonball and effect sprites come from per-match pools (`presentation/pixi/pool/sprite-pool.ts`) prewarmed to the sizes in `content/effects/effect-looks.ts`; a released sprite is hidden and reused, and the pools are destroyed with the match. At most `maxEffects` effects play at once; past that the oldest ends early (D46).
+- _(implemented)_ Sounds are fetched and decoded once by the Web Audio player and reused; a sound that fails to load is skipped quietly (D47).
 - _(implemented)_ Stage resize: the world has a fixed logical size; the stage is scaled to fit the viewport (letterbox), with renderer resolution set from `devicePixelRatio` (capped). Pointer coordinates go through the inverse transform, so input and arena limits stay correct at any size (AR-06).
 
 ## 7. Local persistence _(planned)_

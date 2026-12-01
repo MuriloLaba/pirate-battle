@@ -10,6 +10,8 @@ import { healthBarFillSprite } from './health-bar-fill';
 export interface HealthBarView {
   /** Places the bar over a ship centre and shows `fraction` (0 to 1) of the fill. */
   update(shipPosition: Vec2, fraction: number): void;
+  /** Hides the bar until the next update: a wreck shows none. */
+  hide(): void;
   destroy(): void;
 }
 
@@ -30,6 +32,7 @@ export function createHealthBarView(look: HealthBarLook, layer: Container): Heal
 
   return {
     update(shipPosition, fraction) {
+      root.visible = true;
       root.position.set(shipPosition.x, shipPosition.y + look.offsetY);
       if (fraction === shownFraction) return;
       shownFraction = fraction;
@@ -43,6 +46,9 @@ export function createHealthBarView(look: HealthBarLook, layer: Container): Heal
         .clear()
         .rect(x, y, width * fraction, height)
         .fill(0xffffff);
+    },
+    hide() {
+      root.visible = false;
     },
     destroy() {
       root.destroy({ children: true });

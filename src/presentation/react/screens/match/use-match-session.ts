@@ -5,6 +5,7 @@
 // restarts never pile up old worlds in the host.
 import { useEffect, useState } from 'react';
 
+import { attachMatchAudio } from '../../../../application/audio/match-audio';
 import { createActionState, type ActionState } from '../../../../application/input/action-state';
 import { createMatchSession, type MatchSession } from '../../../../application/match/match-session';
 import type { MatchRuleset } from '../../../../application/match/match-ruleset';
@@ -46,7 +47,7 @@ export function useMatchSession({
   ruleset,
   attempt,
 }: UseMatchSessionOptions): MatchRun | undefined {
-  const { matchInstrumentation, createSeed, attachPageFocus } = useGameServices();
+  const { matchInstrumentation, createSeed, attachPageFocus, soundPlayer } = useGameServices();
   const [run, setRun] = useState<MatchRun>();
 
   useEffect(() => {
@@ -78,6 +79,7 @@ export function useMatchSession({
     });
     disposer.add(matchInstrumentation.observe(session));
     disposer.add(attachMatchView(host, session));
+    disposer.add(attachMatchAudio(session, soundPlayer));
     disposer.add(
       attachPageFocus((loss) => {
         pause.pause(loss);
@@ -107,6 +109,7 @@ export function useMatchSession({
     matchInstrumentation,
     createSeed,
     attachPageFocus,
+    soundPlayer,
   ]);
 
   return run;
