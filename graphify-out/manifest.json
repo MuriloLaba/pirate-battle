@@ -18,9 +18,9 @@
     "semantic_hash": ""
   },
   "ARCHITECTURE.md": {
-    "mtime": 1796130007.971414,
-    "seen": 1796130033.0655718,
-    "ast_hash": "2993fdf9d23c49bfafcc43c136e11fc0",
+    "mtime": 1796130787.7675617,
+    "seen": 1796131996.6015308,
+    "ast_hash": "db81591f4e6d56adda6ebac3f6b61695",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -30,15 +30,15 @@
     "semantic_hash": ""
   },
   "CREDITS.md": {
-    "mtime": 1796082494.64445,
-    "seen": 1796083317.6037333,
-    "ast_hash": "21b4306a8a1c93356b2de02c8088a229",
+    "mtime": 1796130684.3963227,
+    "seen": 1796131996.601533,
+    "ast_hash": "5fa742af4e64211634519272d53780a8",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796130485.406527,
-    "seen": 1796130514.5910912,
-    "ast_hash": "1ef345ed88da76596f47b16d40b32507",
+    "mtime": 1796130789.2173452,
+    "seen": 1796131996.6015341,
+    "ast_hash": "36eceacf7e792097541599fac019cb4e",
     "semantic_hash": ""
   },
   "assets/tilesheet/tilesheets.txt": {
@@ -54,9 +54,9 @@
     "semantic_hash": ""
   },
   "docs/architecture/DECISIONS.md": {
-    "mtime": 1796129996.841868,
-    "seen": 1796130033.065594,
-    "ast_hash": "551d325960e1f4cce4473c4e9140014e",
+    "mtime": 1796130891.9212315,
+    "seen": 1796131996.6015372,
+    "ast_hash": "856e7dc2170251ea60277ca4af874ffa",
     "semantic_hash": ""
   },
   "docs/assets/ASSET_CATALOG.md": {
@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "docs/challenge/REQUIREMENTS.md": {
-    "mtime": 1796130483.8519466,
-    "seen": 1796130514.591097,
-    "ast_hash": "b922621371c377ff124efdd41bcfa598",
+    "mtime": 1796131963.8994112,
+    "seen": 1796131996.6015403,
+    "ast_hash": "12198882c8cd53efe4aa99a1805cecbc",
     "semantic_hash": ""
   },
   "docs/challenge/SOURCE.md": {
@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "docs/planning/ROADMAP.md": {
-    "mtime": 1796130485.5861435,
-    "seen": 1796130514.5910997,
-    "ast_hash": "25fba6422fd9da8aead75deee374c099",
+    "mtime": 1796131962.44043,
+    "seen": 1796131996.6015437,
+    "ast_hash": "7f61fb62c68134cdf9b70c8f651e0d17",
     "semantic_hash": ""
   },
   "docs/process/AGENTS.md": {
@@ -3210,9 +3210,9 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1796128609.8932824,
-    "seen": 1796128907.717566,
-    "ast_hash": "99900204eba1a91946350a9e9dfe161f",
+    "mtime": 1796130876.4407969,
+    "seen": 1796131996.6011891,
+    "ast_hash": "8d06cfa1c8c5b00c816eb00567610420",
     "semantic_hash": ""
   },
   "playwright.config.ts": {
@@ -5295,6 +5295,102 @@
     "mtime": 1796130483.840699,
     "seen": 1796130514.5911021,
     "ast_hash": "c30afd5f7c3116cd2aa3a6a994ec933d",
+    "semantic_hash": ""
+  },
+  "docs/reports/perf/match-default.json": {
+    "mtime": 1796131064.2220123,
+    "seen": 1796131996.6011562,
+    "ast_hash": "67ffbb6a104d7edacefa5eb0c0e70ae8",
+    "semantic_hash": ""
+  },
+  "docs/reports/perf/match-stress.json": {
+    "mtime": 1796131248.759512,
+    "seen": 1796131996.601158,
+    "ast_hash": "d68b0e1141497aae89adb606545dab89",
+    "semantic_hash": ""
+  },
+  "docs/reports/perf/memory-10-cycles.json": {
+    "mtime": 1796131860.7281394,
+    "seen": 1796131996.6011589,
+    "ast_hash": "fc2309c280b2695ec66dd97e9184b3f2",
+    "semantic_hash": ""
+  },
+  "docs/reports/perf/memory.json": {
+    "mtime": 1796131907.4247265,
+    "seen": 1796131996.60116,
+    "ast_hash": "76777c56d79ffd7bafa195e3ca6424e1",
+    "semantic_hash": ""
+  },
+  "scripts/perf/diff-heap-snapshots.mjs": {
+    "mtime": 1796131882.9845452,
+    "seen": 1796131996.6011922,
+    "ast_hash": "eb5b4ac13071d2bcab3bfff5f10bd554",
+    "semantic_hash": ""
+  },
+  "scripts/perf/measure-match.mjs": {
+    "mtime": 1796130876.3598664,
+    "seen": 1796131996.6011934,
+    "ast_hash": "284cc370ce0c018169669c3b792bebe5",
+    "semantic_hash": ""
+  },
+  "scripts/perf/measure-memory.mjs": {
+    "mtime": 1796131412.6525254,
+    "seen": 1796131996.6011944,
+    "ast_hash": "e01ff77568c8bf20d97f4fa39611fd5a",
+    "semantic_hash": ""
+  },
+  "scripts/perf/perf-browser.mjs": {
+    "mtime": 1796131412.6525254,
+    "seen": 1796131996.6011958,
+    "ast_hash": "db10849e8b489c5c2c4d7bd8a953eade",
+    "semantic_hash": ""
+  },
+  "docs/reports/PERFORMANCE.md": {
+    "mtime": 1796131937.0464077,
+    "seen": 1796131996.6015468,
+    "ast_hash": "d19c48bf74269835f53c2c51269017c1",
+    "semantic_hash": ""
+  },
+  "docs/reports/perf/heap-diff-cycle-1-to-10.txt": {
+    "mtime": 1796131907.6922302,
+    "seen": 1796131996.6015477,
+    "ast_hash": "cb02d9bb15e0ab7fc65d3a1a72b7de4e",
+    "semantic_hash": ""
+  },
+  "e2e/__screenshots__/desktop-chromium/visual.spec.ts/arena.png": {
+    "mtime": 1796130727.9908538,
+    "seen": 1796131996.6020274,
+    "ast_hash": "5787c27cca928895f45c2f152ae1be8d",
+    "semantic_hash": ""
+  },
+  "e2e/__screenshots__/desktop-chromium/visual.spec.ts/menu.png": {
+    "mtime": 1796130727.987855,
+    "seen": 1796131996.6020286,
+    "ast_hash": "5c578447e796b5ed64da7155532859fe",
+    "semantic_hash": ""
+  },
+  "e2e/__screenshots__/desktop-chromium/visual.spec.ts/result.png": {
+    "mtime": 1796130727.9898522,
+    "seen": 1796131996.6020298,
+    "ast_hash": "2ea214062354cad62df61b4a2794599d",
+    "semantic_hash": ""
+  },
+  "e2e/__screenshots__/mobile-chromium/visual.spec.ts/arena.png": {
+    "mtime": 1796130727.995051,
+    "seen": 1796131996.6020305,
+    "ast_hash": "5c3e6ba4ad5da66bbe189bde4d606dcb",
+    "semantic_hash": ""
+  },
+  "e2e/__screenshots__/mobile-chromium/visual.spec.ts/menu.png": {
+    "mtime": 1796130727.9938512,
+    "seen": 1796131996.6020315,
+    "ast_hash": "5783906753aeda84e3749931737e4c1a",
+    "semantic_hash": ""
+  },
+  "e2e/__screenshots__/mobile-chromium/visual.spec.ts/result.png": {
+    "mtime": 1796130727.9938512,
+    "seen": 1796131996.6020324,
+    "ast_hash": "f6ae7a7a0e0f69423db13770711e75ee",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -2,7 +2,14 @@
 
 A top-down 2D naval shooter built with React, strict TypeScript and PixiJS, with ranking and match history served by REST APIs mocked with MSW. This is a solution to the [Jungle Gaming game developer challenge](docs/challenge/CHALLENGE.md).
 
-> **Status:** every gameplay rule is in, with its feedback: the player ship sails, collides and fires its three weapons; Chasers ram and Shooters close in and fire, spawning from the margin every 3 s; shots flash and trail, hits splinter, misses splash, sunk ships explode and go under, damaged ships burn, and every event has a sound (`M` mutes); the match ends when the time runs out or the ship sinks, with the result over the arena and Play Again; Esc / P, the Pause button, window blur, a hidden tab and turning a phone upright pause it. The game opens on a main menu drawn from the atlas, with the controls, a sound toggle and Options, where the session time and spawn time are checked as they are typed and kept on this device; mute is kept too. The HUD, dialogs and touch buttons use the atlas art; touch screens get the helm and gun buttons in the bottom corners. Ranking and history arrive with P5 and P6. Sections marked _(pending)_ are filled in as the matching roadmap item lands.
+> **Status:** feature complete. The match has every rule of the challenge: the player ship sails and collides, its three weapons have their own cooldowns, Chasers ram and Shooters close in and fire, and the match ends on time or when the ship sinks. Pauses never count against the clock. Every event has its effects and sounds. Around the match:
+>
+> - the menus and Options use the atlas art;
+> - the HUD and touch controls work on phones held sideways;
+> - finished matches are recorded through a persisted outbox;
+> - the Captain's Log shows the Ranking and your Match History.
+>
+> The API behind them is mocked with MSW, with 14 selectable network scenarios. Open items for the owner are listed in [ROADMAP.md](docs/planning/ROADMAP.md#4-open-questions-for-the-project-owner).
 
 - **Live demo:** <https://pirate-battle-chi.vercel.app> (Vercel; `pirate-battle.vercel.app` belongs to another project)
 - **Estimate:** 16 working days, see [ROADMAP.md](docs/planning/ROADMAP.md#1-estimate)
@@ -29,18 +36,20 @@ None. The app runs entirely in the browser; ranking and history are served by MS
 
 ## Commands
 
-| Command               | What it does                                                |
-| --------------------- | ----------------------------------------------------------- |
-| `npm run dev`         | Sync assets, then development server with MSW               |
-| `npm run build`       | Sync assets, typecheck, optimised production build          |
-| `npm run preview`     | Serve the production build locally                          |
-| `npm run lint`        | ESLint with zero warnings, including layer boundaries       |
-| `npm run typecheck`   | TypeScript in strict mode                                   |
-| `npm run test`        | Unit tests (Vitest)                                         |
-| `npm run e2e`         | Build, preview and run Playwright (desktop + mobile)        |
-| `npm run e2e:report`  | Open the last HTML report                                   |
-| `npm run format`      | Prettier on the whole repository                            |
-| `npm run assets:sync` | Copy runtime assets from `assets/` to `public/game-assets/` |
+| Command               | What it does                                                                    |
+| --------------------- | ------------------------------------------------------------------------------- |
+| `npm run dev`         | Sync assets, then development server with MSW                                   |
+| `npm run build`       | Sync assets, typecheck, optimised production build                              |
+| `npm run preview`     | Serve the production build locally                                              |
+| `npm run lint`        | ESLint with zero warnings, including layer boundaries                           |
+| `npm run typecheck`   | TypeScript in strict mode                                                       |
+| `npm run test`        | Unit tests (Vitest)                                                             |
+| `npm run e2e`         | Build, preview and run Playwright (desktop + mobile)                            |
+| `npm run e2e:report`  | Open the last HTML report                                                       |
+| `npm run format`      | Prettier on the whole repository                                                |
+| `npm run assets:sync` | Copy runtime assets from `assets/` to `public/game-assets/`                     |
+| `npm run perf:match`  | Record FPS, p95 frame time and entities over a 3-minute match (needs `preview`) |
+| `npm run perf:memory` | Five start, play and leave cycles with heap readings (needs `preview`)          |
 
 ## Controls
 

@@ -2,7 +2,7 @@
 
 Pirate Battle is a top-down 2D naval shooter built with React, strict TypeScript and PixiJS. This file is the overview and index. The reasoning behind each choice is in [docs/architecture/DECISIONS.md](docs/architecture/DECISIONS.md); the rules for writing code are in [docs/process/CODE_STANDARDS.md](docs/process/CODE_STANDARDS.md).
 
-> Status: design baseline written before implementation (phase P0). Sections marked _(planned)_ describe the agreed design and become _(implemented)_ as each roadmap item lands. The challenge asks this file to cover the React/PixiJS integration, simulation loop, collisions, resource management, local persistence, ranking and history integration, limitations and balancing decisions; each has a section below.
+> Status: describes the delivered code. It began as the design baseline in phase P0; every section is now implemented. The challenge asks this file to cover the React/PixiJS integration, simulation loop, collisions, resource management, local persistence, ranking and history integration, limitations and balancing decisions; each has a section below. Decisions with their reasons are in [docs/architecture/DECISIONS.md](docs/architecture/DECISIONS.md).
 
 ## 1. Big picture
 
@@ -73,7 +73,7 @@ assets/                   upstream challenge assets, read-only (see docs/challen
 
 Import rules per layer: [CODE_STANDARDS.md §2](docs/process/CODE_STANDARDS.md). ESLint enforces them. Presentation never imports infrastructure: React query hooks call ports from `application/ports/` (leaderboard, history, match records, storage), and `app/` injects the Axios and localStorage implementations through a services context (decision D22). Mocks depend only on `contracts` and `shared`, so they behave like an independent fake server.
 
-## 3. React and PixiJS integration _(partly implemented)_
+## 3. React and PixiJS integration _(implemented)_
 
 - _(implemented)_ `presentation/pixi/stage/game-host.ts` creates the `GameHost`: it owns the Pixi `Application`, the world container and its draw layers (`stage-layers.ts`), the letterbox fit and pointer mapping (`viewport-fit.ts`, pure and unit-tested) and a `Disposer`. Whatever attaches to the ticker or stage registers with `host.onDestroy`, so it is detached before Pixi destroys them, whichever React cleanup runs first. The match screen mounts it through `useGameHost(containerRef, options)`.
 - _(implemented)_ **Strict Mode safety:** Pixi v8 init is async. `shared/lifecycle/async-resource.ts` creates the host; if React releases it before init resolves, the host is destroyed as soon as init finishes. Mount → unmount → mount therefore leaves exactly one canvas and one ticker (AR-08: unit test, plus an E2E that holds Pixi's renderer chunk, leaves while init is pending and checks that exactly one game canvas stays attached; it fails if the release path stops destroying the host).
@@ -143,4 +143,19 @@ With `?test=1` `src/testing/test-bridge.ts` exposes `window.__pirateBattle` with
 
 ## 11. Balancing decisions and limitations
 
-Default numbers and their reasoning are in [docs/planning/GDD.md](docs/planning/GDD.md). Known limitations are listed in [docs/planning/ROADMAP.md](docs/planning/ROADMAP.md) under "Known debt" and will be summarised here at delivery.
+Every number lives in `src/content/gameplay/` (SC-07); defaults and their reasons are in [docs/planning/GDD.md](docs/planning/GDD.md). The choices that shape a match:
+
+- **Front cannon against broadsides.** The front cannon is accurate and quick (20 damage, 0.5 s) but needs the bow on target; each broadside fires three balls (15 each) with its own 1.6 s cooldown, so turning side-on and alternating sides pays off against packs.
+- **Two threats.** Chasers (30 health, fast) ram for 25 and sink themselves without giving a point (GP-20); Shooters (50 health, slower) keep 300 px away and fire. The first two spawns are one of each, so every match shows both (GP-10).
+- **Pressure grows by count, not by stats.** One enemy every spawn interval, at least 450 px from the player, up to 14 alive; past the cap, spawns wait.
+- **Time is active play.** Pauses never count (D42), and the result's duration is the same step count.
+- **Open:** a test pilot that only turns and holds the front cannon survives a 120 s match and sinks about 39 enemies (GDD §12). The game is winnable without moving; tuning (Shooter range or health, weaving Chasers, a slower front cannon) waits for the owner's call.
+
+Known limitations:
+
+- The ranking and history server is MSW in the browser: data belongs to one browser profile, and other captains are fixtures. Clearing site data or **Reset Data** starts over.
+- One player per device, identified by a random id; renaming the captain does not rename matches already recorded.
+- Phones play in landscape only; portrait pauses with a prompt (D15, D52). Multi-touch is tested through pointer events in an emulated phone, not on real hardware.
+- Enemy ships do not collide with each other, so packs can overlap.
+- Playwright runs on Chromium only, and visual baselines are rendered on Linux, so other systems skip `visual.spec.ts`.
+- Performance was measured on one machine (`docs/reports/PERFORMANCE.md`); the Pixi chunk is over 500 kB minified and loads only when a match starts.

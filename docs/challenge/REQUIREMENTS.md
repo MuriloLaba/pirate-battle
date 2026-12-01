@@ -8,14 +8,14 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 
 | ID    | Requirement                                                      | Acceptance check                                                           | Backlog    | Status |
 | ----- | ---------------------------------------------------------------- | -------------------------------------------------------------------------- | ---------- | ------ |
-| ST-01 | React for interface and menus                                    | All menus, forms, panels, dialogs are React components                     | P0.1, P4   | wip    |
+| ST-01 | React for interface and menus                                    | All menus, forms, panels, dialogs are React components                     | P0.1, P4   | done   |
 | ST-02 | TypeScript strict mode                                           | `strict: true` plus `noUncheckedIndexedAccess`; `npm run typecheck` clean  | P0.1       | done   |
 | ST-03 | PixiJS renders the game                                          | Arena, ships, projectiles, effects, overhead bars are Pixi display objects | P1.6, P3   | done   |
-| ST-04 | TanStack Query for remote ranking/history state                  | All ranking/history reads and the record write go through Query            | P5.3, P5.4 | todo   |
-| ST-05 | Axios as HTTP client                                             | Single Axios instance used by every API call                               | P0.4, P5.1 | todo   |
-| ST-06 | MSW mocks the APIs                                               | Handlers serve every endpoint in dev, tests and published build            | P0.4, P6   | todo   |
-| ST-07 | Playwright for E2E and visual regression                         | `npm run e2e` runs the suite; baselines versioned                          | P0.5, P7   | wip    |
-| ST-08 | Single-player, fully in the browser; gameplay and settings local | No backend besides MSW; options in localStorage                            | P0, P4.4   | todo   |
+| ST-04 | TanStack Query for remote ranking/history state                  | All ranking/history reads and the record write go through Query            | P5.3, P5.4 | done   |
+| ST-05 | Axios as HTTP client                                             | Single Axios instance used by every API call                               | P0.4, P5.1 | done   |
+| ST-06 | MSW mocks the APIs                                               | Handlers serve every endpoint in dev, tests and published build            | P0.4, P6   | done   |
+| ST-07 | Playwright for E2E and visual regression                         | `npm run e2e` runs the suite; baselines versioned                          | P0.5, P7   | done   |
+| ST-08 | Single-player, fully in the browser; gameplay and settings local | No backend besides MSW; options in localStorage                            | P0, P4.4   | done   |
 
 ## GP: Gameplay (§2)
 
@@ -44,7 +44,7 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 | GP-21 | Match ends on time up or player health zero                                                             | E2E 6                            | P2.9             | done   |
 | GP-22 | End stops movement, attacks, damage, spawns and scoring                                                 | E2E 6                            | P2.9             | done   |
 | GP-23 | Restart creates a fresh match (health, score, timer, entities reset)                                    | E2E 6                            | P2.9, P3.6       | done   |
-| GP-24 | Health shown above player and each enemy                                                                | Visual baseline (arena)          | P3.2             | wip    |
+| GP-24 | Health shown above player and each enemy                                                                | Visual baseline (arena)          | P3.2             | done   |
 | GP-25 | HUD shows score and remaining time                                                                      | E2E 6                            | P4.5             | done   |
 | GP-26 | Manual pause, and automatic pause on blur or hidden tab                                                 | E2E 7                            | P2.10            | done   |
 | GP-27 | While paused: timer, cooldowns, simulation frozen                                                       | E2E 7                            | P1.4, P2.10      | done   |
@@ -64,27 +64,27 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 | SC-06 | Match History: date, score, duration, end reason, pagination                                           | E2E 10                          | P5.6       | done   |
 | SC-07 | Typed, central gameplay config covering every listed parameter; balancing needs no system logic change | Code review: one config module  | P1.2       | done   |
 | SC-08 | Spawn interval positive with documented limits                                                         | README + unit test on validator | P1.2, P4.4 | done   |
-| SC-09 | Each match uses a config snapshot taken at start                                                       | Unit test                       | P1.2, P2.9 | wip    |
+| SC-09 | Each match uses a config snapshot taken at start                                                       | Unit test                       | P1.2, P2.9 | done   |
 | SC-10 | Reload or leaving combat ends the match; abandoned match not recorded                                  | E2E 9                           | P2.9, P5.4 | done   |
 | SC-11 | Persist options and last completed result locally                                                      | E2E 1, E2E 8                    | P4.4, P4.6 | done   |
-| SC-12 | UI, code identifiers and solution docs in English                                                      | Review                          | all        | todo   |
+| SC-12 | UI, code identifiers and solution docs in English                                                      | Review                          | all        | done   |
 | SC-13 | Menu visual identity coherent with game assets                                                         | Visual baseline                 | P4.1       | done   |
 
 ## AR: PixiJS and architecture (§4)
 
 | ID    | Requirement                                                                                           | Acceptance check                                       | Backlog    | Status |
 | ----- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ---------- | ------ |
-| AR-01 | Pixi for arena, ships, projectiles, effects, ship indicators; React for menus, forms, panels, dialogs | Review                                                 | P3, P4     | todo   |
-| AR-02 | Separation of game rules, rendering, input and UI state                                               | Lint layer boundaries pass                             | P0.2, P0.3 | wip    |
+| AR-01 | Pixi for arena, ships, projectiles, effects, ship indicators; React for menus, forms, panels, dialogs | Review                                                 | P3, P4     | done   |
+| AR-02 | Separation of game rules, rendering, input and UI state                                               | Lint layer boundaries pass                             | P0.2, P0.3 | done   |
 | AR-03 | Time-based simulation independent of frame rate                                                       | Unit: same result at 30/60/144 Hz                      | P1.4       | done   |
-| AR-04 | UI synced without React render each frame                                                             | React Profiler check, documented                       | P1.4, P4.5 | todo   |
+| AR-04 | UI synced without React render each frame                                                             | React Profiler check, documented                       | P1.4, P4.5 | done   |
 | AR-05 | Textures loaded and reused, failures handled before combat starts                                     | E2E 2                                                  | P1.7       | done   |
-| AR-06 | Canvas fits screen and pixel density, keeps aspect, input coordinates and arena limits                | E2E 9 (mobile), unit on mapping                        | P1.6       | wip    |
-| AR-07 | Listeners, ticker, timers, entities and resources released on exit or restart                         | Memory report (PF-03)                                  | P1.6, P3.6 | wip    |
+| AR-06 | Canvas fits screen and pixel density, keeps aspect, input coordinates and arena limits                | E2E 9 (mobile), unit on mapping                        | P1.6       | done   |
+| AR-07 | Listeners, ticker, timers, entities and resources released on exit or restart                         | Memory report (PF-03)                                  | P1.6, P3.6 | done   |
 | AR-08 | Correct init and teardown under React Strict Mode                                                     | Dev runs in Strict Mode; no duplicate canvas or ticker | P1.6       | done   |
 | AR-09 | Continuous combat state lives in the simulation                                                       | Review                                                 | P1.3       | done   |
-| AR-10 | Movement, combat, collision and enemy rules written by us (no physics engine)                         | Review                                                 | P2         | todo   |
-| AR-11 | `ARCHITECTURE.md` describes main decisions                                                            | File complete                                          | P8.3       | todo   |
+| AR-10 | Movement, combat, collision and enemy rules written by us (no physics engine)                         | Review                                                 | P2         | done   |
+| AR-11 | `ARCHITECTURE.md` describes main decisions                                                            | File complete                                          | P8.3       | done   |
 
 ## DA: Ranking and history (§5)
 
@@ -117,7 +117,7 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 | MS-09 | Way to select scenarios and reset initial state                                  | E2E uses it; README documents it | P6.3       | done   |
 | MS-10 | Randomness and latency controlled in tests                                       | Seeded scenarios                 | P6.3       | done   |
 | MS-11 | Mocks work in the published build                                                | Deployed URL check               | P0.4, P8.5 | wip    |
-| MS-12 | Confirmed records and pending sends persisted locally                            | E2E 11                           | P5.4, P6.1 | todo   |
+| MS-12 | Confirmed records and pending sends persisted locally                            | E2E 11                           | P5.4, P6.1 | done   |
 
 ## UI: Interface, assets, accessibility (§7)
 
@@ -130,7 +130,7 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 | UI-05 | Keyboard navigation in menus, visible focus, dialog focus control                    | E2E 1                 | P4.7       | done   |
 | UI-06 | Labels, adequate contrast, accessible error messages                                 | Axe check in E2E      | P4.7       | done   |
 | UI-07 | Score, time and match state exposed semantically, no per-frame announcements         | E2E reads live region | P4.7       | done   |
-| UI-08 | Game keys captured only while gameplay context is active                             | E2E 9                 | P1.5       | wip    |
+| UI-08 | Game keys captured only while gameplay context is active                             | E2E 9                 | P1.5       | done   |
 
 ## TE: Playwright (§8)
 
@@ -159,21 +159,21 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 
 | ID    | Requirement                                                                  | Acceptance check              | Backlog    | Status |
 | ----- | ---------------------------------------------------------------------------- | ----------------------------- | ---------- | ------ |
-| PF-01 | 60 FPS target in optimized build on documented reference machine             | Report                        | P8.1       | todo   |
-| PF-02 | Record FPS, p95 frame time and entity count over a 3-minute match            | Report with data              | P8.1       | todo   |
-| PF-03 | Memory after 5 start/play/exit cycles, investigate continuous growth         | Heap snapshots in report      | P8.2       | todo   |
-| PF-04 | Profiling evidence: hardware, browser, resolution, match config, limitations | `docs/reports/PERFORMANCE.md` | P8.1, P8.2 | todo   |
+| PF-01 | 60 FPS target in optimized build on documented reference machine             | Report                        | P8.1       | done   |
+| PF-02 | Record FPS, p95 frame time and entity count over a 3-minute match            | Report with data              | P8.1       | done   |
+| PF-03 | Memory after 5 start/play/exit cycles, investigate continuous growth         | Heap snapshots in report      | P8.2       | done   |
+| PF-04 | Profiling evidence: hardware, browser, resolution, match config, limitations | `docs/reports/PERFORMANCE.md` | P8.1, P8.2 | done   |
 
 ## DL: Delivery (§10, §11)
 
 | ID    | Requirement                                                                                                                                                                                  | Acceptance check                                                                                                          | Backlog    | Status |
 | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ---------- | ------ |
-| DL-01 | Time estimate given before starting                                                                                                                                                          | Estimate written in [ROADMAP.md](../planning/ROADMAP.md) "Estimate"; the owner sends it to Jungle Gaming before P0 starts | P0         | wip    |
-| DL-02 | Repo has source, lockfile, assets, mocks, fixtures, tests                                                                                                                                    | Clean checkout check                                                                                                      | P8.5       | todo   |
+| DL-01 | Time estimate given before starting                                                                                                                                                          | Estimate written in [ROADMAP.md](../planning/ROADMAP.md) "Estimate"; the owner sends it to Jungle Gaming before P0 starts | P0         | done   |
+| DL-02 | Repo has source, lockfile, assets, mocks, fixtures, tests                                                                                                                                    | Clean checkout check                                                                                                      | P8.5       | done   |
 | DL-03 | Public, working deploy that matches the code and runs the mocks; works on open and reload                                                                                                    | Deployed URL check                                                                                                        | P0.6, P8.5 | wip    |
-| DL-04 | README: setup, env vars, controls, gameplay config, network scenarios select and reset, commands, how to reproduce failures                                                                  | File complete                                                                                                             | P8.3       | todo   |
+| DL-04 | README: setup, env vars, controls, gameplay config, network scenarios select and reset, commands, how to reproduce failures                                                                  | File complete                                                                                                             | P8.3       | done   |
 | DL-05 | Scripts for dev, build, preview, lint, typecheck, Playwright                                                                                                                                 | `package.json`                                                                                                            | P0.1       | done   |
-| DL-06 | ARCHITECTURE: React/Pixi integration, sim loop, collisions, resources, local persistence, ranking/history integration (contracts, cache, pending recovery), limitations, balancing decisions | File complete                                                                                                             | P8.3       | todo   |
+| DL-06 | ARCHITECTURE: React/Pixi integration, sim loop, collisions, resources, local persistence, ranking/history integration (contracts, cache, pending recovery), limitations, balancing decisions | File complete                                                                                                             | P8.3       | done   |
 | DL-07 | Test and profiling reports included                                                                                                                                                          | `docs/reports/`                                                                                                           | P8.1, P8.5 | todo   |
 | DL-08 | Runs from a clean checkout with no private services                                                                                                                                          | CI from scratch                                                                                                           | P0.6       | wip    |
-| DL-09 | No unhandled console errors during expected flows                                                                                                                                            | E2E fixture fails on console error                                                                                        | P7.1       | wip    |
+| DL-09 | No unhandled console errors during expected flows                                                                                                                                            | E2E fixture fails on console error                                                                                        | P7.1       | done   |
