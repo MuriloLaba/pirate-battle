@@ -120,6 +120,22 @@ This project was built with an AI coding agent, and every commit it wrote says s
 - **What the agent did:** wrote the code, the unit and Playwright tests and the documentation, one backlog slice per pull request, from the challenge text, the requirements list and the code standards; proposed the decisions recorded in [DECISIONS.md](docs/architecture/DECISIONS.md); ran the checks and the performance and memory measurements.
 - **What the owner did:** set the plan, the slice order, the code standards and the branch workflow; made the calls the agent could not (asset use and publication, balancing, the E2E spec); reviewed and merged every pull request into `package` and promoted it to `main`; and played the published build, reporting the fixes in the last pull request (clearer Options messages, the notice for failing network scenarios).
 
+### What it cost
+
+Everything was built in one Claude Code session with Claude Opus 5.5, from 2026-11-30 14:28 to 2026-12-01 13:34 (UTC−3). The token counts below are summed from that session's transcript, one count per model response.
+
+| Tokens                         |           Count | At API list price (Opus 5.5) |
+| ------------------------------ | --------------: | ---------------------------: |
+| Output (code, docs, reasoning) |       1 091 900 |       $21.84 (at $20 per 1M) |
+| Cache writes                   |       2 441 502 |   $19.53 (at $8 per 1M, 1 h) |
+| Cache reads (context re-read)  |     223 730 963 |     $44.75 (at $0.20 per 1M) |
+| Uncached input                 |           2 114 |         $0.01 (at $4 per 1M) |
+| **Total**                      | **227 266 479** |                    **≈ $86** |
+
+- **Money actually spent:** none beyond the owner's Claude Pro subscription. Extra usage is turned off on the account, so the work ran inside the plan's usage limits and nothing was billed per token. The $86 is what the same tokens would cost on the Claude API; with 5-minute cache writes it would be about $79.
+- **Not counted:** calls to the advisor model, which are not in the transcript.
+- **Other services:** free tiers only. GitHub (public repository and Actions) and Vercel (Hobby plan) cost nothing.
+
 ## Assets and credits
 
 Game art and sounds come from the challenge repository; see [CREDITS.md](CREDITS.md).
