@@ -2,7 +2,7 @@
 
 A top-down 2D naval shooter built with React, strict TypeScript and PixiJS, with ranking and match history served by REST APIs mocked with MSW. This is a solution to the [Jungle Gaming game developer challenge](docs/challenge/CHALLENGE.md).
 
-> **Status:** every gameplay rule is in, with its feedback: the player ship sails, collides and fires its three weapons; Chasers ram and Shooters close in and fire, spawning from the margin every 3 s; shots flash and trail, hits splinter, misses splash, sunk ships explode and go under, damaged ships burn, and every event has a sound (`M` mutes); the match ends when the time runs out or the ship sinks, with the score on screen and Play again; Esc / P, window blur and a hidden tab pause it. Keyboard only for now (see Controls); touch buttons, menus, options, the styled HUD, ranking and history arrive with P4 to P6. Sections marked _(pending)_ are filled in as the matching roadmap item lands.
+> **Status:** every gameplay rule is in, with its feedback: the player ship sails, collides and fires its three weapons; Chasers ram and Shooters close in and fire, spawning from the margin every 3 s; shots flash and trail, hits splinter, misses splash, sunk ships explode and go under, damaged ships burn, and every event has a sound (`M` mutes); the match ends when the time runs out or the ship sinks, with the score on screen and Play again; Esc / P, window blur and a hidden tab pause it. The game opens on a main menu drawn from the atlas, with the controls, a sound toggle and Options, where the session time and spawn time are checked as they are typed and kept on this device; mute is kept too. Keyboard only for now (see Controls); touch buttons, the styled HUD and result screen, ranking and history arrive with P4 to P6. Sections marked _(pending)_ are filled in as the matching roadmap item lands.
 
 - **Live demo:** <https://pirate-battle-chi.vercel.app> (Vercel; `pirate-battle.vercel.app` belongs to another project)
 - **Estimate:** 16 working days, see [ROADMAP.md](docs/planning/ROADMAP.md#1-estimate)
@@ -61,6 +61,8 @@ All gameplay numbers live in one typed config (`src/content/gameplay/`); default
 | ----------------- | ------- | ---------------------- |
 | Game session time | 120 s   | 60 to 180 s, step 10 s |
 | Enemy spawn time  | 3 s     | 1 to 10 s, step 0.5 s  |
+
+A value outside the limits or off the step is refused with the rule it breaks, and Save stays disabled until both values are valid. Saved options are kept in localStorage (`pirate-battle/v1/options`) and apply to every match started afterwards; a match already running keeps the values it started with.
 
 ## Network scenarios _(pending, P6.3)_
 

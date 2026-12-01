@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 
 import type { EndReason } from '../../../../domain/match/match-state';
-import { useFocusOnOpen } from './use-focus-on-open';
+import { useFocusOnOpen } from '../../hooks/use-focus-on-open';
 
 const endTitle: Readonly<Record<EndReason, string>> = {
   'time-up': "Time's up!",

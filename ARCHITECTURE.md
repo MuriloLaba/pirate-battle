@@ -52,7 +52,8 @@ src/
     match/                MatchSession (create, restart, abandon), FixedStepLoop, MatchStatus store, event fan-out
     audio/                match audio (event and status cues, ambience), cue player, sound settings
     pause/                PauseController (manual, blur, visibility)
-    options/              OptionsService (load, validate, save)
+    options/              options store (load, validate, save, notify)
+    storage/              stored records: versioned key, schema, defaults, migration (D50)
     records/              RecordOutbox (pending records, idempotent submit, retry)
     ports/                StoragePort, ClockPort, MatchRecordsPort, ...
   infrastructure/
@@ -62,7 +63,7 @@ src/
     audio/                sound player
   presentation/
     pixi/                 stage/ (GameHost, viewport fit, ticker clock), assets/, arena/, ship/, projectile/, effect/, overlay/, sync/
-    react/                screens/<screen>/, components/, hooks/, queries/, a11y/
+    react/                routing/, ui-kit/, screens/<screen>/, components/, hooks/, queries/, a11y/
   mocks/                  MSW: browser worker, handlers/, fixtures/, db/, scenarios/
   testing/                instrumentation bridge (seed, manual clock, probes), inert unless enabled
 e2e/                      Playwright specs, fixtures, page objects, visual baselines
@@ -79,6 +80,7 @@ Import rules per layer: [CODE_STANDARDS.md §2](docs/process/CODE_STANDARDS.md).
 - _(implemented)_ The ticker does not run while sprites load; it starts with the match (D30). `presentation/react/screens/match/use-match-session.ts` creates the `MatchSession` once the host and every texture are ready.
 - React renders the match screen once. HUD widgets subscribe to the match status store (`application/match/match-status.ts`) with `useSyncExternalStore`; the store emits only when a display value changes (phase, pause reason, score, whole seconds, end reason), so React renders at most a few times per second (AR-04, D44).
 - _(implemented)_ Feedback (P3.3 to P3.5): the match session fans its domain events out by type (`application/match/match-events.ts`, D08). `presentation/pixi/effect/event-effects.ts` maps events to effects (flash, burst, splinters, splash, dust, explosion, sinking hull) that run on match time (D46); ship views add flames and the player's wreck, cannonball views a trail. `application/audio/match-audio.ts` maps the same events, plus start, pause, resume and the time warning from the status store, to sound cues (D47).
+- _(implemented)_ Screens are routed in memory by `presentation/react/routing/ScreenRouter.tsx` from a registry keyed by route (D48); the match screen is a lazy chunk. The menus use the atlas UI kit (`presentation/react/ui-kit/`, D49).
 - Menus, dialogs, Options, Result and Captain's Log are React only; Pixi is not mounted outside the match screen.
 
 ## 4. Simulation loop _(implemented)_
@@ -109,9 +111,11 @@ Import rules per layer: [CODE_STANDARDS.md §2](docs/process/CODE_STANDARDS.md).
 - _(implemented)_ Sounds are fetched and decoded once by the Web Audio player and reused; a sound that fails to load is skipped quietly (D47).
 - _(implemented)_ Stage resize: the world has a fixed logical size; the stage is scaled to fit the viewport (letterbox), with renderer resolution set from `devicePixelRatio` (capped). Pointer coordinates go through the inverse transform, so input and arena limits stay correct at any size (AR-06).
 
-## 7. Local persistence _(planned)_
+## 7. Local persistence _(partly implemented)_
 
-Versioned keys in localStorage, each read through a schema with defaults and a migration step: `pirate-battle/v1/options`, `.../last-result`, `.../player`, `.../pending-records`, and the mock database `.../mock-db` with `.../mock-scenario`. A corrupt value falls back to defaults and never crashes the app.
+Versioned keys in localStorage, each read through a schema with defaults and a migration step: `pirate-battle/v1/options`, `.../sound`, `.../last-result`, `.../player`, `.../pending-records`, and the mock database `.../mock-db` with `.../mock-scenario`. A corrupt value falls back to defaults and never crashes the app.
+
+_(implemented)_ `application/storage/stored-record.ts` reads and writes one key through the `KeyValueStorage` port (D50); `infrastructure/storage/browser-key-value-storage.ts` wraps localStorage and swallows its errors (private mode, full quota). Options (`application/options/options-store.ts`) and mute (`application/audio/stored-sound-settings.ts`) are stored; the keys live in `application/storage/storage-keys.ts`.
 
 ## 8. Ranking and history integration _(planned)_
 

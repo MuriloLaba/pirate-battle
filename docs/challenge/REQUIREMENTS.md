@@ -8,7 +8,7 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 
 | ID    | Requirement                                                      | Acceptance check                                                           | Backlog    | Status |
 | ----- | ---------------------------------------------------------------- | -------------------------------------------------------------------------- | ---------- | ------ |
-| ST-01 | React for interface and menus                                    | All menus, forms, panels, dialogs are React components                     | P0.1, P4   | todo   |
+| ST-01 | React for interface and menus                                    | All menus, forms, panels, dialogs are React components                     | P0.1, P4   | wip    |
 | ST-02 | TypeScript strict mode                                           | `strict: true` plus `noUncheckedIndexedAccess`; `npm run typecheck` clean  | P0.1       | done   |
 | ST-03 | PixiJS renders the game                                          | Arena, ships, projectiles, effects, overhead bars are Pixi display objects | P1.6, P3   | done   |
 | ST-04 | TanStack Query for remote ranking/history state                  | All ranking/history reads and the record write go through Query            | P5.3, P5.4 | todo   |
@@ -56,19 +56,19 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 
 | ID    | Requirement                                                                                            | Acceptance check                | Backlog    | Status |
 | ----- | ------------------------------------------------------------------------------------------------------ | ------------------------------- | ---------- | ------ |
-| SC-01 | Main menu: Play, Options, control instructions, Ranking and Match History tabs                         | E2E 1, visual baseline          | P4.3       | todo   |
-| SC-02 | Options: Game session time and Enemy spawn time with validation, save, persistence after refresh       | E2E 1                           | P4.4       | todo   |
+| SC-01 | Main menu: Play, Options, control instructions, Ranking and Match History tabs                         | E2E 1, visual baseline          | P4.3       | wip    |
+| SC-02 | Options: Game session time and Enemy spawn time with validation, save, persistence after refresh       | E2E 1                           | P4.4       | done   |
 | SC-03 | Match screen: Pixi arena, HUD, controls, pause                                                         | E2E 3                           | P4.5       | todo   |
 | SC-04 | Result: total score, time played, end reason, record status, Play Again, Main Menu                     | E2E 8, visual baseline          | P4.6       | todo   |
 | SC-05 | Ranking: position, player identity, score, pagination                                                  | E2E 10                          | P5.6       | todo   |
 | SC-06 | Match History: date, score, duration, end reason, pagination                                           | E2E 10                          | P5.6       | todo   |
 | SC-07 | Typed, central gameplay config covering every listed parameter; balancing needs no system logic change | Code review: one config module  | P1.2       | done   |
-| SC-08 | Spawn interval positive with documented limits                                                         | README + unit test on validator | P1.2, P4.4 | wip    |
+| SC-08 | Spawn interval positive with documented limits                                                         | README + unit test on validator | P1.2, P4.4 | done   |
 | SC-09 | Each match uses a config snapshot taken at start                                                       | Unit test                       | P1.2, P2.9 | wip    |
 | SC-10 | Reload or leaving combat ends the match; abandoned match not recorded                                  | E2E 9                           | P2.9, P5.4 | wip    |
-| SC-11 | Persist options and last completed result locally                                                      | E2E 1, E2E 8                    | P4.4, P4.6 | todo   |
+| SC-11 | Persist options and last completed result locally                                                      | E2E 1, E2E 8                    | P4.4, P4.6 | wip    |
 | SC-12 | UI, code identifiers and solution docs in English                                                      | Review                          | all        | todo   |
-| SC-13 | Menu visual identity coherent with game assets                                                         | Visual baseline                 | P4.1       | todo   |
+| SC-13 | Menu visual identity coherent with game assets                                                         | Visual baseline                 | P4.1       | wip    |
 
 ## AR: PixiJS and architecture (§4)
 
@@ -127,7 +127,7 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 | UI-02 | Works on desktop and mobile, usable touch controls, no clipping of arena or HUD      | E2E mobile project    | P4.8       | todo   |
 | UI-03 | Supported mobile orientation defined; layout adapts to resize without changing rules | E2E 9                 | P4.8       | todo   |
 | UI-04 | Visible loading progress for match assets                                            | E2E 2                 | P1.7, P4.5 | wip    |
-| UI-05 | Keyboard navigation in menus, visible focus, dialog focus control                    | E2E 1                 | P4.7       | todo   |
+| UI-05 | Keyboard navigation in menus, visible focus, dialog focus control                    | E2E 1                 | P4.7       | wip    |
 | UI-06 | Labels, adequate contrast, accessible error messages                                 | Axe check in E2E      | P4.7       | todo   |
 | UI-07 | Score, time and match state exposed semantically, no per-frame announcements         | E2E reads live region | P4.7       | todo   |
 | UI-08 | Game keys captured only while gameplay context is active                             | E2E 9                 | P1.5       | wip    |

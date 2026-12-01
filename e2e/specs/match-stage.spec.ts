@@ -9,6 +9,7 @@ import {
 } from '../support/test-bridge';
 
 const SPRITES = '**/game-assets/png/**';
+const MENU_ART = /\/ui\/(menu|controls)\//;
 /** Loading every sprite is network-bound; under parallel test load it can take several seconds. */
 const LOADING_TIMEOUT_MS = 20_000;
 
@@ -103,7 +104,8 @@ test.describe('match stage', () => {
   test('a second match reuses the loaded textures (AR-05)', async ({ page, context }) => {
     let requests = 0;
     await context.route(SPRITES, async (route: Route) => {
-      requests += 1;
+      // Menu art is the stylesheet's, fetched the first time a state shows (D49); not a texture.
+      if (!MENU_ART.test(route.request().url())) requests += 1;
       await route.continue();
     });
     await page.goto('/');

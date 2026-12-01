@@ -1,0 +1,149 @@
+/* The main menu (P4.3): title and actions on the left, controls and sound on the right; a single
+   compact column when the screen is short (phones held sideways, UI-04). */
+.menu-screen,
+.options-screen,
+.captains-log-screen {
+  height: 100%;
+  overflow: auto;
+}
+
+.menu-screen:focus,
+.options-screen:focus,
+.captains-log-screen:focus {
+  outline: none;
+}
+
+.menu-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+  gap: 1.5rem 2.5rem;
+  align-items: start;
+}
+
+.menu-panel__main,
+.menu-panel__side {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+}
+
+.menu-panel__tagline {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.menu-panel__actions,
+.menu-panel__log {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: stretch;
+}
+
+.menu-panel__log {
+  grid-auto-flow: column;
+}
+
+/* The controls list (UI-05): action on the left, its keys on the right. */
+.controls-help {
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.controls-help caption {
+  padding-bottom: 0.3rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.controls-help th {
+  padding: 0.15rem 0.75rem 0.15rem 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.controls-help td {
+  padding: 0.15rem 0;
+  white-space: nowrap;
+}
+
+.controls-help kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0.05rem 0.35rem;
+  border: 1px solid #8a6a43;
+  border-radius: 0.25rem;
+  background: rgb(0 0 0 / 30%);
+  font: inherit;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* Shared title for the menus' panels. */
+.screen-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.8rem;
+  text-align: center;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.screen-loading {
+  display: grid;
+  height: 100%;
+  margin: 0;
+  place-items: center;
+}
+
+@media (max-width: 720px) {
+  .menu-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-height: 500px) {
+  .menu-screen .scene-backdrop {
+    padding: 0.25rem;
+  }
+
+  .menu-panel {
+    gap: 0.5rem 1.5rem;
+    border-width: 24px 22px;
+    padding: 0 0.5rem;
+  }
+
+  .menu-panel__main,
+  .menu-panel__side {
+    gap: 0.4rem;
+  }
+
+  .controls-help {
+    font-size: 0.8rem;
+  }
+
+  .controls-help th,
+  .controls-help td {
+    padding-block: 0.05rem;
+  }
+
+  .menu-panel .title-banner img {
+    width: min(14rem, 40vw);
+  }
+
+  .menu-panel__main > .ui-note {
+    display: none;
+  }
+
+  .menu-panel .game-button--secondary {
+    min-height: 2.5rem;
+    border-width: 12px 20px;
+  }
+
+  .menu-panel .game-button:not(.game-button--secondary) {
+    min-height: 3.25rem;
+    border-width: 16px 26px;
+    font-size: 1.2rem;
+  }
+}

@@ -43,8 +43,7 @@
   accent-color: #ffd36b;
 }
 
-.match-overlay__button,
-.match-screen__button {
+.match-overlay__button {
   min-height: 2.75rem;
   padding: 0.5rem 1.25rem;
   border: 2px solid #f6e7c8;
@@ -61,6 +60,13 @@
   right: 0.75rem;
   display: flex;
   gap: 0.5rem;
+}
+
+/* The corner's kit buttons stay small over the sea. */
+.match-screen__corner-button {
+  min-width: 0;
+  min-height: 2.75rem;
+  font-size: 0.85rem;
 }
 
 .match-overlay__title {
@@ -105,7 +111,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Dialogs take focus on their container when they open (use-focus-on-open.ts); buttons keep the ring. */
+/* Dialogs take focus on their container when they open (hooks/use-focus-on-open.ts); buttons keep the ring. */
 .match-overlay:focus {
   outline: none;
 }
