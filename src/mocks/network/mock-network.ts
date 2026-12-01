@@ -13,6 +13,9 @@ export interface MockNetwork {
   scenarioId(): NetworkScenarioId;
   scenario(): NetworkScenario;
   setScenario(id: NetworkScenarioId): void;
+  /** Ends this page's mock API: every later request fails, so nothing is stored before a reload. */
+  close(): void;
+  isClosed(): boolean;
   /** Fixtures for the scenario's data set, then every recorded match. */
   allRecords(): readonly MatchRecord[];
   /** True the first time a match id is seen, for scenarios that hang after the first write. */
@@ -27,6 +30,7 @@ export function createMockNetwork(
   seed: number,
 ): MockNetwork {
   let scenarioId = initialScenario;
+  let closed = false;
   const fixtures = new Map<MockDataset, readonly MatchRecord[]>();
   const written = new Set<string>();
   const fixturesFor = (dataset: MockDataset) => {
@@ -46,6 +50,10 @@ export function createMockNetwork(
     setScenario(id) {
       scenarioId = id;
     },
+    close() {
+      closed = true;
+    },
+    isClosed: () => closed,
     allRecords: () => [...fixturesFor(networkScenarios[scenarioId].dataset), ...db.records()],
     firstWriteOf(matchId) {
       if (written.has(matchId)) return false;

@@ -17,6 +17,8 @@ export async function applyScenario(
   route: MockRoute,
   page: number | null,
 ): Promise<Response | undefined> {
+  // A page about to reload into another scenario answers nothing more (see start-mock-server).
+  if (network.isClosed()) return HttpResponse.error();
   const scenario = network.scenario();
   const request = { route, page, random: network.random };
   await delay(scenario.latency(request));

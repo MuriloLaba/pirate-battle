@@ -41,6 +41,7 @@ Fill in when you start and delete the row when the item is merged. Two rows must
 | P4.1, P4.5, P4.7, P4.8            | Claude | `feat/match-ui`      | PR open, base `feat/menus`. The result is still the end panel without a record (P4.6 with P5)                                                                       |
 | P4.6, P5, P6                      | Claude | `feat/records`       | PR open, base `feat/match-ui`. Includes the E2E specs for areas 8 to 12 (part of P7.9 to P7.13)                                                                     |
 | P7                                | Claude | `feat/e2e-coverage`  | PR open, base `feat/records`. Spec `docs/specs/SPEC_E2E.md` written without prior approval; visual baselines rendered on Linux by CI                                |
+| P8                                | Claude | `feat/delivery`      | PR open, base `feat/e2e-coverage`. P8.4 waits on the licence name and authorship; P8.5 waits on the deploy check after `package` reaches `main`                     |
 
 ## 3. Backlog
 
@@ -144,7 +145,7 @@ Fill in when you start and delete the row when the item is merged. Two rows must
 | P8.2 | Memory over 5 start/play/exit cycles with heap snapshots; fix growth        | S    | PF-03               | ⬜    |
 | P8.3 | README and ARCHITECTURE complete, balancing and limitations                 | S    | DL-04, DL-06, AR-11 | ⬜    |
 | P8.4 | Asset credits and licences                                                  | S    | UI-01               | 🟡    |
-| P8.5 | Final deploy check from a clean checkout; reports in `docs/reports/`        | S    | DL-02, DL-03, DL-07 | ⬜    |
+| P8.5 | Final deploy check from a clean checkout; reports in `docs/reports/`        | S    | DL-02, DL-03, DL-07 | 🟡    |
 
 ## 4. Open questions for the project owner
 

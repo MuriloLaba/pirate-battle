@@ -51,6 +51,7 @@ export function createRecordsHandlers(network: MockNetwork): RequestHandler[] {
       if (!record.success || record.data.matchId !== params['matchId']) {
         return badRequest('Invalid match record.');
       }
+      if (network.isClosed()) return HttpResponse.error();
       const result: RecordMatchResponse = network.db.upsert(record.data);
       // MS-07: the match is stored, but this first answer never arrives; the resend finds it.
       if (network.scenario().hangAfterFirstWrite && network.firstWriteOf(record.data.matchId)) {

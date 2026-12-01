@@ -23,22 +23,22 @@ npm run perf:memory
 
 ## Reference environment
 
-| Item          | Value                                                                       |
-| ------------- | --------------------------------------------------------------------------- |
-| CPU           | Intel Core Ultra X7 358H, 16 logical cores                                  |
-| Memory        | 31 GB                                                                       |
-| GPU           | Intel Arc B390 (ANGLE, Direct3D 11), hardware WebGL 2                       |
-| OS            | Windows 11 (10.0.26300)                                                     |
-| Browser       | Chromium 159.0.8154.6, headless, driven by Playwright                       |
-| Viewport      | 1280 × 720, device pixel ratio 1                                            |
-| Build         | `vite build` output served by `vite preview`, the same bundle that is deployed |
+| Item     | Value                                                                          |
+| -------- | ------------------------------------------------------------------------------ |
+| CPU      | Intel Core Ultra X7 358H, 16 logical cores                                     |
+| Memory   | 31 GB                                                                          |
+| GPU      | Intel Arc B390 (ANGLE, Direct3D 11), hardware WebGL 2                          |
+| OS       | Windows 11 (10.0.26300)                                                        |
+| Browser  | Chromium 159.0.8154.6, headless, driven by Playwright                          |
+| Viewport | 1280 × 720, device pixel ratio 1                                               |
+| Build    | `vite build` output served by `vite preview`, the same bundle that is deployed |
 
 ## Frame rate over a 3-minute match (PF-01, PF-02)
 
 Each run plays a 180 s match in real time (the Pixi ticker, no manual clock) with keys pressed by a script. Frame times are the intervals between `requestAnimationFrame` callbacks. Entities are read from the test probe once a second: ships and cannonballs; effects are Pixi-only and not counted.
 
-| Profile | Setup                | Pilot                                     | Frames | Average FPS | p50 frame | p95 frame | p99 frame | Worst frame | Frames over 20 ms | Long animation frames |
-| ------- | -------------------- | ----------------------------------------- | -----: | ----------: | --------: | --------: | --------: | ----------: | ----------------: | --------------------: |
+| Profile | Setup                  | Pilot                                    | Frames | Average FPS | p50 frame | p95 frame | p99 frame | Worst frame | Frames over 20 ms | Long animation frames |
+| ------- | ---------------------- | ---------------------------------------- | -----: | ----------: | --------: | --------: | --------: | ----------: | ----------------: | --------------------: |
 | Default | 180 s, enemy every 3 s | turns to the nearest enemy, front cannon | 10 791 |        60.0 |   16.7 ms |   16.7 ms |   16.8 ms |     16.8 ms |                 0 |                     0 |
 | Stress  | 180 s, enemy every 1 s | sails in circles firing every gun        | 10 927 |        60.0 |   16.7 ms |   16.7 ms |   16.8 ms |     16.8 ms |                 0 |                     0 |
 
@@ -56,7 +56,7 @@ During the same runs a `MutationObserver` counted every DOM change React made in
 | Profile | HUD DOM changes | Per second | Frames per second |
 | ------- | --------------: | ---------: | ----------------: |
 | Default |             245 |       1.36 |                60 |
-| Stress  |             455 |        2.50 |                60 |
+| Stress  |             455 |       2.50 |                60 |
 
 The HUD changes about once or twice a second: when the clock passes a whole second, the score changes or health drops. It never changes once per frame. The status store only notifies when a displayed value changes (D44), and the stage is drawn by Pixi alone.
 

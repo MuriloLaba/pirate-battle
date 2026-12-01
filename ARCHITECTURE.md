@@ -135,7 +135,7 @@ The service worker file ships in `public/` and starts before React in every buil
 
 - **Data:** the mock database keeps recorded matches in localStorage (`pirate-battle/v1/mock-db`); the other captains are deterministic fixtures added at read time, once, ten times or not at all depending on the scenario (D54). Ranking and history read the same list, so a record shows in both at once (MS-02).
 - **Scenarios** (`mocks/scenarios/index.ts`, one entry each): a data set, a latency drawn from a seeded source, and an optional failure per request (lost connection, no answer, HTTP status), plus "hang after the first write" for the timeout-after-recording case. The list is in the README.
-- **Selection and reset:** Options → Mock network applies a scenario or resets the data (mock database, outbox and last result) and reloads the page (D56).
+- **Selection and reset:** Options → Mock network applies a scenario or resets the data (mock database, outbox and last result) and reloads the page. The old page's mock API closes first, so a request still in flight cannot store anything under the old scenario (D56).
 
 ## 10. Test instrumentation
 

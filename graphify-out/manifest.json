@@ -18,9 +18,9 @@
     "semantic_hash": ""
   },
   "ARCHITECTURE.md": {
-    "mtime": 1796130787.7675617,
-    "seen": 1796131996.6015308,
-    "ast_hash": "db81591f4e6d56adda6ebac3f6b61695",
+    "mtime": 1796132952.7178688,
+    "seen": 1796133173.288022,
+    "ast_hash": "f363412062580866a819679e47b65312",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -54,9 +54,9 @@
     "semantic_hash": ""
   },
   "docs/architecture/DECISIONS.md": {
-    "mtime": 1796130891.9212315,
-    "seen": 1796131996.6015372,
-    "ast_hash": "856e7dc2170251ea60277ca4af874ffa",
+    "mtime": 1796132954.098975,
+    "seen": 1796133173.2880316,
+    "ast_hash": "86a2f8d4db41465441a454bda0694658",
     "semantic_hash": ""
   },
   "docs/assets/ASSET_CATALOG.md": {
@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "docs/challenge/REQUIREMENTS.md": {
-    "mtime": 1796131963.8994112,
-    "seen": 1796131996.6015403,
-    "ast_hash": "12198882c8cd53efe4aa99a1805cecbc",
+    "mtime": 1796133016.3233726,
+    "seen": 1796133173.2880363,
+    "ast_hash": "0b9ba14e8507045d722b5494c9e74a3a",
     "semantic_hash": ""
   },
   "docs/challenge/SOURCE.md": {
@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "docs/planning/ROADMAP.md": {
-    "mtime": 1796131962.44043,
-    "seen": 1796131996.6015437,
-    "ast_hash": "7f61fb62c68134cdf9b70c8f651e0d17",
+    "mtime": 1796133014.8155928,
+    "seen": 1796133173.2880409,
+    "ast_hash": "47f86155c309a9e1232e36ecef26c0a7",
     "semantic_hash": ""
   },
   "docs/process/AGENTS.md": {
@@ -3294,9 +3294,9 @@
     "semantic_hash": ""
   },
   "src/mocks/start-mock-server.ts": {
-    "mtime": 1796129348.5924647,
-    "seen": 1796130033.0650685,
-    "ast_hash": "f589b86cd4ecacadee0fb0b93fa905bc",
+    "mtime": 1796132909.9649398,
+    "seen": 1796133173.287793,
+    "ast_hash": "560849164353e6d0178e456c17c53734",
     "semantic_hash": ""
   },
   "src/presentation/pixi/assets/resolve-sprite-bundle.test.ts": {
@@ -5106,27 +5106,27 @@
     "semantic_hash": ""
   },
   "src/mocks/handlers/records-handlers.ts": {
-    "mtime": 1796129521.8070004,
-    "seen": 1796130033.0650535,
-    "ast_hash": "6e40c27904497040069a1336b1be432a",
+    "mtime": 1796132909.9639616,
+    "seen": 1796133173.2877808,
+    "ast_hash": "0ef7845552169419828bc24705d2a669",
     "semantic_hash": ""
   },
   "src/mocks/mocks.test.ts": {
-    "mtime": 1796129748.7995603,
-    "seen": 1796130033.065056,
-    "ast_hash": "d01fa5c1fc68f9be548019403a75b196",
+    "mtime": 1796132910.0444832,
+    "seen": 1796133173.2877836,
+    "ast_hash": "7bf6f19c64ba467e872d712ad60c29f7",
     "semantic_hash": ""
   },
   "src/mocks/network/apply-scenario.ts": {
-    "mtime": 1796129333.1521728,
-    "seen": 1796130033.0650585,
-    "ast_hash": "d6b950f77b0ebe320d01bfba121792e9",
+    "mtime": 1796132909.9639616,
+    "seen": 1796133173.2877858,
+    "ast_hash": "720a5671034bcab1fe9df432e6e769ab",
     "semantic_hash": ""
   },
   "src/mocks/network/mock-network.ts": {
-    "mtime": 1796129332.9660034,
-    "seen": 1796130033.065061,
-    "ast_hash": "d0e643068e9154e1396f20ab02b8b057",
+    "mtime": 1796132909.9639616,
+    "seen": 1796133173.2877872,
+    "ast_hash": "db642980b3fc5a5cc65321537bd6fafc",
     "semantic_hash": ""
   },
   "src/mocks/scenarios/index.ts": {
@@ -5346,9 +5346,9 @@
     "semantic_hash": ""
   },
   "docs/reports/PERFORMANCE.md": {
-    "mtime": 1796131937.0464077,
-    "seen": 1796131996.6015468,
-    "ast_hash": "d19c48bf74269835f53c2c51269017c1",
+    "mtime": 1796132044.0518122,
+    "seen": 1796133173.2880476,
+    "ast_hash": "2a7052631439ee6fbaff1e34bc9e1790",
     "semantic_hash": ""
   },
   "docs/reports/perf/heap-diff-cycle-1-to-10.txt": {
@@ -5391,6 +5391,18 @@
     "mtime": 1796130727.9938512,
     "seen": 1796131996.6020324,
     "ast_hash": "f6ae7a7a0e0f69423db13770711e75ee",
+    "semantic_hash": ""
+  },
+  "docs/reports/E2E.md": {
+    "mtime": 1796133014.8126063,
+    "seen": 1796133173.2880461,
+    "ast_hash": "475b86b6d8bc18b2a56d70f4a473515b",
+    "semantic_hash": ""
+  },
+  "docs/reports/playwright/index.html": {
+    "mtime": 1796132032.9520009,
+    "seen": 1796133173.2880511,
+    "ast_hash": "c61faeeaf25fb2568ca8aa2b462f0616",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -123,3 +123,12 @@ describe('network scenarios (MS-03 to MS-10)', () => {
     expect(isNetworkScenarioId(null)).toBe(false);
   });
 });
+
+describe('closing the mock network (MS-09)', () => {
+  it('stays closed once closed', () => {
+    const network = createMockNetwork(createMockDb(memoryStorage(), 'db'), 'success', 1);
+    expect(network.isClosed()).toBe(false);
+    network.close();
+    expect(network.isClosed()).toBe(true);
+  });
+});
