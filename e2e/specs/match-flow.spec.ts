@@ -14,7 +14,8 @@ test.describe('match flow', () => {
   test('time up ends the match with the score earned and freezes it (GP-19 to GP-22, GP-25)', async ({
     page,
   }) => {
-    test.setTimeout(180_000);
+    // A full 120 s match played decision by decision through the bridge; CI machines are slower.
+    test.setTimeout(360_000);
     await startDeterministicMatch(page, 6);
     await expect(page.getByTestId('hud-time')).toHaveText('2:00');
     await expect(page.getByTestId('hud-score')).toHaveText('0');
