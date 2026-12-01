@@ -2,7 +2,7 @@
 
 A top-down 2D naval shooter built with React, strict TypeScript and PixiJS, with ranking and match history served by REST APIs mocked with MSW. This is a solution to the [Jungle Gaming game developer challenge](docs/challenge/CHALLENGE.md).
 
-> **Status:** foundation (roadmap phase P0) in place: build, lint, unit and E2E tooling, MSW in every build, asset sync. Gameplay starts with phase P1. Sections marked _(pending)_ are filled in as the matching roadmap item lands.
+> **Status:** foundation (P0) and engine core (P1) in place: config, world and fixed-step loop, input devices, Pixi stage with letterbox and a Strict Mode safe lifecycle, sprite loading with progress and Retry, and the E2E test bridge. Gameplay rules start with phase P2. Sections marked _(pending)_ are filled in as the matching roadmap item lands.
 
 - **Live demo:** <https://pirate-battle-chi.vercel.app> (Vercel; `pirate-battle.vercel.app` belongs to another project)
 - **Estimate:** 16 working days, see [ROADMAP.md](docs/planning/ROADMAP.md#1-estimate)
@@ -67,7 +67,7 @@ How to select a scenario, reset the mock database and reproduce each failure wil
 
 ## Tests and reports _(pending, P7, P8)_
 
-Playwright HTML report, failure traces and the performance report will be in `docs/reports/`.
+Opening the app with `?test=1` exposes `window.__pirateBattle` (`setSeed`, `useManualClock`, `advance`, `probe`): E2E tests fix the seed and drive the simulation clock, but play through the real controls (ARCHITECTURE §10). Playwright HTML report, failure traces and the performance report will be in `docs/reports/`.
 
 ## Assets and credits
 

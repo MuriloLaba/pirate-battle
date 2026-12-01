@@ -38,7 +38,7 @@ Movement and firing work at the same time (GP-06). Bindings are data in `content
 | Max speed           | 150 px/s              |
 | Acceleration / drag | 300 px/s² / 1.5 per s |
 | Turn rate           | 150°/s                |
-| Collision radius    | 24 px                 |
+| Collision radius    | 28 px                 |
 
 ## 6. Weapons
 

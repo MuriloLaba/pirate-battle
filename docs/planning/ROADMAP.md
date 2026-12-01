@@ -2,7 +2,7 @@
 
 The working board: what the challenge asks, what exists, what is missing and in what order to build it. Read this before picking a task and update it when you start and finish one. Requirements and their IDs are in [REQUIREMENTS.md](../challenge/REQUIREMENTS.md); game design and default numbers in [GDD.md](GDD.md); how to work in [AGENTS.md](../process/AGENTS.md).
 
-Last update: 2026-11-30 (P0 foundation in PR #1 to `package`. Vercel project connected to GitHub: `main` deploys to https://pirate-battle-chi.vercel.app, PRs get previews.)
+Last update: 2026-11-30 (P1 engine core on `feat/engine-core`, PR stacked on PR #1. Vercel: `main` deploys to https://pirate-battle-chi.vercel.app, PRs get previews.)
 
 Legend: ✅ done · 🟡 partial · ⬜ not started · 🔒 waits on another item. Size: S (half a day or less), M (about a day), L (more than a day, needs a short spec).
 
@@ -29,9 +29,9 @@ Order rule: a playable vertical slice (P0 → P1 → P2.1 to P2.4 → P3.1 to P3
 
 Fill in when you start and delete the row when the item is merged. Two rows must not touch the same files (conflict zones in [AGENTS.md](../process/AGENTS.md)).
 
-| Item | Who | Branch | State |
-| ---- | --- | ------ | ----- |
-| —    |     |        |       |
+| Item | Who    | Branch             | State                                                                      |
+| ---- | ------ | ------------------ | -------------------------------------------------------------------------- |
+| P1   | Claude | `feat/engine-core` | PR open, base `feat/foundation` (retarget to `package` after PR #1 merges) |
 
 ## 3. Backlog
 
@@ -51,14 +51,14 @@ Fill in when you start and delete the row when the item is merged. Two rows must
 
 | Code | Item                                                                                                                   | Size | Req                        | State |
 | ---- | ---------------------------------------------------------------------------------------------------------------------- | ---- | -------------------------- | ----- |
-| P1.1 | `shared/`: vec2, angle, segment math; `Mulberry32`; branded IDs; typed event bus                                       | S    | AR-03                      | ⬜    |
-| P1.2 | `GameplayConfig` type, defaults in `content/gameplay`, option limits and validator, match snapshot                     | S    | SC-07, SC-08, SC-09, GP-19 | ⬜    |
-| P1.3 | World store, components, `System` contract, pipeline order, phase guard                                                | M    | AR-09                      | ⬜    |
-| P1.4 | Fixed-step loop, clock port, ticker clock, manual clock                                                                | S    | AR-03, GP-27               | ⬜    |
-| P1.5 | Input: action map data, keyboard and touch devices, intent snapshot, capture only in gameplay context                  | M    | GP-06, UI-08               | ⬜    |
-| P1.6 | `GameHost`: async init with abort, Strict Mode safe teardown, resize, DPR, letterbox, screen↔world mapping, `Disposer` | M    | AR-06, AR-07, AR-08        | ⬜    |
-| P1.7 | Asset loading: bundles, progress, failure and retry, texture reuse                                                     | S    | AR-05, UI-04               | ⬜    |
-| P1.8 | Test instrumentation bridge (`?test=1`): seed, manual clock, state probe                                               | S    | TE-15                      | ⬜    |
+| P1.1 | `shared/`: vec2, angle, segment math; `Mulberry32`; branded IDs; typed event bus                                       | S    | AR-03                      | ✅    |
+| P1.2 | `GameplayConfig` type, defaults in `content/gameplay`, option limits and validator, match snapshot                     | S    | SC-07, SC-08, SC-09, GP-19 | ✅    |
+| P1.3 | World store, components, `System` contract, pipeline order, phase guard                                                | M    | AR-09                      | ✅    |
+| P1.4 | Fixed-step loop, clock port, ticker clock, manual clock                                                                | S    | AR-03, GP-27               | ✅    |
+| P1.5 | Input: action map data, keyboard and touch devices, intent snapshot, capture only in gameplay context                  | M    | GP-06, UI-08               | ✅    |
+| P1.6 | `GameHost`: async init with abort, Strict Mode safe teardown, resize, DPR, letterbox, screen↔world mapping, `Disposer` | M    | AR-06, AR-07, AR-08        | ✅    |
+| P1.7 | Asset loading: bundles, progress, failure and retry, texture reuse                                                     | S    | AR-05, UI-04               | ✅    |
+| P1.8 | Test instrumentation bridge (`?test=1`): seed, manual clock, state probe                                               | S    | TE-15                      | ✅    |
 
 ### P2 Gameplay rules (3 days)
 
@@ -146,6 +146,7 @@ Fill in when you start and delete the row when the item is merged. Two rows must
 
 Temporary code must be listed here with its reason and the item that removes it (CODE_STANDARDS principle 1).
 
-| Where             | Why temporary                                                | Removed by |
-| ----------------- | ------------------------------------------------------------ | ---------- |
-| `src/app/App.tsx` | Static heading shell so the app renders before screens exist | P4.2       |
+| Where                                                       | Why temporary                                                                                                              | Removed by |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| `src/app/App.tsx`                                           | Two-state shell (title ↔ match) with the default config, so the match screen is reachable before routing and Options exist | P4.2, P4.4 |
+| `src/presentation/react/screens/match/use-match-session.ts` | `readIntents` returns idle intents: no system reads input yet                                                              | P2.2       |

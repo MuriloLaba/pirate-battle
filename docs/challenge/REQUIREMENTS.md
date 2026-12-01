@@ -26,7 +26,7 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 | GP-03 | Side shot fires three parallel projectiles, separate left and right commands                            | E2E 4                            | P2.4             | todo   |
 | GP-04 | Limited health reduced by enemy projectiles and Chaser impact                                           | E2E 4, E2E 5                     | P2.6             | todo   |
 | GP-05 | Movement limited to visible arena, cannot cross islands                                                 | E2E 3                            | P2.1, P2.3       | todo   |
-| GP-06 | Keyboard and touch controls for move, rotate, attacks; simultaneous move and fire; controls shown in UI | E2E 9 (touch), menu instructions | P1.5, P4.3, P4.5 | todo   |
+| GP-06 | Keyboard and touch controls for move, rotate, attacks; simultaneous move and fire; controls shown in UI | E2E 9 (touch), menu instructions | P1.5, P4.3, P4.5 | wip    |
 | GP-07 | Chaser pursues, damages on collision, explodes on impact                                                | E2E 5                            | P2.7             | todo   |
 | GP-08 | Shooter approaches and fires within attack range                                                        | E2E 5                            | P2.7             | todo   |
 | GP-09 | Enemies advance, rotate, take damage, respect island collisions                                         | E2E 5                            | P2.3, P2.7       | todo   |
@@ -39,7 +39,7 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 | GP-16 | Each projectile damages once; removed on hit, obstacle, expiry or leaving arena                         | Unit + E2E 4                     | P2.5             | todo   |
 | GP-17 | Each weapon respects its cooldown                                                                       | E2E 4                            | P2.4             | todo   |
 | GP-18 | Destroyed enemies stop damaging, shooting and colliding                                                 | Unit                             | P2.6             | todo   |
-| GP-19 | Match duration configurable between 60 and 180 s of active play                                         | E2E 1, E2E 6                     | P1.2, P2.9       | todo   |
+| GP-19 | Match duration configurable between 60 and 180 s of active play                                         | E2E 1, E2E 6                     | P1.2, P2.9       | wip    |
 | GP-20 | 1 point per enemy destroyed by player attacks; Chaser self-destruct scores 0                            | E2E 4, E2E 5                     | P2.9             | todo   |
 | GP-21 | Match ends on time up or player health zero                                                             | E2E 6                            | P2.9             | todo   |
 | GP-22 | End stops movement, attacks, damage, spawns and scoring                                                 | E2E 6                            | P2.9             | todo   |
@@ -47,7 +47,7 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 | GP-24 | Health shown above player and each enemy                                                                | Visual baseline (arena)          | P3.2             | todo   |
 | GP-25 | HUD shows score and remaining time                                                                      | E2E 6                            | P4.5             | todo   |
 | GP-26 | Manual pause, and automatic pause on blur or hidden tab                                                 | E2E 7                            | P2.10            | todo   |
-| GP-27 | While paused: timer, cooldowns, simulation frozen                                                       | E2E 7                            | P1.4, P2.10      | todo   |
+| GP-27 | While paused: timer, cooldowns, simulation frozen                                                       | E2E 7                            | P1.4, P2.10      | wip    |
 | GP-28 | Resume needs a player action; no movement or shots accumulated during pause                             | E2E 7                            | P1.5, P2.10      | todo   |
 | GP-29 | Effects for firing, destruction explosion, visual ship deterioration by health                          | Visual check + baseline          | P3.2, P3.4       | todo   |
 | GP-30 | Perceptible feedback for attacks, impacts and damage, arena stays readable                              | Manual review                    | P3.4, P3.5       | todo   |
@@ -62,9 +62,9 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 | SC-04 | Result: total score, time played, end reason, record status, Play Again, Main Menu                     | E2E 8, visual baseline          | P4.6       | todo   |
 | SC-05 | Ranking: position, player identity, score, pagination                                                  | E2E 10                          | P5.6       | todo   |
 | SC-06 | Match History: date, score, duration, end reason, pagination                                           | E2E 10                          | P5.6       | todo   |
-| SC-07 | Typed, central gameplay config covering every listed parameter; balancing needs no system logic change | Code review: one config module  | P1.2       | todo   |
-| SC-08 | Spawn interval positive with documented limits                                                         | README + unit test on validator | P1.2, P4.4 | todo   |
-| SC-09 | Each match uses a config snapshot taken at start                                                       | Unit test                       | P1.2, P2.9 | todo   |
+| SC-07 | Typed, central gameplay config covering every listed parameter; balancing needs no system logic change | Code review: one config module  | P1.2       | done   |
+| SC-08 | Spawn interval positive with documented limits                                                         | README + unit test on validator | P1.2, P4.4 | wip    |
+| SC-09 | Each match uses a config snapshot taken at start                                                       | Unit test                       | P1.2, P2.9 | wip    |
 | SC-10 | Reload or leaving combat ends the match; abandoned match not recorded                                  | E2E 9                           | P2.9, P5.4 | todo   |
 | SC-11 | Persist options and last completed result locally                                                      | E2E 1, E2E 8                    | P4.4, P4.6 | todo   |
 | SC-12 | UI, code identifiers and solution docs in English                                                      | Review                          | all        | todo   |
@@ -76,13 +76,13 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 | ----- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ---------- | ------ |
 | AR-01 | Pixi for arena, ships, projectiles, effects, ship indicators; React for menus, forms, panels, dialogs | Review                                                 | P3, P4     | todo   |
 | AR-02 | Separation of game rules, rendering, input and UI state                                               | Lint layer boundaries pass                             | P0.2, P0.3 | wip    |
-| AR-03 | Time-based simulation independent of frame rate                                                       | Unit: same result at 30/60/144 Hz                      | P1.4       | todo   |
+| AR-03 | Time-based simulation independent of frame rate                                                       | Unit: same result at 30/60/144 Hz                      | P1.4       | done   |
 | AR-04 | UI synced without React render each frame                                                             | React Profiler check, documented                       | P1.4, P4.5 | todo   |
-| AR-05 | Textures loaded and reused, failures handled before combat starts                                     | E2E 2                                                  | P1.7       | todo   |
-| AR-06 | Canvas fits screen and pixel density, keeps aspect, input coordinates and arena limits                | E2E 9 (mobile), unit on mapping                        | P1.6       | todo   |
-| AR-07 | Listeners, ticker, timers, entities and resources released on exit or restart                         | Memory report (PF-03)                                  | P1.6, P3.6 | todo   |
-| AR-08 | Correct init and teardown under React Strict Mode                                                     | Dev runs in Strict Mode; no duplicate canvas or ticker | P1.6       | wip    |
-| AR-09 | Continuous combat state lives in the simulation                                                       | Review                                                 | P1.3       | todo   |
+| AR-05 | Textures loaded and reused, failures handled before combat starts                                     | E2E 2                                                  | P1.7       | done   |
+| AR-06 | Canvas fits screen and pixel density, keeps aspect, input coordinates and arena limits                | E2E 9 (mobile), unit on mapping                        | P1.6       | wip    |
+| AR-07 | Listeners, ticker, timers, entities and resources released on exit or restart                         | Memory report (PF-03)                                  | P1.6, P3.6 | wip    |
+| AR-08 | Correct init and teardown under React Strict Mode                                                     | Dev runs in Strict Mode; no duplicate canvas or ticker | P1.6       | done   |
+| AR-09 | Continuous combat state lives in the simulation                                                       | Review                                                 | P1.3       | done   |
 | AR-10 | Movement, combat, collision and enemy rules written by us (no physics engine)                         | Review                                                 | P2         | todo   |
 | AR-11 | `ARCHITECTURE.md` describes main decisions                                                            | File complete                                          | P8.3       | todo   |
 
@@ -126,11 +126,11 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 | UI-01 | Provided assets used as visual base; sources and licenses of derived assets included | `CREDITS.md`          | P0.7, P8.4 | todo   |
 | UI-02 | Works on desktop and mobile, usable touch controls, no clipping of arena or HUD      | E2E mobile project    | P4.8       | todo   |
 | UI-03 | Supported mobile orientation defined; layout adapts to resize without changing rules | E2E 9                 | P4.8       | todo   |
-| UI-04 | Visible loading progress for match assets                                            | E2E 2                 | P1.7, P4.5 | todo   |
+| UI-04 | Visible loading progress for match assets                                            | E2E 2                 | P1.7, P4.5 | wip    |
 | UI-05 | Keyboard navigation in menus, visible focus, dialog focus control                    | E2E 1                 | P4.7       | todo   |
 | UI-06 | Labels, adequate contrast, accessible error messages                                 | Axe check in E2E      | P4.7       | todo   |
 | UI-07 | Score, time and match state exposed semantically, no per-frame announcements         | E2E reads live region | P4.7       | todo   |
-| UI-08 | Game keys captured only while gameplay context is active                             | E2E 9                 | P1.5       | todo   |
+| UI-08 | Game keys captured only while gameplay context is active                             | E2E 9                 | P1.5       | wip    |
 
 ## TE: Playwright (§8)
 
@@ -150,7 +150,7 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 | TE-12 | E2E 12: resend after timeout without duplicate; late responses ignored              | P7.13        | todo   |
 | TE-13 | Main flows on Chromium desktop and mobile                                           | P7.15        | todo   |
 | TE-14 | Visual regression of menu, stable arena, result; versioned baselines                | P7.14        | todo   |
-| TE-15 | Seeded scenarios and controlled sim clock; real rules, input, collisions, rendering | P1.8, P7.1   | todo   |
+| TE-15 | Seeded scenarios and controlled sim clock; real rules, input, collisions, rendering | P1.8, P7.1   | wip    |
 | TE-16 | Combat tests press game controls and check effects                                  | P7.4 to P7.7 | todo   |
 | TE-17 | Each test starts from isolated state                                                | P7.1         | todo   |
 | TE-18 | HTML report and traces of failures delivered                                        | P0.5, P8.5   | wip    |

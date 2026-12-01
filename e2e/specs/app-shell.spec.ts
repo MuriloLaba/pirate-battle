@@ -6,6 +6,7 @@ test.describe('app shell', () => {
 
     await expect(page).toHaveTitle('Pirate Battle');
     await expect(page.getByRole('heading', { level: 1, name: 'Pirate Battle' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Play' })).toBeVisible();
 
     // MSW must run in the published build too (MS-11).
     const workerScript = await page.evaluate(async () => {
