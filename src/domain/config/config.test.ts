@@ -39,7 +39,7 @@ describe('validatePlayerOptions', () => {
 describe('config lookup and validation', () => {
   const broken = {
     simulation: { stepSeconds: 1 / 60, maxFrameSeconds: 0.25 },
-    arena: { tileSize: 64, widthTiles: 2, heightTiles: 2 },
+    arena: { tileSize: 64, widthTiles: 2, heightTiles: 2, islands: [] },
     match: { sessionSeconds: 60 },
     player: {
       ship: {

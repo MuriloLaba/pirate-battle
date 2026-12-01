@@ -14,7 +14,9 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: isCi,
   retries: isCi ? 1 : 0,
-  ...(isCi ? { workers: 2 } : {}),
+  // Every test runs a WebGL stage; more parallel browsers than this starve each other's GPU and
+  // Pixi init stalls past the loading timeout.
+  workers: isCi ? 2 : 4,
   reporter: [['html', { outputFolder: 'playwright-report', open: 'never' }], ['list']],
   expect: {
     toHaveScreenshot: { maxDiffPixelRatio: 0.01, animations: 'disabled' },

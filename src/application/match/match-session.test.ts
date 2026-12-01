@@ -24,7 +24,7 @@ function playSeconds(seed: number, seconds: number) {
     config: defaultGameplayConfig,
     seed,
     clock,
-    systems: [randomSpawner],
+    ruleset: { setUp: () => undefined, createSystems: () => [randomSpawner] },
     readIntents: () => IDLE_INTENTS,
   });
   session.start();
@@ -50,7 +50,7 @@ describe('createMatchSession', () => {
       config: defaultGameplayConfig,
       seed: 1,
       clock,
-      systems: [],
+      ruleset: { setUp: () => undefined, createSystems: () => [] },
       readIntents: () => IDLE_INTENTS,
     });
     session.start();

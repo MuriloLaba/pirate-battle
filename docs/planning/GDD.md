@@ -15,7 +15,8 @@ World pixels (px) in a fixed logical arena; time in seconds of simulation time (
 - Logical size **1920 × 1088 px** = 30 × 17 tiles of 64 px (tile sheet: 64 × 64, no margin).
 - Water background with at least two islands built from sand and grass tiles; island cells block ships and projectiles (GP-13). Rocks and decorations on islands are visual only.
 - The arena edge blocks ships and removes projectiles (GP-05, GP-16).
-- Player spawns at a fixed safe point in open water.
+- Player spawns at a fixed safe point in open water: tile (15, 12), facing north toward a small sand island.
+- Default map (`content/arena/arena-map.ts`): five rectangular islands of whole tiles, two sand and three grass, each at least 2 × 2 tiles and one tile of water away from the edge, so a ring of open water always surrounds the arena and edge spawns have room (GP-12).
 
 ## 4. Controls
 

@@ -1,5 +1,11 @@
 // An entity is an id plus optional components (D05). Systems query by the components they need.
+// A system that owns a new kind of state adds one optional field here (CODE_STANDARDS §4).
 import type { Brand } from '../../shared/ids/brand';
+import type { Armament } from '../combat/armament';
+import type { Helm } from '../movement/helm';
+import type { Motion } from '../movement/motion';
+import type { Projectile } from '../projectile/projectile';
+import type { Ship } from '../ship/ship';
 import type { CircleCollider, Faction, Health, Transform } from './components';
 
 export type EntityId = Brand<number, 'EntityId'>;
@@ -10,6 +16,11 @@ export interface Entity {
   faction?: Faction;
   health?: Health;
   collider?: CircleCollider;
+  ship?: Ship;
+  motion?: Motion;
+  helm?: Helm;
+  armament?: Armament;
+  projectile?: Projectile;
 }
 
 /** Everything an entity can carry, without its id. */

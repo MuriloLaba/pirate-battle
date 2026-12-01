@@ -2,6 +2,7 @@
 // presentation never imports infrastructure or testing (D22).
 import { createContext } from 'react';
 
+import type { AttachKeyboard } from '../../../application/ports/keyboard-input';
 import type { MatchInstrumentation } from '../../../application/ports/match-instrumentation';
 
 export interface GameServices {
@@ -9,6 +10,8 @@ export interface GameServices {
   readonly matchInstrumentation: MatchInstrumentation;
   /** A fresh seed for a match nobody asked to replay. */
   readonly createSeed: () => number;
+  /** Keyboard for combat, attached only while a match is played. */
+  readonly attachKeyboard: AttachKeyboard;
 }
 
 export const GameServicesContext = createContext<GameServices | undefined>(undefined);

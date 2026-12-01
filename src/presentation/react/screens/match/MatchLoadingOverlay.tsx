@@ -5,10 +5,17 @@ interface MatchLoadingOverlayProps {
   readonly loading: SpriteLoadingState;
   /** Set when the renderer itself could not start; Retry cannot fix that. */
   readonly hostFailed: boolean;
+  /** True until the match runs: textures may be in while the renderer is still starting. */
+  readonly preparing: boolean;
   readonly onRetry: () => void;
 }
 
-export function MatchLoadingOverlay({ loading, hostFailed, onRetry }: MatchLoadingOverlayProps) {
+export function MatchLoadingOverlay({
+  loading,
+  hostFailed,
+  preparing,
+  onRetry,
+}: MatchLoadingOverlayProps) {
   if (hostFailed) {
     return (
       <div className="match-overlay" role="alert">
@@ -28,8 +35,8 @@ export function MatchLoadingOverlay({ loading, hostFailed, onRetry }: MatchLoadi
     );
   }
 
-  if (loading.status === 'loading') {
-    const percent = Math.round(loading.progress * 100);
+  if (preparing) {
+    const percent = loading.status === 'loading' ? Math.round(loading.progress * 100) : 100;
     return (
       <div className="match-overlay">
         <p id="match-loading-label">Loading the fleet…</p>

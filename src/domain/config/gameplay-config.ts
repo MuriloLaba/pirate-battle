@@ -14,10 +14,26 @@ export interface SimulationConfig {
   readonly maxFrameSeconds: number;
 }
 
+/** Look of an island's tiles; presentation maps it to tile art. Every terrain blocks (GP-13). */
+export type TerrainId = Brand<string, 'TerrainId'>;
+
+/** A rectangular island of whole tiles. Its cells block ships and projectiles (GP-13). */
+export interface IslandConfig {
+  /** Top-left cell, in tiles from the arena's top-left corner. */
+  readonly column: number;
+  readonly row: number;
+  readonly widthTiles: number;
+  readonly heightTiles: number;
+  readonly terrain: TerrainId;
+}
+
 export interface ArenaConfig {
+  /** Side of one square tile, px. */
   readonly tileSize: number;
   readonly widthTiles: number;
   readonly heightTiles: number;
+  /** Never overlapping, and at least one tile of water from the arena edge. */
+  readonly islands: readonly IslandConfig[];
 }
 
 export interface ShipStats {

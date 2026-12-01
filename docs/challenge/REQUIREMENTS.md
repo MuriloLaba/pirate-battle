@@ -21,23 +21,23 @@ ID prefixes: `ST` stack, `GP` gameplay, `SC` screens and options, `AR` PixiJS an
 
 | ID    | Requirement                                                                                             | Acceptance check                 | Backlog          | Status |
 | ----- | ------------------------------------------------------------------------------------------------------- | -------------------------------- | ---------------- | ------ |
-| GP-01 | Player moves forward and rotates both ways                                                              | E2E 3                            | P2.2             | todo   |
-| GP-02 | Front shot fires one projectile                                                                         | E2E 4                            | P2.4             | todo   |
-| GP-03 | Side shot fires three parallel projectiles, separate left and right commands                            | E2E 4                            | P2.4             | todo   |
+| GP-01 | Player moves forward and rotates both ways                                                              | E2E 3                            | P2.2             | done   |
+| GP-02 | Front shot fires one projectile                                                                         | E2E 4                            | P2.4             | done   |
+| GP-03 | Side shot fires three parallel projectiles, separate left and right commands                            | E2E 4                            | P2.4             | done   |
 | GP-04 | Limited health reduced by enemy projectiles and Chaser impact                                           | E2E 4, E2E 5                     | P2.6             | todo   |
-| GP-05 | Movement limited to visible arena, cannot cross islands                                                 | E2E 3                            | P2.1, P2.3       | todo   |
+| GP-05 | Movement limited to visible arena, cannot cross islands                                                 | E2E 3                            | P2.1, P2.3       | done   |
 | GP-06 | Keyboard and touch controls for move, rotate, attacks; simultaneous move and fire; controls shown in UI | E2E 9 (touch), menu instructions | P1.5, P4.3, P4.5 | wip    |
 | GP-07 | Chaser pursues, damages on collision, explodes on impact                                                | E2E 5                            | P2.7             | todo   |
 | GP-08 | Shooter approaches and fires within attack range                                                        | E2E 5                            | P2.7             | todo   |
-| GP-09 | Enemies advance, rotate, take damage, respect island collisions                                         | E2E 5                            | P2.3, P2.7       | todo   |
+| GP-09 | Enemies advance, rotate, take damage, respect island collisions                                         | E2E 5                            | P2.3, P2.7       | wip    |
 | GP-10 | Both enemy types appear in a default match                                                              | E2E 5 with default seed          | P2.8             | todo   |
 | GP-11 | Enemies spawn every configured interval until match end                                                 | E2E 5 (interval)                 | P2.8             | todo   |
 | GP-12 | Spawn points free of obstacles and far enough from player                                               | Unit tests on spawn picker       | P2.8             | todo   |
-| GP-13 | Arena has water and at least one island blocking ships and projectiles                                  | E2E 3, E2E 4                     | P2.1, P2.3       | todo   |
-| GP-14 | Projectiles respect direction, speed, damage, range or lifetime                                         | Unit + E2E 4                     | P2.5             | todo   |
-| GP-15 | Player shots hit enemies; enemy shots hit player (no friendly fire)                                     | Unit (faction filter)            | P2.5             | todo   |
-| GP-16 | Each projectile damages once; removed on hit, obstacle, expiry or leaving arena                         | Unit + E2E 4                     | P2.5             | todo   |
-| GP-17 | Each weapon respects its cooldown                                                                       | E2E 4                            | P2.4             | todo   |
+| GP-13 | Arena has water and at least one island blocking ships and projectiles                                  | E2E 3, E2E 4                     | P2.1, P2.3       | done   |
+| GP-14 | Projectiles respect direction, speed, damage, range or lifetime                                         | Unit + E2E 4                     | P2.5             | wip    |
+| GP-15 | Player shots hit enemies; enemy shots hit player (no friendly fire)                                     | Unit (faction filter)            | P2.5             | wip    |
+| GP-16 | Each projectile damages once; removed on hit, obstacle, expiry or leaving arena                         | Unit + E2E 4                     | P2.5             | wip    |
+| GP-17 | Each weapon respects its cooldown                                                                       | E2E 4                            | P2.4             | done   |
 | GP-18 | Destroyed enemies stop damaging, shooting and colliding                                                 | Unit                             | P2.6             | todo   |
 | GP-19 | Match duration configurable between 60 and 180 s of active play                                         | E2E 1, E2E 6                     | P1.2, P2.9       | wip    |
 | GP-20 | 1 point per enemy destroyed by player attacks; Chaser self-destruct scores 0                            | E2E 4, E2E 5                     | P2.9             | todo   |

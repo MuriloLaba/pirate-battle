@@ -2,15 +2,22 @@
 // the bridge; they never get the live world, so they cannot change it.
 import type { MatchSession } from '../application/match/match-session';
 import type { Faction } from '../domain/world/components';
+import type { Entity } from '../domain/world/entity';
 import type { MatchPhase } from '../domain/match/match-phase';
 import { deepFreeze } from '../shared/object/deep-freeze';
 
+/** What an entity is, read from its components. */
+export type EntityKind = 'ship' | 'projectile' | 'other';
+
 export interface EntityProbe {
   readonly id: number;
+  readonly kind: EntityKind;
   readonly faction: Faction | null;
   readonly x: number | null;
   readonly y: number | null;
   readonly heading: number | null;
+  /** px/s along the heading, ships only. */
+  readonly speed: number | null;
   readonly health: number | null;
   readonly maxHealth: number | null;
 }
@@ -24,6 +31,12 @@ export interface MatchProbe {
   readonly entities: readonly EntityProbe[];
 }
 
+function kindOf(entity: Entity): EntityKind {
+  if (entity.ship) return 'ship';
+  if (entity.projectile) return 'projectile';
+  return 'other';
+}
+
 export function probeMatch(session: MatchSession): MatchProbe {
   const { world } = session;
   return deepFreeze({
@@ -34,10 +47,12 @@ export function probeMatch(session: MatchSession): MatchProbe {
     stepCount: world.stepCount,
     entities: [...world.entities.values()].map((entity) => ({
       id: entity.id,
+      kind: kindOf(entity),
       faction: entity.faction ?? null,
       x: entity.transform?.position.x ?? null,
       y: entity.transform?.position.y ?? null,
       heading: entity.transform?.heading ?? null,
+      speed: entity.motion?.speed ?? null,
       health: entity.health?.current ?? null,
       maxHealth: entity.health?.max ?? null,
     })),
