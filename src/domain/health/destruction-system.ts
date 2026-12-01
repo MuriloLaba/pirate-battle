@@ -23,6 +23,7 @@ export const destructionSystem: System = {
         entityId: ship.id,
         role: ship.ship.role,
         position: ship.transform.position,
+        heading: ship.transform.heading,
         cause,
         points,
       });

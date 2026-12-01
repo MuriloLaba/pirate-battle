@@ -34,11 +34,16 @@ export interface DomainEventMap {
     readonly remaining: number;
     readonly cause: DamageCause;
   };
-  /** A ship reached 0 health and left the fight (GP-18); `points` is what the player earns (GP-20). */
+  /**
+   * A ship reached 0 health and left the fight (GP-18); `points` is what the player earns (GP-20).
+   * Where it lay and which way it pointed let feedback draw it sinking after its entity is gone.
+   */
   'ship-destroyed': {
     readonly entityId: EntityId;
     readonly role: ShipRole;
     readonly position: Vec2;
+    /** Radians (shared/math/heading). */
+    readonly heading: number;
     readonly cause: DamageCause | undefined;
     readonly points: number;
   };
